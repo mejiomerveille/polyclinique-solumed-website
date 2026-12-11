@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { useRef, useState } from "react";
 import { Phone, CalendarDays, PlusCircle, Home, Stethoscope, Newspaper, Info, Mail, Monitor, ChevronDown, Tag, LayoutGrid, X, ClipboardList, MessageSquareQuote, Briefcase } from "lucide-react";
-import { equipmentCategories } from "@/lib/equipments";
+// import { equipmentCategories } from "@/lib/equipments";
 import { Button } from "@/components/ui/button";
 import { useLang, useT } from "@/lib/i18n";
 
@@ -23,7 +23,7 @@ export const desktopLinks = [
   { label: { fr: "Accueil", en: "Home" }, to: "/" },
   { label: { fr: "Nos spécialités", en: "Specialties" }, to: "/specialites" },
   { label: { fr: "Nos services", en: "Services" }, to: "/nos-services" },
-  { label: { fr: "Nos prestations", en: "Our care" }, to: "/nos-prestations" },
+  // { label: { fr: "Nos prestations", en: "Our care" }, to: "/nos-prestations" },
   { label: { fr: "Promotions", en: "Promotions" }, to: "/promotions" },
   { label: { fr: "Témoignages", en: "Testimonials" }, to: "/temoignages" },
   { label: { fr: "À propos", en: "About" }, to: "/a-propos" },
@@ -113,7 +113,6 @@ export function Navbar() {
             {open && <div id="more-submenu" className="nav-flyout absolute right-0 top-full min-w-56 pt-2">
               <ul className="rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg">
                 {moreLinks.map(({ to, label, icon: Icon }) => <li key={to}><Link to={to} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-md px-3 py-2.5 font-semibold hover:bg-blue-soft"><Icon className="size-4 text-brand-green" />{t(label)}</Link></li>)}
-                {equipmentCategories.map(({ id, label, icon: Icon }) => <li key={id}><Link to="/nos-equipements" search={{ categorie: id }} onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-md py-2 pl-8 pr-3 text-xs hover:bg-blue-soft"><Icon className="size-3.5 text-brand-green" />{t(label)}</Link></li>)}
               </ul>
             </div>}
           </div>
