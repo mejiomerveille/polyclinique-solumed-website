@@ -1,4 +1,4 @@
-import { Phone, MessageCircle, CalendarDays, Send, MapPin, Clock, Siren, Plus, CheckCircle2 } from "lucide-react";
+import { Phone, MessageCircle, CalendarDays, Send, MapPin, Clock, Siren, Plus, CheckCircle2, ShieldCheck, CalendarClock } from "lucide-react";
 import { SiteLayout, Breadcrumb } from "./Layout";
 import { MapitalBadge } from "./Mapital";
 import { MapIllustration } from "./MapIllustration";
@@ -85,6 +85,54 @@ export function ContactPage() {
             <img src={nurse} alt={t("Infirmière Solumed", "Solumed nurse")} loading="lazy" width={768} height={1024} className="absolute bottom-0 right-2 h-40 w-auto" />
           </div>
         </aside>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-10">
+        <h2 className="text-xl font-bold text-navy">{t("Horaires, garde et coordonnées", "Hours, on-call care and contact details")}</h2>
+        <div className="mt-4 overflow-hidden rounded-2xl bg-navy text-background shadow-sm">
+          <div className="flex flex-wrap items-center justify-center gap-3 bg-brand-green px-6 py-4 text-center">
+            <ShieldCheck className="size-5 shrink-0" />
+            <p className="text-base font-bold sm:text-lg">{t("Accueil et garde : 24 h/24, 7 j/7", "Reception and on-call care: 24/7, 7 days a week")}</p>
+          </div>
+          <div className="grid gap-6 px-6 py-6 md:grid-cols-2">
+            <div>
+              <h3 className="flex items-center gap-2 font-display text-lg font-semibold"><CalendarClock className="size-5 text-brand-green" />{t("Horaires spécialisés", "Specialty hours")}</h3>
+              <ul className="mt-3 space-y-2 text-sm text-background/90">
+                {([
+                  ["Radiographie / Échographie", "tous les jours, 7 j/7"],
+                  ["Pédiatrie – Néonatologie", "tous les jours, 7 j/7"],
+                  ["Gynécologie", "tous les jours"],
+                  ["Urologie", "mercredi et vendredi"],
+                  ["Traumatologie", "lundi, jeudi et samedi"],
+                  ["Cardiologie", "vendredi et autres jours sur rendez-vous"],
+                  ["Endocrinologie / Diabétologie", "samedi et autres jours sur rendez-vous dès 15 h"],
+                ] as const).map(([name, when]) => (
+                  <li key={name} className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="font-semibold">{name} :</span>
+                    <span className="text-background/80">{when}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs leading-relaxed text-background/70">
+                {t("La disponibilité d’un spécialiste suit son planning : une demande de rendez-vous permet de vérifier le créneau.", "A specialist’s availability follows their own schedule: an appointment request lets us confirm the slot.")}
+              </p>
+            </div>
+            <div className="space-y-4">
+              <a href="tel:+237652467154" className="flex items-center gap-3 rounded-xl bg-background/10 px-4 py-3 transition hover:bg-background/20">
+                <Phone className="size-5 shrink-0 text-brand-green" />
+                <span><span className="block text-xs text-background/70">{t("Téléphone", "Phone")}</span><span className="font-semibold">+237 652 467 154</span></span>
+              </a>
+              <a href="https://wa.me/237686720678" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl bg-background/10 px-4 py-3 transition hover:bg-background/20">
+                <MessageCircle className="size-5 shrink-0 text-brand-green" />
+                <span><span className="block text-xs text-background/70">WhatsApp</span><span className="font-semibold">+237 686 720 678</span></span>
+              </a>
+              <div className="flex items-start gap-3 rounded-xl bg-background/10 px-4 py-3">
+                <MapPin className="mt-0.5 size-5 shrink-0 text-brand-green" />
+                <span className="text-sm text-background/90">{t("Yaoundé, Carrefour TKC, entrée Prodige, à 100 m du goudron, en face de l’Hôtel Pascalia", "Yaoundé, Carrefour TKC, Prodige entrance, 100 m from the tarmac road, opposite Hôtel Pascalia")}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-5 pb-10">

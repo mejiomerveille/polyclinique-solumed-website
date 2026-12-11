@@ -402,6 +402,9 @@ function ServiceCard({ service, onOpen }: { service: Service; onOpen: () => void
         )}
       </div>
       <h3 className="mt-3 font-bold text-navy">{service.name}</h3>
+      {service.tagline && (
+        <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-brand">{service.tagline}</p>
+      )}
       <p className="mt-2 text-sm text-muted-foreground">{service.description}</p>
       {service.priceFrom != null && (
         <div className="mt-3 text-sm font-semibold text-navy">À partir de {service.priceFrom} FCFA</div>
