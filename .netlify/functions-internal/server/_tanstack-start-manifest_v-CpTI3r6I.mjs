@@ -1,7 +1,7 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-yAN3cjan.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CpTI3r6I.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
-		filePath: "/home/project/src/routes/__root.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/__root.tsx",
 		children: [
 			"/",
 			"/a-propos",
@@ -28,7 +28,7 @@ var tsrStartManifest = () => ({ routes: {
 		} }]
 	},
 	"/": {
-		filePath: "/home/project/src/routes/index.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/index.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/routes-BUC6uwK6.js",
@@ -44,7 +44,7 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/a-propos": {
-		filePath: "/home/project/src/routes/a-propos.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/a-propos.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/a-propos-BWfbg-Dk.js",
@@ -58,7 +58,7 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/actualites": {
-		filePath: "/home/project/src/routes/actualites.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/actualites.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/actualites-3Ndpbcm-.js",
@@ -68,7 +68,7 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/contact": {
-		filePath: "/home/project/src/routes/contact.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/contact.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/contact-DaXH2p4R.js",
@@ -82,7 +82,7 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/nos-equipements": {
-		filePath: "/home/project/src/routes/nos-equipements.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/nos-equipements.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/nos-equipements-De8FJuRz.js",
@@ -94,12 +94,12 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/nos-prestations": {
-		filePath: "/home/project/src/routes/nos-prestations.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/nos-prestations.tsx",
 		children: void 0,
 		preloads: ["/assets/nos-prestations-Rx813oOu.js", "/assets/MenuPages-BxCaNDcQ.js"]
 	},
 	"/nos-services": {
-		filePath: "/home/project/src/routes/nos-services.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/nos-services.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/nos-services-DcvojaM6.js",
@@ -119,17 +119,17 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/promotions": {
-		filePath: "/home/project/src/routes/promotions.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/promotions.tsx",
 		children: void 0,
 		preloads: ["/assets/promotions-Bco51KXQ.js", "/assets/MenuPages-BxCaNDcQ.js"]
 	},
 	"/temoignages": {
-		filePath: "/home/project/src/routes/temoignages.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/temoignages.tsx",
 		children: void 0,
 		preloads: ["/assets/temoignages-DjzQGIWp.js", "/assets/MenuPages-BxCaNDcQ.js"]
 	},
 	"/specialites/$slug": {
-		filePath: "/home/project/src/routes/specialites.$slug.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/specialites.$slug.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/specialites._slug-DQGokKfd.js",
@@ -145,7 +145,7 @@ var tsrStartManifest = () => ({ routes: {
 		]
 	},
 	"/specialites/": {
-		filePath: "/home/project/src/routes/specialites.index.tsx",
+		filePath: "C:/Users/Lenovo/Documents/Mes_projets/developpement_full_stack/solumed/polyclinique-la-solumed/src/routes/specialites.index.tsx",
 		children: void 0,
 		preloads: [
 			"/assets/specialites.index-CDrx2Xa3.js",
