@@ -15,4 +15,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    // Netlify deployment: Nitro emits the client into dist/ and the SSR handler
+    // into .netlify/functions-internal (picked up automatically by Netlify's build).
+    // The Bolt sandbox preview overrides this back to its own preset.
+    preset: "netlify",
+  },
 });
