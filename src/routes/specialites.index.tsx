@@ -8,9 +8,9 @@ import hero from "@/assets/clinic.jpg";
 export const Route = createFileRoute("/specialites/")({
   head: () => ({
     meta: [
-      { title: "Nos 13 spécialités — Polyclinique Solumed Yaoundé" },
-      { name: "description", content: "Les 13 spécialités de la Polyclinique Solumed à Yaoundé : pédiatrie, néonatologie, gynécologie, cardiologie, ophtalmologie et plus." },
-      { property: "og:title", content: "Nos 13 spécialités — Polyclinique Solumed" },
+      { title: "Nos 16 spécialités — Polyclinique Solumed Yaoundé" },
+      { name: "description", content: "Les 16 spécialités de la Polyclinique Solumed à Yaoundé : pédiatrie, néonatologie, gynécologie, cardiologie, ophtalmologie et plus." },
+      { property: "og:title", content: "Nos 16 spécialités — Polyclinique Solumed" },
       { property: "og:description", content: "Toutes les spécialités médicales de la Polyclinique Solumed à Yaoundé." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -28,7 +28,7 @@ function Page() {
         <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">{t("Polyclinique La Solumed", "La Solumed Polyclinic")}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl md:text-6xl">{t("Nos spécialités", "Our specialties")}</h1>
-          <p className="mt-5 max-w-2xl text-navy-foreground/80">{t("13 spécialités médicales et chirurgicales réunies en un seul lieu, pour toute la famille.", "13 medical and surgical specialties under one roof, for the whole family.")}</p>
+          <p className="mt-5 max-w-2xl text-navy-foreground/80">{t("16 spécialités médicales et chirurgicales réunies en un seul lieu, pour toute la famille.", "16 medical and surgical specialties under one roof, for the whole family.")}</p>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 py-16 lg:py-24">

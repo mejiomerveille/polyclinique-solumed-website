@@ -1,7 +1,9 @@
 import type { L } from "@/lib/i18n";
-import prenatal from "@/assets/flyer-prenatal.jpg.asset.json";
-import dental from "@/assets/flyer-dental.jpg.asset.json";
-import eye from "@/assets/flyer-eye.jpg.asset.json";
+
+// Images provisoires : à remplacer par les flyers officiels de la clinique.
+const prenatal = "https://images.pexels.com/photos/7088487/pexels-photo-7088487.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const dental = "https://images.pexels.com/photos/5622270/pexels-photo-5622270.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const eye = "https://images.pexels.com/photos/5752287/pexels-photo-5752287.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 
 // Current promotions shown in the home page ticker. Will later be editable from the admin dashboard.
 export type Promotion = { id: string; badge: L; text: L; href?: string };
@@ -16,7 +18,7 @@ export const promotions: Promotion[] = [
 // Draft campaign copy: no unconfirmed prices, discounts or campaign dates.
 export const promotionFlyers = [
   {
-    id: "cpn-1", image: prenatal.url, number: "01",
+    id: "cpn-1", image: prenatal, number: "01",
     category: { fr: "Maternité · CPN 1", en: "Maternity · First prenatal visit" },
     title: { fr: "Les premiers pas de votre grossesse", en: "The first steps of your pregnancy" },
     subtitle: { fr: "Première consultation prénatale", en: "First prenatal consultation" },
@@ -27,7 +29,7 @@ export const promotionFlyers = [
     ],
   },
   {
-    id: "odontostomatologie", image: dental.url, number: "02",
+    id: "odontostomatologie", image: dental, number: "02",
     category: { fr: "Odontostomatologie", en: "Dentistry & oral medicine" },
     title: { fr: "Prenez soin de votre sourire", en: "Take care of your smile" },
     subtitle: { fr: "Votre santé bucco-dentaire", en: "Your oral health" },
@@ -38,7 +40,7 @@ export const promotionFlyers = [
     ],
   },
   {
-    id: "ophtalmologie", image: eye.url, number: "03",
+    id: "ophtalmologie", image: eye, number: "03",
     category: { fr: "Ophtalmologie", en: "Ophthalmology" },
     title: { fr: "La vie mérite d’être bien vue", en: "Life deserves a clearer view" },
     subtitle: { fr: "La santé de vos yeux", en: "Your eye health" },

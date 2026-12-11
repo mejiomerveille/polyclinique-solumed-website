@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Polyclinique Solumed — Yaoundé | Votre santé, notre priorité" },
-      { name: "description", content: "Polyclinique Solumed à Yaoundé : 13 spécialités, urgences 24h/24 et 7j/7, prise de rendez-vous en ligne." },
+      { name: "description", content: "Polyclinique Solumed à Yaoundé : 16 spécialités, urgences 24h/24 et 7j/7, prise de rendez-vous en ligne." },
       { property: "og:title", content: "Polyclinique Solumed — Yaoundé" },
       { property: "og:description", content: "Des soins de qualité, une équipe engagée à vos côtés, chaque jour." },
       { property: "og:type", content: "website" },
@@ -81,7 +81,7 @@ function Index() {
         <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-6 py-24">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold"><span className="h-px w-10 bg-gold" />{tr("Polyclinique Solumed · Yaoundé")}</p>
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] md:text-7xl">{tr("Votre santé,")}<br />{tr("notre")} <em className="text-brand-green">{tr("priorité.")}</em></h1>
-          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 13 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
+          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 16 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="#rdv" className="inline-flex items-center gap-3 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90"><CalendarDays className="h-4 w-4" />{tr("Prendre rendez-vous")}<ArrowRight className="site-arrow h-4 w-4" /></a>
             <Button asChild variant="outline" className="h-auto whitespace-normal rounded-full border-navy-foreground/30 bg-transparent px-7 py-4 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><a href="#specialites"><Stethoscope />{tr("Découvrir nos spécialités")}<ArrowRight className="site-arrow" /></a></Button>
@@ -101,40 +101,26 @@ function Index() {
 
       <div className="mt-10"><HomeReassurance /></div>
 
-      <div className="mt-16"><PromoTicker /></div>
 
-      {/* STEPS */}
-      <section className="mx-auto max-w-7xl px-6 pt-20">
-        <div className="text-center"><Eyebrow>{tr("Simple et rapide")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Votre parcours de soins")}</h2></div>
-        <div className="mt-12 grid gap-6 md:grid-cols-4">
-          {[{ i: CalendarDays, t: "Prenez rendez-vous", d: "En ligne, par téléphone ou sur WhatsApp." }, { i: Phone, t: "Confirmation", d: "Notre équipe vous rappelle pour fixer l'heure." }, { i: Stethoscope, t: "Consultation", d: "Un spécialiste vous reçoit et vous examine." }, { i: HeartHandshake, t: "Suivi", d: "Résultats, traitement et suivi personnalisé." }].map(({ i: I, t, d }, k) => (
-            <div key={t} className="relative rounded-3xl border bg-card p-7 transition hover:-translate-y-1 hover:shadow-luxe">
-              <span className="absolute right-6 top-5 font-display text-5xl text-navy/10">0{k + 1}</span>
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-navy"><I className="h-5 w-5" /></div>
-              <h3 className="mt-5 font-display text-xl text-navy">{tr(t)}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{tr(d)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+
 
       {/* SPECIALTIES — photo cards */}
       <section id="specialites" className="mx-auto max-w-7xl px-6 py-24">
         <div className="grid gap-6 md:grid-cols-2 md:items-end">
-          <div><Eyebrow>{tr("Des soins pour toute la famille")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Nos spécialités")}</h2></div>
+          <div><Eyebrow>{tr("Une prise en charge adaptée")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Nos spécialités médicales")}</h2></div>
           <p className="text-muted-foreground md:text-right">{tr("Des médecins expérimentés réunis sous un même toit, pour un parcours de soins fluide, de la consultation au suivi.")}</p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {specialties.map((s) => <SpecialtyCard key={s.slug} {...s} />)}
+          {specialties.slice(0, 6).map((s) => <SpecialtyCard key={s.slug} {...s} />)}
         </div>
         <div className="mt-12 text-center">
-          <Link to="/specialites" className="inline-flex items-center gap-2 rounded-full border border-navy/20 px-7 py-3.5 text-sm font-semibold text-navy transition hover:bg-navy hover:text-navy-foreground">{tr("Toutes nos spécialités")} <ArrowRight className="site-arrow h-4 w-4" /></Link>
+          <Link to="/specialites" className="inline-flex items-center gap-2 rounded-full bg-navy px-8 py-4 text-sm font-semibold text-navy-foreground shadow-luxe transition hover:bg-navy/90">{tr("Voir tout")} <ArrowRight className="site-arrow h-4 w-4" /></Link>
         </div>
       </section>
+      <PromotionFlyers />
 
       <HomeCareServices />
 
-      <PromotionFlyers />
 
       {/* WHY — editorial */}
       <section className="bg-navy text-navy-foreground">
@@ -182,6 +168,21 @@ function Index() {
                 <div className="mt-2 text-sm text-navy-foreground/80">{tr(o.s)}</div>
               </div>
             </a>
+          ))}
+        </div>
+      </section>
+
+            {/* STEPS */}
+      <section className="mx-auto max-w-7xl px-6 pt-20">
+        <div className="text-center"><Eyebrow>{tr("Simple et rapide")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Votre parcours de soins")}</h2></div>
+        <div className="mt-12 grid gap-6 md:grid-cols-4">
+          {[{ i: CalendarDays, t: "Prenez rendez-vous", d: "En ligne, par téléphone ou sur WhatsApp." }, { i: Phone, t: "Confirmation", d: "Notre équipe vous rappelle pour fixer l'heure." }, { i: Stethoscope, t: "Consultation", d: "Un spécialiste vous reçoit et vous examine." }, { i: HeartHandshake, t: "Suivi", d: "Résultats, traitement et suivi personnalisé." }].map(({ i: I, t, d }, k) => (
+            <div key={t} className="relative rounded-3xl border bg-card p-7 transition hover:-translate-y-1 hover:shadow-luxe">
+              <span className="absolute right-6 top-5 font-display text-5xl text-navy/10">0{k + 1}</span>
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-blue-soft text-navy"><I className="h-5 w-5" /></div>
+              <h3 className="mt-5 font-display text-xl text-navy">{tr(t)}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{tr(d)}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -273,6 +274,8 @@ function Index() {
           </div>
         </div>
       </section>
+      <div className="mt-16"><PromoTicker /></div>
+
 
       <SiteFooter />
     </div>

@@ -35,6 +35,12 @@ export interface Service {
   priceFrom: number | null;
   /** Points clés affichés sur la fiche de la spécialité. */
   details: string[];
+  /** Sections descriptives détaillées affichées dans la fiche du service. */
+  sections?: { title: string; text: string }[];
+  /** Informations pratiques (horaires, préparation, résultats…). */
+  practical?: string[];
+  /** Précision affichée à côté d'une mention de gratuité (programme, bénéficiaires, conditions). */
+  freeNotice?: string;
 }
 
 export interface ServiceCategory {
@@ -72,7 +78,7 @@ export const services: Service[] = [
     "name": "Radiologie et imagerie médicale",
     "category": "medico-techniques",
     "icon": "ScanLine",
-    "description": "Des examens d’imagerie pour aider le médecin à établir un diagnostic et à suivre votre état de santé.",
+    "description": "La radiographie conventionnelle et l’échographie contribuent à l’exploration et au diagnostic médical : elles aident le médecin à établir un diagnostic et à suivre votre état de santé.",
     "image": "radiologie",
     "imageAlt": "Médecin consultant des images médicales",
     "badges": [
@@ -83,9 +89,25 @@ export const services: Service[] = [
     ],
     "priceFrom": null,
     "details": [
-      "Examens d’imagerie",
-      "Aide au diagnostic",
-      "Suivi médical"
+      "Radiographie conventionnelle",
+      "Échographie",
+      "Aide au diagnostic et au suivi médical"
+    ],
+    "sections": [
+      {
+        "title": "Le rôle de l’imagerie",
+        "text": "La radiographie conventionnelle et l’échographie permettent d’explorer l’intérieur du corps sans intervention : elles aident le médecin à confirmer un diagnostic, à préciser une lésion et à suivre l’évolution d’un traitement."
+      },
+      {
+        "title": "Comment se déroule l’examen ?",
+        "text": "Certains examens nécessitent une préparation ou une ordonnance médicale. Le personnel vous explique les consignes adaptées à votre examen (position, zone à explorer, durée)."
+      }
+    ],
+    "practical": [
+      "Radiographie et échographie annoncées tous les jours, 7j/7",
+      "Ordonnance médicale éventuellement nécessaire selon l’examen",
+      "Conditions de préparation précisées à la prise du rendez-vous",
+      "Délais de résultats validés communiqués à l’accueil"
     ]
   },
   {
@@ -93,7 +115,7 @@ export const services: Service[] = [
     "name": "Laboratoire d’analyses médicales",
     "category": "medico-techniques",
     "icon": "Microscope",
-    "description": "Des analyses biologiques pour accompagner le diagnostic, les bilans de santé et le suivi des traitements.",
+    "description": "Des analyses biologiques pour accompagner le diagnostic, les bilans de santé et le suivi des traitements, réalisées au laboratoire de la clinique.",
     "image": "laboratoire",
     "imageAlt": "Technicien de laboratoire devant un microscope",
     "badges": [],
@@ -102,6 +124,25 @@ export const services: Service[] = [
       "Analyses biologiques",
       "Bilans de santé",
       "Suivi des traitements"
+    ],
+    "sections": [
+      {
+        "title": "Le rôle du laboratoire",
+        "text": "Le laboratoire participe aux bilans de santé, aux dépistages et au suivi des traitements : les résultats aident le médecin à confirmer un diagnostic et à adapter votre prise en charge."
+      },
+      {
+        "title": "Les analyses proposées",
+        "text": "Les analyses sont organisées par catégories — hématologie, biochimie, sérologie, analyses urinaires… — selon le catalogue réel du laboratoire. La liste complète est disponible à l’accueil."
+      },
+      {
+        "title": "Avant votre prélèvement",
+        "text": "Certaines analyses nécessitent d’être à jeun ou demandent des conditions de prélèvement particulières : le laboratoire vous indique les consignes à respecter."
+      }
+    ],
+    "practical": [
+      "Conditions de prélèvement expliquées avant chaque analyse",
+      "Être à jeun éventuellement nécessaire selon l’analyse",
+      "Modalités de récupération des résultats précisées au prélèvement"
     ]
   },
   {
@@ -117,6 +158,21 @@ export const services: Service[] = [
     "details": [
       "Médicaments sur ordonnance",
       "Conseils de prise"
+    ],
+    "sections": [
+      {
+        "title": "Le service pharmaceutique",
+        "text": "La pharmacie délivre vos médicaments sur ordonnance et vous accompagne avec des conseils pour leur bonne utilisation (dose, horaires, durée, conservation)."
+      },
+      {
+        "title": "Délivrance et disponibilité",
+        "text": "La disponibilité de certains médicaments peut varier : n’hésitez pas à contacter la pharmacie avant votre déplacement pour vérifier la disponibilité de votre traitement."
+      }
+    ],
+    "practical": [
+      "Délivrance sur ordonnance, avec conseils du pharmacien",
+      "Horaires de la pharmacie communiqués à l’accueil",
+      "Disponibilité des médicaments à vérifier avant votre déplacement"
     ]
   },
   {
@@ -185,14 +241,33 @@ export const services: Service[] = [
     "name": "Santé maternelle et infantile",
     "category": "prestations-sante",
     "icon": "HandHeart",
-    "description": "Un accompagnement de la grossesse et un suivi de la santé et du développement de l’enfant.",
+    "description": "Un accompagnement complet de la mère et de l’enfant : consultations prénatales (CPN), suivi de grossesse, accompagnement de la mère et suivi du nourrisson et de l’enfant.",
     "image": "maternel",
     "imageAlt": "Professionnelle de santé accueillant une mère et son bébé",
     "badges": [],
     "priceFrom": null,
     "details": [
+      "Consultations prénatales (CPN)",
       "Suivi de grossesse",
-      "Santé et développement de l’enfant"
+      "Suivi du nourrisson et de l’enfant"
+    ],
+    "sections": [
+      {
+        "title": "Le parcours CPN",
+        "text": "La première consultation prénatale a lieu avec le gynécologue, puis le suivi de grossesse se poursuit régulièrement avec la sage-femme selon l’organisation de la clinique."
+      },
+      {
+        "title": "Accompagnement de la mère",
+        "text": "Au-delà de la grossesse, l’équipe accompagne la mère : conseils d’allaitement et de nutrition, surveillance après l’accouchement et soutien dans les premiers soins."
+      },
+      {
+        "title": "Suivi du nourrisson et de l’enfant",
+        "text": "Le suivi du nourrisson et de l’enfant est assuré avec la pédiatrie : croissance, vaccination et conseils adaptés à chaque âge."
+      }
+    ],
+    "practical": [
+      "CPN : première consultation avec le gynécologue, puis suivi avec la sage-femme",
+      "Les prestations proposées vous sont précisées lors du premier rendez-vous"
     ]
   },
   {
@@ -212,23 +287,58 @@ export const services: Service[] = [
     "priceFrom": null,
     "details": [
       "Calendrier vaccinal",
+      "Enfants et femmes enceintes",
       "Suivi des rappels"
-    ]
+    ],
+    "sections": [
+      {
+        "title": "Les vaccinations proposées",
+        "text": "Les vaccinations de routine suivent le calendrier vaccinal : elles concernent principalement les enfants et les femmes enceintes, avec un suivi organisé des rappels."
+      },
+      {
+        "title": "Modalités pratiques",
+        "text": "Présentez-vous avec le carnet de vaccination si vous en avez un : l’équipe vérifie les vaccins déjà effectués et planifie les rappels suivants."
+      }
+    ],
+    "practical": [
+      "Personnes concernées : enfants et femmes enceintes",
+      "Carnet de vaccination à présenter si disponible",
+      "Suivi des rappels organisé par l’équipe"
+    ],
+    "freeNotice": "Gratuité : vaccins gratuits pour les enfants de 0 à 5 ans, dans le cadre du programme de vaccination en cours à la clinique. Les bénéficiaires et conditions exactes sont précisés à l’accueil."
   },
   {
     "slug": "consultations-et-suivi-medical",
     "name": "Consultations et suivi médical",
     "category": "prestations-sante",
     "icon": "Stethoscope",
-    "description": "Des consultations pour les soins courants, les bilans de santé et le suivi médical, avec une orientation adaptée à vos besoins.",
+    "description": "Un accompagnement continu : accueil, consultation, orientation vers la spécialité adaptée, examens prescrits et suivi médical dans la durée.",
     "image": "consultation",
     "imageAlt": "Médecin réalisant une consultation avec un stéthoscope",
     "badges": [],
     "priceFrom": null,
     "details": [
-      "Soins courants",
-      "Bilans de santé",
-      "Suivi médical"
+      "Accueil et consultation",
+      "Orientation vers une spécialité",
+      "Examens prescrits et suivi"
+    ],
+    "sections": [
+      {
+        "title": "Votre parcours de soins",
+        "text": "L’accueil vous reçoit, la consultation évalue votre état de santé, puis le médecin vous oriente vers la spécialité adaptée si votre situation le nécessite."
+      },
+      {
+        "title": "Examens et prescriptions",
+        "text": "Les examens nécessaires (analyses, imagerie) sont prescrits par le médecin et réalisés au sein de la clinique selon disponibilité."
+      },
+      {
+        "title": "Une continuité d’accompagnement",
+        "text": "Le suivi ne s’arrête pas à la première consultation : l’équipe assure un accompagnement continu, de la consultation au contrôle des résultats et aux visites de suivi."
+      }
+    ],
+    "practical": [
+      "L’accueil général de la clinique est assuré 24h/24, 7j/7",
+      "Consultations de 7h00 à 20h00"
     ]
   }
 ];

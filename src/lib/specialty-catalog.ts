@@ -213,6 +213,45 @@ export const specialtyCatalog: SpecialtyEntry[] = [
     ],
     examens: [l("Examen bucco-dentaire complet", "Full oral examination"), l("Radiographie dentaire", "Dental X-ray")],
   },
+  {
+    slug: "orl", name: l("ORL—Oto-Rhino-Laryngologie", "ENT"), img: "https://images.pexels.com/photos/5206946/pexels-photo-5206946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    tagline: l("Oreille, nez et gorge", "Ear, nose and throat"),
+    intro: l("Consultations pour les troubles de l'oreille, du nez et de la gorge, ainsi que les difficultés d'audition.", "Consultations for ear, nose and throat disorders, as well as hearing difficulties."),
+    prestations: [
+      p("Consultation ORL", "ENT consultation"),
+      p("Surdité et troubles de l'audition", "Hearing loss and hearing disorders"),
+      p("Sinusites et rhinites répétées", "Recurrent sinusitis and rhinitis"),
+      p("Angines et maux de gorge", "Tonsillitis and sore throat"),
+      p("Nettoyage des oreilles et bouchons de cérumen", "Ear cleaning and earwax removal"),
+    ],
+    examens: [l("Examen otoscopique", "Otoscopic examination"), l("Test d'audition", "Hearing test")],
+  },
+  {
+    slug: "endocrinologie", name: l("Endocrinologie et diabétologie", "Endocrinology and diabetology"), img: "https://images.pexels.com/photos/11391942/pexels-photo-11391942.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    tagline: l("Équilibre hormonal et diabète", "Hormonal balance and diabetes"),
+    intro: l("Prise en charge des troubles hormonaux, notamment le diabète et les affections de la thyroïde.", "Care for hormonal disorders, notably diabetes and thyroid conditions."),
+    prestations: [
+      p("Consultation d'endocrinologie", "Endocrinology consultation"),
+      p("Suivi du diabète", "Diabetes follow-up"),
+      p("Affections de la thyroïde", "Thyroid conditions"),
+      p("Troubles hormonaux et métaboliques", "Hormonal and metabolic disorders"),
+      p("Éducation thérapeutique et conseils d'hygiène de vie", "Therapeutic education and lifestyle advice"),
+    ],
+    examens: [l("Glycémie et hémoglobine glyquée", "Blood sugar and HbA1c"), l("Bilan hormonal", "Hormonal panel"), l("Échographie thyroïdienne", "Thyroid ultrasound")],
+  },
+  {
+    slug: "dermatologie", name: l("Dermatologie", "Dermatology"), img: "https://images.pexels.com/photos/7446669/pexels-photo-7446669.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    tagline: l("La santé de votre peau, vos cheveux et vos ongles", "Skin, hair and nail health"),
+    intro: l("Diagnostic et prise en charge des maladies de la peau, des cheveux, des ongles et de certaines affections des muqueuses.", "Diagnosis and care for conditions of the skin, hair, nails and some mucosal conditions."),
+    prestations: [
+      p("Consultation dermatologique", "Dermatology consultation"),
+      p("Acné et boutons persistants", "Acne and persistent pimples"),
+      p("Eczéma et plaques cutanées", "Eczema and skin plaques"),
+      p("Infections de la peau", "Skin infections"),
+      p("Surveillance des grains de beauté", "Mole monitoring"),
+    ],
+    examens: [l("Examen dermatologique complet", "Full dermatological examination"), l("Observation et suivi des lésions", "Lesion observation and follow-up")],
+  },
 ];
 
 export const getSpecialty = (slug: string) => specialtyCatalog.find((s) => s.slug === slug);

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navbar";
 import {
   Activity,
   ArrowRight,
+  BadgeCheck,
   Baby,
   Bone,
   Brain,
@@ -14,6 +15,7 @@ import {
   Droplets,
   HandHeart,
   HeartPulse,
+  Info,
   ListChecks,
   MapPin,
   MessageCircle,
@@ -51,14 +53,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import laboratoireImage from "@/assets/service-laboratoire.jpg.asset.json";
-import pharmacieImage from "@/assets/service-pharmacie.jpg.asset.json";
-import orlImage from "@/assets/service-orl.jpg.asset.json";
-import endocrinologieImage from "@/assets/service-endocrinologie.jpg.asset.json";
-import neurologieImage from "@/assets/service-neurologie.jpg.asset.json";
-import neurochirurgieImage from "@/assets/service-neurochirurgie.jpg.asset.json";
-import maternelImage from "@/assets/service-maternel.jpg.asset.json";
-import consultationImage from "@/assets/service-consultation.jpg.asset.json";
+const laboratoireImage = "https://images.pexels.com/photos/8533045/pexels-photo-8533045.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const pharmacieImage = "https://images.pexels.com/photos/14797855/pexels-photo-14797855.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const orlImage = "https://images.pexels.com/photos/5206946/pexels-photo-5206946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const endocrinologieImage = "https://images.pexels.com/photos/11391942/pexels-photo-11391942.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const neurologieImage = "https://images.pexels.com/photos/39192371/pexels-photo-39192371.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const neurochirurgieImage = "https://images.pexels.com/photos/7089020/pexels-photo-7089020.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const maternelImage = "https://images.pexels.com/photos/34185226/pexels-photo-34185226.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+const consultationImage = "https://images.pexels.com/photos/5214992/pexels-photo-5214992.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 
 
 export const ICONS: Record<string, LucideIcon> = {
@@ -69,14 +71,14 @@ export const ICONS: Record<string, LucideIcon> = {
 const SERVICE_IMAGES: Record<string, string> = {
   radiologie: art2,
   vaccination: art3,
-  laboratoire: laboratoireImage.url,
-  pharmacie: pharmacieImage.url,
-  orl: orlImage.url,
-  endocrinologie: endocrinologieImage.url,
-  neurologie: neurologieImage.url,
-  neurochirurgie: neurochirurgieImage.url,
-  maternel: maternelImage.url,
-  consultation: consultationImage.url,
+  laboratoire: laboratoireImage,
+  pharmacie: pharmacieImage,
+  orl: orlImage,
+  endocrinologie: endocrinologieImage,
+  neurologie: neurologieImage,
+  neurochirurgie: neurochirurgieImage,
+  maternel: maternelImage,
+  consultation: consultationImage,
 };
 
 export interface ServicesSearch {
@@ -443,6 +445,35 @@ function ServiceDialog({ service, onClose }: { service: Service | null; onClose:
               <DialogDescription className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 {service.description}
               </DialogDescription>
+              {service.sections && (
+                <div className="mt-5 space-y-4">
+                  {service.sections.map((s) => (
+                    <div key={s.title}>
+                      <h4 className="text-sm font-bold text-navy">{s.title}</h4>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {service.practical && (
+                <div className="mt-5 rounded-lg bg-surface p-4">
+                  <h4 className="flex items-center gap-2 text-sm font-bold text-navy">
+                    <Info className="h-4 w-4 text-brand" /> Informations pratiques
+                  </h4>
+                  <ul className="mt-2 space-y-1.5">
+                    {service.practical.map((p) => (
+                      <li key={p} className="flex items-start gap-2 text-sm text-foreground">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {service.freeNotice && (
+                <p className="mt-4 flex items-start gap-2 rounded-lg border border-brand/30 bg-accent/50 p-3 text-xs text-navy">
+                  <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> {service.freeNotice}
+                </p>
+              )}
               {service.details.length > 0 && (
                 <ul className="mt-4 space-y-1.5">
                   {service.details.map((d) => (
