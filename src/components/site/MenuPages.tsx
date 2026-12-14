@@ -5,9 +5,9 @@ import { SiteLayout, Breadcrumb } from "./Layout";
 import { useT, pick, useLang } from "@/lib/i18n";
 import { promotions } from "@/lib/promotions";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import eyCampaign from "@/assets/campagne_oeil.png";
-import dentCampaign from "@/assets/campagne_dent.png";
-import prenatalCampaign from "@/assets/suivie_prenatal.png";
+import eyCampaign from "@/assets/vue.jpg";
+import dentCampaign from "@/assets/cdent.jpg";
+import prenatalCampaign from "@/assets/cpn1.jpg";
 
 function Hero({ title, sub }: { title: string; sub: string }) {
   return (

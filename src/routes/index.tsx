@@ -91,13 +91,33 @@ function Index() {
       </section>
 
       {/* STATS — overlapping card */}
-      <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
+      {/* <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
         <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl bg-card shadow-luxe md:grid-cols-4 md:divide-x">
-          {[{ n: <CountUp value={specialtyCatalog.length} />, l: "Spécialités médicales" }, { n: "24/7", l: "Urgences & garde" }, { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" }, { n: "0–5 ans", l: "Vaccins gratuits" }].map((x, k) => (
+          {[{ n: <CountUp value={specialtyCatalog.length} />, l: "Spécialités médicales" }, { n: "24h/24 - 7 J/7", l: "Urgences & garde" }, { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" }, { n: "0–5 ans", l: "Vaccins gratuits" }].map((x, k) => (
             <div key={k} className="p-6 text-center md:p-8"><div className="font-display text-4xl text-navy md:text-5xl">{typeof x.n === "string" ? tr(x.n) : x.n}</div><div className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{tr(x.l)}</div></div>
           ))}
         </div>
+      </div> */}
+
+      <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
+  <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl bg-card shadow-luxe md:grid-cols-4 md:divide-x">
+    {[
+      { n: <CountUp value={specialtyCatalog.length} />, l: "Spécialités médicales" },
+      { n: "24h/24 - 7 J/7", l: "Urgences & garde" },
+      { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" },
+      { n: "0–5 ans", l: "Vaccins gratuits" }
+    ].map((x, k) => (
+      <div key={k} className="px-3 py-8 text-center md:px-5 md:py-10">
+        <div className="whitespace-nowrap font-display text-3xl text-navy md:text-4xl lg:text-5xl">
+          {typeof x.n === "string" ? tr(x.n) : x.n}
+        </div>
+        <div className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {tr(x.l)}
+        </div>
       </div>
+    ))}
+  </div>
+</div>
 
       <div className="mt-10"><HomeReassurance /></div>
 
@@ -150,7 +170,7 @@ function Index() {
       </section>
 
       {/* OFFERS */}
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      {/* <section className="mx-auto max-w-7xl px-6 py-24">
         <Eyebrow>{tr("En ce moment")}</Eyebrow>
         <h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Nos offres du moment")}</h2>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -170,7 +190,7 @@ function Index() {
             </a>
           ))}
         </div>
-      </section>
+      </section> */}
 
             {/* STEPS */}
       <section className="mx-auto max-w-7xl px-6 pt-20">
@@ -234,7 +254,7 @@ function Index() {
         <div className="grid items-center gap-6 rounded-[2rem] bg-navy-deep p-10 text-navy-foreground md:grid-cols-[auto_1fr_auto] md:p-12">
           <div className="grid h-16 w-16 place-items-center rounded-2xl bg-destructive text-primary-foreground"><Zap className="h-7 w-7" /></div>
           <div><h2 className="font-display text-3xl md:text-4xl">{tr("Une urgence ? Nous sommes là 24h/24")}</h2><p className="mt-2 text-navy-foreground/75">{tr("Notre service d'urgence et de garde vous accueille jour et nuit, 7j/7.")}</p></div>
-          <a href="tel:+237652467154" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground"><Phone className="h-4 w-4" /> +237 652 467 154</a>
+          <a href="tel:+237686720678" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground"><Phone className="h-4 w-4" /> +237 686 720 678</a>
         </div>
       </section>
 
@@ -274,7 +294,7 @@ function Index() {
           </div>
         </div>
       </section>
-      <div className="mt-16"><PromoTicker /></div>
+      {/* <div className="mt-16"><PromoTicker /></div> */}
 
 
       <SiteFooter />

@@ -123,8 +123,8 @@ export function Navbar() {
           <div className="hidden items-center gap-2 md:flex lg:hidden 2xl:flex">
             <Phone className="h-4 w-4 text-navy" />
             <div className="leading-tight">
-              <div className="text-sm font-bold text-navy">+237 652 467 154</div>
-              <div className="text-[10px] text-muted-foreground">{t("Lun - Dim 24h/24", "Mon - Sun 24/7")}</div>
+              <div className="text-sm font-bold text-navy">+237 686 720 678</div>
+              <div className="text-[10px] text-muted-foreground">{t("Lun - Dim 24h/24", "Mon - Sun 24h/24")}</div>
             </div>
           </div>
           <Link to="/" hash="rdv" className="site-action flex items-center gap-2 whitespace-nowrap rounded-lg bg-navy px-3 py-2.5 sm:px-5 text-sm font-semibold text-navy-foreground">

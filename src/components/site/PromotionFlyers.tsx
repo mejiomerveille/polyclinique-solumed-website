@@ -10,9 +10,9 @@ import {
 import type { CarouselApi } from "@/components/ui/carousel";
 import { useT } from "@/lib/i18n";
 
-import ey_campaign from "@/assets/campagne_oeil.png";
-import dentel_campaign from "@/assets/campagne_dent.png";
-import suivie from "@/assets/suivie_prenatal.png";
+import ey_campaign from "@/assets/vue.jpg";
+import dentel_campaign from "@/assets/dent.jpg";
+import suivie from "@/assets/cpn1.jpg";
 
 const flyers = [
   {
