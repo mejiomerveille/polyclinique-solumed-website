@@ -6,7 +6,7 @@ import { useT, pick, useLang } from "@/lib/i18n";
 import { promotions } from "@/lib/promotions";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import eyCampaign from "@/assets/vue.jpg";
-import dentCampaign from "@/assets/cdent.jpg";
+import dentCampaign from "@/assets/dent.jpg";
 import prenatalCampaign from "@/assets/cpn1.jpg";
 
 function Hero({ title, sub }: { title: string; sub: string }) {
