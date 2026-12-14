@@ -1,5 +1,6 @@
 
 import { useEffect, useCallback, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   Carousel,
   CarouselContent,
@@ -9,6 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import type { CarouselApi } from "@/components/ui/carousel";
 import { useT } from "@/lib/i18n";
+import { ArrowRight } from "lucide-react";
 
 import ey_campaign from "@/assets/vue.jpg";
 import dentel_campaign from "@/assets/dent.jpg";
@@ -93,13 +95,21 @@ export function PromotionFlyers() {
                 key={flyer.id}
                 className="basis-full pl-0"
               >
-                <div className="flex w-full items-center justify-center overflow-hidden rounded-xl bg-white">
+                <div className="relative flex w-full items-center justify-center overflow-hidden rounded-xl bg-white">
                   <img
                     src={flyer.image}
                     alt={flyer.alt}
                     loading="eager"
                     className="block h-auto max-h-[500px] w-full object-contain"
                   />
+                  <Link
+                    to="/promotions"
+                    search={{ campagne: flyer.id }}
+                    className="absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-brand-green px-6 py-2.5 text-sm font-semibold text-white shadow-luxe transition hover:bg-brand-green/90"
+                  >
+                    {t("Voir les détails", "See details")}
+                    <ArrowRight className="size-4" />
+                  </Link>
                 </div>
               </CarouselItem>
             ))}

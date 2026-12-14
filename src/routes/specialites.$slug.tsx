@@ -107,6 +107,22 @@ function Page() {
           <h1 className="mt-4 max-w-2xl font-display text-4xl md:text-6xl">{t(sp.name)}</h1>
           <p className="mt-4 max-w-xl text-xl">{t(sp.tagline)}</p>
           <p className="mt-3 max-w-xl text-navy-foreground/80">{t(sp.intro)}</p>
+          {detail && (
+            <div className="mt-8 max-w-2xl space-y-4">
+              <div className="rounded-2xl border-l-4 border-gold bg-navy-foreground/10 p-5 backdrop-blur-sm">
+                <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gold">
+                  <Info className="h-4 w-4" />{t("De quoi s'agit-il ?", "What is it?")}
+                </h2>
+                <p className="mt-2 leading-relaxed text-navy-foreground">{t(detail.definition)}</p>
+              </div>
+              <div className="rounded-2xl border-l-4 border-brand-green bg-brand-green/15 p-5 backdrop-blur-sm">
+                <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-brand-green">
+                  <Stethoscope className="h-4 w-4" />{t("Quand consulter ?", "When to consult?")}
+                </h2>
+                <p className="mt-2 leading-relaxed text-navy-foreground">{t(detail.whenToConsult[0] as L)}</p>
+              </div>
+            </div>
+          )}
           <ContactButtons />
         </div>
       </section>

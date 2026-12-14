@@ -1,5 +1,5 @@
 globalThis.__nitro_main__ = import.meta.url;
-import { n as defineLazyEventHandler, r as HTTPError, t as H3Core } from "./_libs/h3+rou3+srvx.mjs";
+import { i as HTTPError, n as defineLazyEventHandler, t as H3Core } from "./_libs/h3+rou3+srvx.mjs";
 import { r as NodeResponse } from "./_libs/h3-v2+rou3+srvx.mjs";
 //#region #nitro-vite-setup
 function lazyService(loader) {
@@ -39,11 +39,11 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		return r;
 	};
 })();
-var _lazy_vrqMmV = defineLazyEventHandler(() => import("./_chunks/renderer-template.mjs"));
+var _lazy_8t0zPU = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
 var findRoute = /* @__PURE__ */ (() => {
 	const data = {
 		route: "/**",
-		handler: _lazy_vrqMmV
+		handler: _lazy_8t0zPU
 	};
 	return ((_m, p) => {
 		return {
