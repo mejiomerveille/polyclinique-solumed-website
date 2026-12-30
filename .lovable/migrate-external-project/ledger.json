@@ -1,90 +1,90 @@
 {
-  "source": "https://github.com/mejiomerveille/polyclinique-solumed-website",
-  "source_commit": "7cdd474",
+  "source": "https://github.com/mejiomerveille/solumed-website-preview",
+  "source_commit": "593bb999dc05f2d536f475b5990b069f75902536",
   "capabilities": [
     {
       "capability": "application_code",
       "source": "TanStack Start/React source tree",
       "outcome": "migrate",
-      "status": "verified",
-      "next_action": "None"
+      "status": "in_progress",
+      "next_action": "Restore source and verify the running app."
     },
     {
       "capability": "routes",
       "source": "Accueil, spécialités, services, prestations, équipements, promotions, actualités, témoignages, à propos et contact",
       "outcome": "preserve",
-      "status": "verified",
-      "next_action": "None"
+      "status": "in_progress",
+      "next_action": "Verify all restored routes."
     },
     {
       "capability": "assets",
       "source": "Bundled images and Lovable asset pointers",
       "outcome": "preserve",
-      "status": "verified",
-      "next_action": "None"
+      "status": "in_progress",
+      "next_action": "Verify image rendering."
+    },
+    {
+      "capability": "testimonial_videos",
+      "source": "Two user-supplied MP4 files",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Upload videos, add posters and build the testimonials page."
     },
     {
       "capability": "bilingual_ui",
       "source": "French/English local language preference",
       "outcome": "preserve",
-      "status": "verified",
-      "next_action": "None"
+      "status": "pending",
+      "next_action": "Verify French and English rendering."
     },
     {
       "capability": "appointment_form",
-      "source": "Client-only confirmation; no persistence or delivery detected",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "None"
+      "source": "Server function storing appointment_requests and notifying the owner",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Connect Lovable Cloud and verify submission."
     },
     {
       "capability": "contact_form",
-      "source": "Client-only form; no persistence or delivery detected",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "None"
-    },
-    {
-      "capability": "external_links",
-      "source": "Telephone, WhatsApp and Google Maps links",
+      "source": "Server function storing contact_submissions and notifying the owner",
       "outcome": "preserve",
-      "status": "verified",
-      "next_action": "None"
+      "status": "pending",
+      "next_action": "Connect Lovable Cloud and verify submission."
     },
     {
       "capability": "schema",
-      "source": "No application schema detected",
+      "source": "drizzle/migrations/0000_create_private_form_submissions.sql",
       "outcome": "migrate",
-      "status": "verified",
-      "next_action": "None"
+      "status": "pending",
+      "next_action": "Apply the existing Lovable Cloud schema."
     },
     {
       "capability": "records",
-      "source": "No database or record export detected",
-      "outcome": "not_applicable",
-      "status": "not_applicable",
-      "next_action": "None"
+      "source": "No record export supplied",
+      "outcome": "pending",
+      "status": "blocked",
+      "next_action": "Request existing contact and appointment exports if they exist."
     },
     {
       "capability": "auth_identities",
-      "source": "No authentication detected",
+      "source": "No user authentication detected",
       "outcome": "not_applicable",
       "status": "not_applicable",
       "next_action": "None"
     },
     {
       "capability": "authorization",
-      "source": "No protected areas detected",
-      "outcome": "not_applicable",
-      "status": "not_applicable",
-      "next_action": "None"
+      "source": "Private form tables with RLS and service-role-only writes",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify private form tables after Cloud setup."
     },
     {
       "capability": "storage",
-      "source": "No remote file storage detected",
-      "outcome": "not_applicable",
-      "status": "not_applicable",
-      "next_action": "None"
+      "source": "Two uploaded testimonial videos",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Store video media as Lovable Assets."
     },
     {
       "capability": "payments",
@@ -95,10 +95,10 @@
     },
     {
       "capability": "email",
-      "source": "No email delivery integration detected",
-      "outcome": "migrate",
-      "status": "verified",
-      "next_action": "None"
+      "source": "@lovable.dev/email-js owner notifications",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Verify after Cloud setup."
     },
     {
       "capability": "ai",
@@ -116,10 +116,10 @@
     },
     {
       "capability": "public_endpoints",
-      "source": "SSR server wrapper only; no public API endpoints detected",
+      "source": "SSR server wrapper and form server functions",
       "outcome": "preserve",
-      "status": "verified",
-      "next_action": "None"
+      "status": "pending",
+      "next_action": "Verify forms and routes."
     },
     {
       "capability": "callbacks_webhooks_schedules",
@@ -130,31 +130,24 @@
     },
     {
       "capability": "secrets",
-      "source": "No environment variables or secrets detected",
-      "outcome": "not_applicable",
-      "status": "not_applicable",
-      "next_action": "None"
+      "source": "Cloud environment variables; source .env excluded",
+      "outcome": "preserve",
+      "status": "pending",
+      "next_action": "Use Lovable Cloud-provided environment variables."
     },
     {
       "capability": "cutover",
-      "source": "GitHub repository imported into empty Lovable project",
+      "source": "GitHub repository and Netlify URL supplied",
       "outcome": "migrate",
-      "status": "verified",
-      "next_action": "None"
+      "status": "in_progress",
+      "next_action": "Preview restored site; publish when the user is ready."
     },
     {
       "capability": "verification",
       "source": "Build, tests, routes and browser rendering",
       "outcome": "verify",
-      "status": "verified",
-      "next_action": "None"
+      "status": "pending",
+      "next_action": "Run checks after integration."
     }
-  ],
-  "verification_summary": {
-    "build": "passed",
-    "tests": "7 passed",
-    "routes": "10 main routes and 16 specialty routes returned 200",
-    "browser": "French/English, navigation, images and mobile menu checked",
-    "forms": "One appointment and one contact submission stored; two owner emails sent; test rows deleted"
-  }
+  ]
 }

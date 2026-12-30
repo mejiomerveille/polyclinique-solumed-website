@@ -210,7 +210,7 @@ function Index() {
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="flex items-end justify-between">
           <div><h2 className="font-display text-4xl text-navy md:text-5xl">{tr("Ils nous font confiance")}</h2><p className="mt-1 text-sm text-muted-foreground">{tr("Des centaines de patients nous font déjà confiance. Voici leurs témoignages.")}</p></div>
-          <a className="hidden items-center gap-2 rounded-lg border border-navy/30 px-4 py-2 text-xs font-semibold text-navy md:flex">{tr("Voir tous les avis")}<ArrowRight className="h-3 w-3" /></a>
+          <Link to="/temoignages" className="hidden items-center gap-2 rounded-lg border border-navy/30 px-4 py-2 text-xs font-semibold text-navy md:flex">{tr("Voir tous les avis")}<ArrowRight className="h-3 w-3" /></Link>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {reviews.map((r) => (

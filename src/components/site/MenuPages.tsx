@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Scan, FlaskConical, Pill, Baby, Syringe, Stethoscope, Tag, PlayCircle, MessageCircle, CalendarDays, ArrowRight, X, BadgeCheck, CalendarClock, MapPin, Phone } from "lucide-react";
+import { Scan, FlaskConical, Pill, Baby, Syringe, Stethoscope, Tag, MessageCircle, CalendarDays, ArrowRight, X, BadgeCheck, CalendarClock, MapPin, Phone } from "lucide-react";
 import { SiteLayout, Breadcrumb } from "./Layout";
+import { TestimonialVideos } from "./TestimonialVideos";
 import { useT, useLang, pick } from "@/lib/i18n";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import eyCampaign from "@/assets/vue.jpg";
@@ -642,9 +643,8 @@ export function TemoignagesPage() {
   return (
     <SiteLayout>
       <Hero title={t("Témoignages", "Testimonials")} sub={t("La parole à nos patients.", "In our patients’ words.")} />
-      <section className="mx-auto max-w-3xl px-5 py-16 text-center">
-        <PlayCircle className="mx-auto size-14 text-brand-green" />
-        <p className="mt-4 text-muted-foreground">{t("Les vidéos de témoignages de nos patients seront bientôt disponibles ici.", "Video testimonials from our patients will be available here soon.")}</p>
+      <TestimonialVideos />
+      <section className="bg-background px-5 pb-20 text-center">
         <Cta />
       </section>
     </SiteLayout>
