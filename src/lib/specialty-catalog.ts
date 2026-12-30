@@ -12,246 +12,246 @@ import neuro from "@/assets/sp-neurologie.jpg";
 import rhumato from "@/assets/sp-rhumatologie.jpg";
 import ophtalmo from "@/assets/sp-ophtalmologie.jpg";
 import dentist from "@/assets/dentist.jpg";
+import clinic from "@/assets/clinic.jpg";
+import maternite from "@/assets/sp-maternite.jpg";
+import doctor from "@/assets/doctor.jpg";
+import nurse from "@/assets/nurse.jpg";
+import radiologie from "@/assets/radiologie-examen.jpg";
+import laboratoire from "@/assets/laboratoire-analyses.jpg";
+import vaccine from "@/assets/vaccine.jpg";
+import pharmacie from "@/assets/pharmacie-conseil.jpg";
 
-/** A highlighted term shown in bold italics, e.g. "(myopie, hypermétropie…)". */
-export type Prestation = { text: L; detail?: L };
+export type CareFamilyId = "urgences" | "mere-enfant" | "sante-quotidienne" | "chirurgie" | "sens" | "diagnostic";
+
+export type CareFamily = {
+  id: CareFamilyId;
+  name: L;
+  description: L;
+};
 
 export type SpecialtyEntry = {
   slug: string;
+  family: CareFamilyId;
   name: L;
   tagline: L;
   intro: L;
   img: string;
-  prestations: Prestation[];
-  examens: L[];
 };
 
-const p = (fr: string, en: string, dfr?: string, den?: string): Prestation =>
-  dfr ? { text: { fr, en }, detail: { fr: dfr, en: den ?? dfr } } : { text: { fr, en } };
 const l = (fr: string, en: string): L => ({ fr, en });
 
-// The official list of the polyclinic's specialties, in display order.
+/** Les six familles éditoriales du contenu validé par la direction. */
+export const careFamilies: CareFamily[] = [
+  {
+    id: "urgences",
+    name: l("Quand chaque minute compte", "When every minute counts"),
+    description: l("Certains jours ne peuvent pas attendre. Nos portes sont ouvertes jour et nuit, et les soins commencent dès votre arrivée.", "Some days cannot wait. Our doors are open day and night, and help starts the moment you arrive."),
+  },
+  {
+    id: "mere-enfant",
+    name: l("La mère et l’enfant", "Mother and child"),
+    description: l("Des premiers battements de cœur aux années d’école, nous prenons soin de ceux que vous aimez le plus.", "From the first heartbeat to the last school exam, we care for those you love most."),
+  },
+  {
+    id: "sante-quotidienne",
+    name: l("La santé de tous les jours et dans la durée", "Everyday and long-term health"),
+    description: l("La santé se construit une visite après l’autre. Quel que soit votre souci, il y a une porte d’entrée.", "Good health is built one visit at a time. Whatever is troubling you, there is a place to start."),
+  },
+  {
+    id: "chirurgie",
+    name: l("Chirurgie et soins spécialisés", "Surgery and specialised care"),
+    description: l("Des explications claires, des conseils honnêtes et un suivi attentif, avant et après tout geste.", "Clear explanations, honest advice and careful follow-up, before and after any procedure."),
+  },
+  {
+    id: "sens",
+    name: l("La vue, l’ouïe et le sourire", "Sight, hearing and smile"),
+    description: l("Ces petits soucis pèsent sur chaque instant de la journée. Corrigeons-les.", "Small troubles here affect every moment of the day. Let us put them right."),
+  },
+  {
+    id: "diagnostic",
+    name: l("Diagnostic, prévention et pharmacie", "Diagnosis, prevention and pharmacy"),
+    description: l("Des analyses fiables, la prévention et les bons médicaments, sous un même toit.", "Accurate tests, protection and the right medicines, all under one roof."),
+  },
+];
+
+/** Les 29 unités de soins, dans l’ordre des documents français et anglais du PDG. */
 export const specialtyCatalog: SpecialtyEntry[] = [
   {
-    slug: "pediatrie", name: l("Pédiatrie", "Paediatrics"), img: pediatrie,
-    tagline: l("Des soins tout en douceur pour vos enfants", "Gentle care for your children"),
-    intro: l("Le suivi de la santé de votre enfant, de la naissance à l'adolescence.", "Your child's health, from birth to adolescence."),
-    prestations: [
-      p("Consultation pédiatrique", "Paediatric consultation"),
-      p("Suivi de la croissance et du développement", "Growth and development monitoring"),
-      p("Vaccination de l'enfant", "Childhood vaccination", "calendrier vaccinal", "vaccination schedule"),
-      p("Prise en charge des maladies infantiles", "Treatment of childhood illnesses", "paludisme, fièvre, infections respiratoires, diarrhées", "malaria, fever, respiratory infections, diarrhoea"),
-      p("Conseils nutritionnels et allaitement", "Nutrition and breastfeeding advice"),
-    ],
-    examens: [l("Bilan de croissance", "Growth assessment"), l("Test de diagnostic rapide du paludisme", "Rapid malaria test"), l("Bilan sanguin de l'enfant", "Child blood tests")],
+    slug: "urgences", family: "urgences", img: clinic,
+    name: l("Service des urgences", "Emergency Unit"),
+    tagline: l("Une équipe prête, à toute heure.", "A team ready at any hour."),
+    intro: l("Un moment d’angoisse paraît moins lourd quand quelqu’un prend le relais. Venez : nous prenons soin de vous et informons vos proches.", "A frightening moment feels smaller when someone takes charge. Come in: we will look after you, and keep your family informed."),
   },
   {
-    slug: "neonatologie", name: l("Néonatologie", "Neonatology"), img: neonat,
-    tagline: l("Veiller sur vos nouveau-nés dès les premiers jours", "Caring for newborns from day one"),
-    intro: l("Une prise en charge spécialisée du nouveau-né, y compris prématuré.", "Specialised care for newborns, including premature babies."),
-    prestations: [
-      p("Examen du nouveau-né", "Newborn examination"),
-      p("Prise en charge des prématurés", "Care for premature babies"),
-      p("Surveillance de l'ictère néonatal", "Neonatal jaundice monitoring", "jaunisse du nouveau-né", "newborn jaundice"),
-      p("Prise en charge des infections néonatales", "Treatment of neonatal infections"),
-      p("Accompagnement des parents et de l'allaitement", "Support for parents and breastfeeding"),
-    ],
-    examens: [l("Bilan néonatal", "Neonatal screening"), l("Dosage de la bilirubine", "Bilirubin test"), l("Surveillance en couveuse", "Incubator monitoring")],
+    slug: "bloc-operatoire", family: "urgences", img: chirurgie,
+    name: l("Bloc opératoire", "Operating Theatre"),
+    tagline: l("Un bloc bien équipé, ouvert jour et nuit.", "A well-equipped theatre, open day and night."),
+    intro: l("Une opération compte dans une vie. Nous vous expliquons chaque étape et restons à vos côtés jusqu’au réveil et au rétablissement.", "An operation is a big moment in any life. We explain each step, answer your questions and stay with you until you wake and recover."),
   },
   {
-    slug: "gynecologie", name: l("Gynécologie", "Gynaecology"), img: gyneco,
-    tagline: l("La santé de la femme à chaque étape de la vie", "Women's health at every stage of life"),
-    intro: l("Suivi gynécologique, grossesse et santé reproductive.", "Gynaecological care, pregnancy and reproductive health."),
-    prestations: [
-      p("Consultation gynécologique", "Gynaecological consultation"),
-      p("Suivi de grossesse", "Pregnancy follow-up", "consultations prénatales", "antenatal visits"),
-      p("Dépistage du cancer du col et du sein", "Cervical and breast cancer screening"),
-      p("Planification familiale", "Family planning"),
-      p("Prise en charge de l'infertilité et des troubles du cycle", "Infertility and menstrual disorder care"),
-      p("Prise en charge des infections gynécologiques", "Treatment of gynaecological infections"),
-    ],
-    examens: [l("Échographie pelvienne et obstétricale", "Pelvic and obstetric ultrasound"), l("Frottis cervico-vaginal", "Pap smear"), l("Examen des seins", "Breast examination")],
+    slug: "anesthesie-reanimation", family: "urgences", img: chirurgie,
+    name: l("Anesthésie et réanimation", "Anaesthesia and Intensive Care"),
+    tagline: l("Veiller sur vous quand chaque instant compte.", "Watching over you when every moment counts."),
+    intro: l("Il est naturel d’avoir peur de « s’endormir ». Confiez-nous vos inquiétudes : veiller sur vous est tout notre métier.", "It is natural to feel nervous before ‘going to sleep’. Tell us your worries: watching over you is our whole job."),
   },
   {
-    slug: "medecine-generale", name: l("Médecine générale", "General medicine"), img: generale,
-    tagline: l("Votre premier recours pour toute la famille", "Your first point of care for the whole family"),
-    intro: l("Prévention, diagnostic et traitement des maladies courantes.", "Prevention, diagnosis and treatment of common conditions."),
-    prestations: [
-      p("Consultation générale", "General consultation"),
-      p("Prise en charge des maladies courantes", "Treatment of common illnesses", "paludisme, typhoïde, grippe, infections", "malaria, typhoid, flu, infections"),
-      p("Certificats médicaux", "Medical certificates", "école, travail, sport", "school, work, sport"),
-      p("Bilan de santé et visite pré-emploi", "Health check and pre-employment exam"),
-      p("Orientation vers le spécialiste adapté", "Referral to the right specialist"),
-    ],
-    examens: [l("Examen clinique complet", "Full clinical examination"), l("Prise de tension et glycémie", "Blood pressure and blood sugar check"), l("Bilan sanguin de base", "Basic blood tests")],
+    slug: "gynecologie", family: "mere-enfant", img: gyneco,
+    name: l("Gynécologie", "Gynaecology"),
+    tagline: l("Votre santé de femme, à chaque âge, en toute confidentialité.", "Your health as a woman, at every age, in full confidence."),
+    intro: l("Certaines questions sont difficiles à poser. Ici, vous les posez en toute discrétion, sans jugement.", "Some questions are hard to ask. Here you can ask them quietly, without judgement, and leave with clear answers."),
   },
   {
-    slug: "chirurgie-generale", name: l("Chirurgie générale", "General surgery"), img: chirurgie,
-    tagline: l("Des interventions sûres par une équipe expérimentée", "Safe procedures by an experienced team"),
-    intro: l("Consultations et interventions chirurgicales courantes.", "Consultations and common surgical procedures."),
-    prestations: [
-      p("Consultation de chirurgie", "Surgical consultation"),
-      p("Chirurgie des hernies", "Hernia surgery", "inguinale, ombilicale", "inguinal, umbilical"),
-      p("Appendicectomie", "Appendectomy"),
-      p("Ablation de kystes, lipomes et abcès", "Removal of cysts, lipomas and abscesses"),
-      p("Petite chirurgie et soins des plaies", "Minor surgery and wound care"),
-      p("Suivi post-opératoire", "Post-operative follow-up"),
-    ],
-    examens: [l("Bilan pré-opératoire", "Pre-operative assessment"), l("Échographie abdominale", "Abdominal ultrasound")],
+    slug: "consultation-prenatale", family: "mere-enfant", img: maternite,
+    name: l("Consultation prénatale (CPN)", "Antenatal Care (ANC)"),
+    tagline: l("Une grossesse sereine, une visite après l’autre.", "A healthy pregnancy, one visit at a time."),
+    intro: l("Attendre un bébé apporte de la joie et des questions. Venez avec les deux : nous vous suivons, vous et votre enfant, jusqu’à la naissance.", "Waiting for a baby brings joy and questions. Come with both: we will follow you and your little one all the way to birth."),
   },
   {
-    slug: "urologie", name: l("Urologie", "Urology"), img: urologie,
-    tagline: l("Reins, voies urinaires et santé masculine", "Kidneys, urinary tract and men's health"),
-    intro: l("Diagnostic et traitement des troubles urinaires et génitaux.", "Diagnosis and treatment of urinary and genital disorders."),
-    prestations: [
-      p("Consultation d'urologie", "Urology consultation"),
-      p("Prise en charge de la prostate", "Prostate care", "adénome, dépistage du cancer", "enlargement, cancer screening"),
-      p("Calculs urinaires", "Urinary stones"),
-      p("Infections urinaires à répétition", "Recurrent urinary infections"),
-      p("Troubles de l'érection et infertilité masculine", "Erectile dysfunction and male infertility"),
-    ],
-    examens: [l("Échographie rénale et prostatique", "Kidney and prostate ultrasound"), l("Dosage du PSA", "PSA test"), l("Examen cytobactériologique des urines (ECBU)", "Urine culture")],
+    slug: "neonatologie", family: "mere-enfant", img: neonat,
+    name: l("Néonatologie", "Neonatology"),
+    tagline: l("Les premiers jours comptent : nous veillons sur votre nouveau-né.", "The first days matter: we watch over your newborn."),
+    intro: l("Les premiers jours sont tendres et parfois inquiétants. Votre tout-petit est suivi de près, et vous n’êtes jamais seuls.", "Those first days can be tender and worrying. Your tiny one is watched closely, and you are never left to wonder alone."),
   },
   {
-    slug: "traumatologie-orthopedie", name: l("Traumatologie et orthopédie", "Traumatology and orthopaedics"), img: ortho,
-    tagline: l("Retrouver votre mobilité", "Get moving again"),
-    intro: l("Os, articulations, fractures et traumatismes.", "Bones, joints, fractures and injuries."),
-    prestations: [
-      p("Consultation d'orthopédie", "Orthopaedic consultation"),
-      p("Prise en charge des fractures et entorses", "Treatment of fractures and sprains", "plâtre, attelle, chirurgie", "cast, splint, surgery"),
-      p("Luxations et traumatismes du sport", "Dislocations and sports injuries"),
-      p("Douleurs du dos, du genou et de la hanche", "Back, knee and hip pain"),
-      p("Suivi et rééducation après traumatisme", "Follow-up and rehabilitation after injury"),
-    ],
-    examens: [l("Radiographie osseuse", "Bone X-ray"), l("Examen clinique ostéo-articulaire", "Bone and joint examination")],
+    slug: "pediatrie", family: "mere-enfant", img: pediatrie,
+    name: l("Pédiatrie", "Paediatrics"),
+    tagline: l("Grandir en bonne santé, de la petite enfance à l’adolescence.", "Growing up healthy, from infancy to adolescence."),
+    intro: l("Quand votre enfant va mal, tout s’arrête. Nous vous écoutons d’abord, car vous le connaissez mieux que personne.", "When your child is unwell, your whole world stops. We listen to you first, because you know your child best."),
   },
   {
-    slug: "medecine-interne", name: l("Médecine interne", "Internal medicine"), img: interne,
-    tagline: l("Une approche globale de votre santé", "A holistic approach to your health"),
-    intro: l("Prise en charge des maladies complexes et chroniques de l'adulte.", "Care for complex and chronic adult conditions."),
-    prestations: [
-      p("Consultation de médecine interne", "Internal medicine consultation"),
-      p("Suivi du diabète et de l'hypertension", "Diabetes and high blood pressure follow-up"),
-      p("Maladies infectieuses", "Infectious diseases", "fièvres prolongées, hépatites, VIH", "prolonged fevers, hepatitis, HIV"),
-      p("Bilan de santé complet", "Comprehensive health check"),
-      p("Maladies chroniques et multiples", "Chronic and multiple conditions"),
-    ],
-    examens: [l("Bilan sanguin complet", "Full blood panel"), l("Glycémie et hémoglobine glyquée", "Blood sugar and HbA1c"), l("Bilan rénal et hépatique", "Kidney and liver tests")],
+    slug: "chirurgie-pediatrique", family: "mere-enfant", img: pediatrie,
+    name: l("Chirurgie pédiatrique", "Paediatric Surgery"),
+    tagline: l("Opérer l’enfant avec des soins pensés pour lui.", "Surgery with care designed for children."),
+    intro: l("Aucun parent n’entend le mot « opération » sereinement. Nous prenons le temps d’expliquer et traitons votre enfant avec douceur.", "No parent hears the word ‘operation’ calmly. We take time to explain, and we treat your child gently."),
   },
   {
-    slug: "cardiologie", name: l("Cardiologie", "Cardiology"), img: cardio,
-    tagline: l("Prenez soin de votre cœur", "Take care of your heart"),
-    intro: l("Prévention, diagnostic et traitement des maladies du cœur et des vaisseaux.", "Prevention, diagnosis and treatment of heart and vessel disease."),
-    prestations: [
-      p("Consultation de cardiologie", "Cardiology consultation"),
-      p("Prise en charge de l'hypertension artérielle", "High blood pressure management"),
-      p("Suivi de l'insuffisance cardiaque", "Heart failure follow-up"),
-      p("Bilan des douleurs thoraciques et palpitations", "Assessment of chest pain and palpitations"),
-      p("Bilan cardiaque avant sport ou chirurgie", "Heart check before sport or surgery"),
-    ],
-    examens: [l("Électrocardiogramme (ECG)", "Electrocardiogram (ECG)"), l("Échographie cardiaque", "Echocardiography"), l("Holter tensionnel", "Ambulatory blood pressure monitoring")],
+    slug: "medecine-generale", family: "sante-quotidienne", img: generale,
+    name: l("Médecine générale", "General Medicine"),
+    tagline: l("Votre premier interlocuteur santé.", "Your first point of contact for health."),
+    intro: l("Vous ne savez pas où aller ? Commencez ici. Nous vous écoutons, vous examinons et vous orientons.", "Not sure where to go? Start here. We will listen, examine you and point you the right way."),
   },
   {
-    slug: "neurologie", name: l("Neurologie", "Neurology"), img: neuro,
-    tagline: l("Santé du cerveau et du système nerveux", "Brain and nervous system health"),
-    intro: l("Diagnostic et suivi des troubles neurologiques.", "Diagnosis and follow-up of neurological disorders."),
-    prestations: [
-      p("Consultation de neurologie", "Neurology consultation"),
-      p("Prise en charge des maux de tête et migraines", "Headache and migraine care"),
-      p("Épilepsie et convulsions", "Epilepsy and seizures"),
-      p("Suivi après un AVC", "Stroke follow-up"),
-      p("Troubles de la mémoire et maladie de Parkinson", "Memory disorders and Parkinson's disease"),
-      p("Douleurs et engourdissements des membres", "Limb pain and numbness"),
-    ],
-    examens: [l("Examen neurologique complet", "Full neurological examination"), l("Électroencéphalogramme (EEG)", "Electroencephalogram (EEG)")],
+    slug: "medecine-interne", family: "sante-quotidienne", img: interne,
+    name: l("Médecine interne", "Internal Medicine"),
+    tagline: l("Une vision globale quand plusieurs problèmes se croisent.", "The whole picture when several problems overlap."),
+    intro: l("Fatigué d’aller d’un endroit à l’autre sans réponse ? Faisons le point ensemble, sur tous vos symptômes.", "Tired of going from one place to another without answers? Let us look at the whole picture with you."),
   },
   {
-    slug: "rhumatologie", name: l("Rhumatologie", "Rheumatology"), img: rhumato,
-    tagline: l("Soulager vos articulations", "Relief for your joints"),
-    intro: l("Maladies des articulations, des os et des muscles.", "Joint, bone and muscle conditions."),
-    prestations: [
-      p("Consultation de rhumatologie", "Rheumatology consultation"),
-      p("Arthrose et douleurs articulaires", "Osteoarthritis and joint pain"),
-      p("Goutte et polyarthrite", "Gout and polyarthritis"),
-      p("Lombalgies, sciatiques et douleurs du cou", "Low back pain, sciatica and neck pain"),
-      p("Ostéoporose", "Osteoporosis"),
-    ],
-    examens: [l("Dosage de l'acide urique", "Uric acid test"), l("Bilan inflammatoire", "Inflammation tests"), l("Radiographie des articulations", "Joint X-ray")],
+    slug: "cardiologie", family: "sante-quotidienne", img: cardio,
+    name: l("Cardiologie", "Cardiology"),
+    tagline: l("Prendre soin de son cœur avant l’alerte.", "Care for your heart before the warning comes."),
+    intro: l("Votre cœur travaille pour vous jour et nuit. Un contrôle simple aujourd’hui protège bien des lendemains.", "Your heart works for you day and night. A simple check today can protect many tomorrows."),
   },
   {
-    slug: "ophtalmologie", name: l("Ophtalmologie", "Ophthalmology"), img: ophtalmo,
-    tagline: l("Prenez soin de votre vue", "Take care of your eyesight"),
-    intro: l("Consultation, dépistage et suivi des maladies de l'œil.", "Eye consultations, screening and follow-up."),
-    prestations: [
-      p("Consultation et examen de la vue", "Eye consultation and examination"),
-      p("Dépistage des troubles de la vision", "Vision disorder screening", "myopie, hypermétropie, astigmatisme…", "myopia, hyperopia, astigmatism…"),
-      p("Mesure de la tension de l'œil, dépistage et suivi de la cataracte", "Eye pressure measurement, cataract screening and follow-up", "dépistage du glaucome", "glaucoma screening"),
-      p("Suivi des yeux de l'enfant", "Children's eye care"),
-      p("Suivi des patients diabétiques et hypertendus", "Eye follow-up for diabetic and hypertensive patients"),
-      p("Prise en charge des infections et allergies de l'œil", "Treatment of eye infections and allergies"),
-    ],
-    examens: [
-      l("Réfractométrie automatique non dilatée (examen des lunettes pour les plus de 40 ans)", "Automated non-dilated refractometry (glasses test for over-40s)"),
-      l("Réfractométrie dilatée (moins de 40 ans, avec deux collyres)", "Dilated refractometry (under-40s, with two eye drops)"),
-      l("Tonométrie / pression intraoculaire", "Tonometry / intraocular pressure"),
-      l("Fond d'œil", "Fundus examination"),
-      l("Gonioscopie", "Gonioscopy"),
-      l("Verre à trois miroirs", "Three-mirror lens examination"),
-    ],
+    slug: "pneumologie", family: "sante-quotidienne", img: interne,
+    name: l("Pneumologie", "Pulmonology"),
+    tagline: l("Respirer librement.", "Breathe freely."),
+    intro: l("Respirer devrait être facile. Si ce n’est pas le cas, ne vous y habituez pas.", "Breathing should feel effortless. If it does not, do not simply get used to it."),
   },
   {
-    slug: "odontostomatologie", name: l("Odontostomatologie", "Odontostomatology"), img: dentist,
-    tagline: l("Un beau sourire et une bouche en bonne santé", "A healthy mouth and a beautiful smile"),
-    intro: l("Soins des dents, des gencives et de la bouche.", "Care for teeth, gums and mouth."),
-    prestations: [
-      p("Consultation dentaire", "Dental consultation"),
-      p("Détartrage et polissage", "Scaling and polishing"),
-      p("Soins des caries", "Treatment of cavities", "obturations, dévitalisations", "fillings, root canals"),
-      p("Extractions dentaires", "Tooth extractions"),
-      p("Prothèses dentaires", "Dentures and crowns"),
-      p("Soins dentaires de l'enfant", "Children's dental care"),
-    ],
-    examens: [l("Examen bucco-dentaire complet", "Full oral examination"), l("Radiographie dentaire", "Dental X-ray")],
+    slug: "endocrinologie", family: "sante-quotidienne", img: "https://images.pexels.com/photos/11391942/pexels-photo-11391942.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    name: l("Endocrinologie et diabétologie", "Endocrinology and Diabetology"),
+    tagline: l("Équilibrer ses hormones et vivre bien avec le diabète.", "Balancing hormones and living well with diabetes."),
+    intro: l("Vivre avec le diabète est un chemin quotidien. Vous n’avez pas à le parcourir seul.", "Living with diabetes is a daily journey. You do not have to walk it alone."),
   },
   {
-    slug: "orl", name: l("ORL—Oto-Rhino-Laryngologie", "ENT"), img: "https://images.pexels.com/photos/5206946/pexels-photo-5206946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    tagline: l("Oreille, nez et gorge", "Ear, nose and throat"),
-    intro: l("Consultations pour les troubles de l'oreille, du nez et de la gorge, ainsi que les difficultés d'audition.", "Consultations for ear, nose and throat disorders, as well as hearing difficulties."),
-    prestations: [
-      p("Consultation ORL", "ENT consultation"),
-      p("Surdité et troubles de l'audition", "Hearing loss and hearing disorders"),
-      p("Sinusites et rhinites répétées", "Recurrent sinusitis and rhinitis"),
-      p("Angines et maux de gorge", "Tonsillitis and sore throat"),
-      p("Nettoyage des oreilles et bouchons de cérumen", "Ear cleaning and earwax removal"),
-    ],
-    examens: [l("Examen otoscopique", "Otoscopic examination"), l("Test d'audition", "Hearing test")],
+    slug: "rhumatologie", family: "sante-quotidienne", img: rhumato,
+    name: l("Rhumatologie", "Rheumatology"),
+    tagline: l("Soulager les douleurs qui durent.", "Relief for pain that lasts."),
+    intro: l("Une douleur qui dure vole le sommeil et le sourire. Vous n’êtes pas obligé de la subir.", "Pain that lasts can steal your sleep and your smile. You do not have to just bear it."),
   },
   {
-    slug: "endocrinologie", name: l("Endocrinologie et diabétologie", "Endocrinology and diabetology"), img: "https://images.pexels.com/photos/11391942/pexels-photo-11391942.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    tagline: l("Équilibre hormonal et diabète", "Hormonal balance and diabetes"),
-    intro: l("Prise en charge des troubles hormonaux, notamment le diabète et les affections de la thyroïde.", "Care for hormonal disorders, notably diabetes and thyroid conditions."),
-    prestations: [
-      p("Consultation d'endocrinologie", "Endocrinology consultation"),
-      p("Suivi du diabète", "Diabetes follow-up"),
-      p("Affections de la thyroïde", "Thyroid conditions"),
-      p("Troubles hormonaux et métaboliques", "Hormonal and metabolic disorders"),
-      p("Éducation thérapeutique et conseils d'hygiène de vie", "Therapeutic education and lifestyle advice"),
-    ],
-    examens: [l("Glycémie et hémoglobine glyquée", "Blood sugar and HbA1c"), l("Bilan hormonal", "Hormonal panel"), l("Échographie thyroïdienne", "Thyroid ultrasound")],
+    slug: "neurologie", family: "sante-quotidienne", img: neuro,
+    name: l("Neurologie", "Neurology"),
+    tagline: l("Comprendre les signaux du cerveau et des nerfs.", "Understanding signals from the brain and nerves."),
+    intro: l("Des symptômes inexpliqués inquiètent. Nous les prenons au sérieux et vous expliquons ce que nous trouvons.", "Unexplained symptoms can be worrying. We take them seriously and explain what we find."),
   },
   {
-    slug: "dermatologie", name: l("Dermatologie", "Dermatology"), img: "https://images.pexels.com/photos/7446669/pexels-photo-7446669.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
-    tagline: l("La santé de votre peau, vos cheveux et vos ongles", "Skin, hair and nail health"),
-    intro: l("Diagnostic et prise en charge des maladies de la peau, des cheveux, des ongles et de certaines affections des muqueuses.", "Diagnosis and care for conditions of the skin, hair, nails and some mucosal conditions."),
-    prestations: [
-      p("Consultation dermatologique", "Dermatology consultation"),
-      p("Acné et boutons persistants", "Acne and persistent pimples"),
-      p("Eczéma et plaques cutanées", "Eczema and skin plaques"),
-      p("Infections de la peau", "Skin infections"),
-      p("Surveillance des grains de beauté", "Mole monitoring"),
-    ],
-    examens: [l("Examen dermatologique complet", "Full dermatological examination"), l("Observation et suivi des lésions", "Lesion observation and follow-up")],
+    slug: "psychiatrie", family: "sante-quotidienne", img: doctor,
+    name: l("Psychiatrie", "Psychiatry"),
+    tagline: l("La santé mentale est une santé à part entière.", "Mental health is health in its own right."),
+    intro: l("Chacun traverse des périodes lourdes. En parler est un premier pas courageux, et vous serez accueilli avec respect.", "Everyone has heavy seasons. Talking is a brave first step, and you will be met with respect."),
+  },
+  {
+    slug: "nutrition-dietetique", family: "sante-quotidienne", img: nurse,
+    name: l("Nutrition et diététique", "Nutrition and Dietetics"),
+    tagline: l("Bien manger pour mieux vivre.", "Eat well to live better."),
+    intro: l("Ni leçons ni régimes impossibles : des conseils pratiques, à partir de ce qui est dans votre assiette.", "No lectures and no impossible diets: just practical advice built around the food on your own table."),
+  },
+  {
+    slug: "dermatologie", family: "sante-quotidienne", img: "https://images.pexels.com/photos/7446669/pexels-photo-7446669.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    name: l("Dermatologie", "Dermatology"),
+    tagline: l("Une peau soignée, une confiance retrouvée.", "Healthy skin, restored confidence."),
+    intro: l("Votre peau est ce que le monde voit. Retrouvez le plaisir de vous y sentir bien.", "Your skin is what the world sees. Let us help you feel comfortable in it again."),
+  },
+  {
+    slug: "chirurgie-generale", family: "chirurgie", img: chirurgie,
+    name: l("Chirurgie générale", "General Surgery"),
+    tagline: l("Un avis clair avant toute décision d’opérer.", "Clear advice before any decision to operate."),
+    intro: l("Avant toute décision, vous méritez de comprendre pourquoi, comment et ce qui suivra.", "Before any decision, you deserve to understand why, how and what comes next."),
+  },
+  {
+    slug: "traumatologie-orthopedie", family: "chirurgie", img: ortho,
+    name: l("Chirurgie orthopédique (traumatologie)", "Orthopaedic Surgery (Trauma)"),
+    tagline: l("Retrouver le mouvement en sécurité.", "Getting you moving again, safely."),
+    intro: l("Une chute ou une blessure peut tout arrêter. Laissez-nous vous aider à vous remettre sur pied.", "A fall or an injury can put life on hold. Let us help you get back on your feet."),
+  },
+  {
+    slug: "neurochirurgie", family: "chirurgie", img: neuro,
+    name: l("Neurochirurgie", "Neurosurgery"),
+    tagline: l("Protéger le cerveau et la colonne vertébrale.", "Protecting the brain and spine."),
+    intro: l("Les problèmes du cerveau et de la colonne sont sérieux. Vous serez guidé pas à pas.", "Problems of the brain and spine are serious matters. You will be guided step by step."),
+  },
+  {
+    slug: "urologie", family: "chirurgie", img: urologie,
+    name: l("Urologie", "Urology"),
+    tagline: l("Parler des troubles urinaires, sans gêne.", "Talk about urinary problems without embarrassment."),
+    intro: l("Beaucoup attendent trop longtemps par gêne. Ici, vous pouvez tout nous dire.", "Many people wait too long out of embarrassment. There is nothing here you cannot tell us."),
+  },
+  {
+    slug: "ophtalmologie", family: "sens", img: ophtalmo,
+    name: l("Ophtalmologie", "Ophthalmology"),
+    tagline: l("Voir clair, à tout âge.", "See clearly at every age."),
+    intro: l("Lire, conduire, reconnaître un visage aimé : votre vue mérite attention.", "Reading, driving, recognising a face you love: your sight deserves attention."),
+  },
+  {
+    slug: "orl", family: "sens", img: "https://images.pexels.com/photos/5206946/pexels-photo-5206946.jpeg?auto=compress&cs=tinysrgb&h=650&w=940",
+    name: l("ORL (oto-rhino-laryngologie)", "ENT (Ear, Nose and Throat)"),
+    tagline: l("Entendre, respirer et parler à l’aise.", "Hear, breathe and speak with ease."),
+    intro: l("Un enfant qui entend bien apprend bien. Un adulte qui respire bien dort bien.", "A child who hears well learns well. An adult who breathes well sleeps well."),
+  },
+  {
+    slug: "odontostomatologie", family: "sens", img: dentist,
+    name: l("Odontostomatologie", "Dentistry and Oral Health"),
+    tagline: l("Un sourire sain, sans douleur.", "A healthy smile without pain."),
+    intro: l("Peur du dentiste ? Dites-le-nous. Nous avançons à votre rythme et expliquons avant d’agir.", "Afraid of the dentist? Tell us. We go at your pace and explain before we act."),
+  },
+  {
+    slug: "imagerie-medicale", family: "diagnostic", img: radiologie,
+    name: l("Imagerie médicale", "Medical Imaging"),
+    tagline: l("Voir clair, décider vite.", "See clearly, decide quickly."),
+    intro: l("Attendre de savoir ce qui ne va pas est éprouvant. De bonnes images aident votre médecin à vous répondre plus tôt.", "Waiting to know what is wrong is hard. Good images help your doctor give you answers sooner."),
+  },
+  {
+    slug: "laboratoire-analyses", family: "diagnostic", img: laboratoire,
+    name: l("Laboratoire d’analyses médicales", "Medical Laboratory"),
+    tagline: l("Un laboratoire moderne et très spécialisé.", "A modern, highly specialised laboratory."),
+    intro: l("Derrière un bon traitement, il y a un résultat fiable. Notre laboratoire aide votre médecin à traiter la bonne cause.", "Behind every good treatment is a reliable result. Our laboratory helps your doctor treat the right cause."),
+  },
+  {
+    slug: "vaccination", family: "diagnostic", img: vaccine,
+    name: l("Vaccination", "Vaccination"),
+    tagline: l("Protéger avant la maladie.", "Protect before disease strikes."),
+    intro: l("Quelques minutes aujourd’hui peuvent épargner à votre famille des semaines de maladie.", "A few minutes today can spare your family weeks of illness."),
+  },
+  {
+    slug: "pharmacie", family: "diagnostic", img: pharmacie,
+    name: l("Pharmacie", "Pharmacy"),
+    tagline: l("Le bon médicament, le bon conseil.", "The right medicine, the right advice."),
+    intro: l("Repartez en sachant quoi prendre, quand et pourquoi.", "Leave knowing what to take, when and why."),
   },
 ];
 
 export const getSpecialty = (slug: string) => specialtyCatalog.find((s) => s.slug === slug);
+export const getCareFamily = (id: CareFamilyId) => careFamilies.find((family) => family.id === id);
+export const unitsByFamily = (id: CareFamilyId) => specialtyCatalog.filter((unit) => unit.family === id);

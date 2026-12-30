@@ -27,6 +27,8 @@ export interface Service {
   category: CategoryId;
   /** Nom de l'icône dans ICONS (src/components/site/ServicesPage.tsx). */
   icon: string;
+  /** Court positionnement affiché sous le nom du service. */
+  tagline?: string;
   description: string;
   image: string;
   imageAlt: string;
@@ -60,9 +62,9 @@ export interface Promotion {
 export const clinic = {
   name: "Polyclinique Solumed",
   slogan: "Your health, our priority",
-  phone1: "+237 652 487 154",
-  phone2: "+237 686 204 678",
-  whatsappUrl: "https://wa.me/237686204678",
+  phone1: "+237 652 467 154",
+  phone2: "+237 686 720 678",
+  whatsappUrl: "https://wa.me/237686720678",
   addressShort: "Carrefour TKC, Entrée Prodige, Biyem-Assi, Yaoundé",
   addressSteps: "Carrefour TKC, Entrée Prodige (100 m du goudron), Biyem-Assi",
 };
@@ -202,9 +204,7 @@ export const services: Service[] = [
       "Les vaccinations du calendrier vaccinal pour protéger les enfants et les femmes enceintes, avec un suivi des rappels.",
     image: "vaccination",
     imageAlt: "Professionnelle de santé vaccinant un enfant",
-    badges: [
-      { label: "Gratuit", tone: "gratuit" },
-    ],
+    badges: [],
     priceFrom: null,
     details: [
       "Calendrier vaccinal",
@@ -212,7 +212,7 @@ export const services: Service[] = [
       "Suivi des rappels",
     ],
     freeNotice:
-      "Gratuité : vaccins gratuits pour les enfants de 0 à 5 ans, dans le cadre du programme de vaccination en cours à la clinique. Les bénéficiaires et conditions exactes sont précisés à l’accueil.",
+      "Jours de vaccination, bénéficiaires et conditions de prise en charge à confirmer auprès de l’accueil.",
   },
   {
     slug: "consultations-et-suivi-medical",
@@ -250,7 +250,7 @@ export const steps = [
   {
     icon: "CalendarCheck",
     title: "Demandez un rendez-vous",
-    text: "En ligne depuis la page Contact, ou par WhatsApp au +237 686 204 678.",
+    text: "En ligne depuis la page Contact, ou par WhatsApp au +237 686 720 678.",
   },
   {
     icon: "MapPin",

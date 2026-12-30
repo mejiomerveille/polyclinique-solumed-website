@@ -1,4 +1,8 @@
 import { Phone, MessageCircle, CalendarDays, Send, MapPin, Clock, Siren, Plus, CheckCircle2, ShieldCheck, CalendarClock } from "lucide-react";
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { submitContactMessage } from "@/lib/submissions.functions";
 import { SiteLayout, Breadcrumb } from "./Layout";
 import { MapitalBadge } from "./Mapital";
 import { MapIllustration } from "./MapIllustration";
@@ -13,12 +17,23 @@ const faqs: [string, string][] = [
   ["Comment prendre un rendez-vous ?", "How do I book an appointment?"],
   ["Acceptez-vous les assurances ?", "Do you accept insurance?"],
   ["Quels sont vos horaires ?", "What are your opening hours?"],
-  ["Les vaccinations sont-elles vraiment gratuites ?", "Are vaccinations really free?"],
+  ["Comment connaître les jours de vaccination ?", "How can I find out the vaccination days?"],
   ["Comment s'y rendre depuis le centre-ville ?", "How do I get there from the city centre?"],
 ];
 
 export function ContactPage() {
   const t = useT();
+  const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const submitContact = useServerFn(submitContactMessage);
+  const submission = useMutation({
+    mutationFn: submitContact,
+    onSuccess: (result) => {
+      setSubmitError(!result.ok);
+      if (result.ok) setSent(true);
+    },
+    onError: () => setSubmitError(true),
+  });
   return (
     <SiteLayout>
       <section className="relative overflow-hidden">
@@ -42,18 +57,32 @@ export function ContactPage() {
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-10 lg:grid-cols-[1fr_380px]">
         <div>
           <h2 className="text-xl font-bold text-navy">{t("Envoyez-nous un message", "Send us a message")}</h2>
-          <form className="mt-5 space-y-4" onSubmit={(e) => e.preventDefault()}>
-            <div><label className={label}>{t("Nom complet *", "Full name *")}</label><input className={input} placeholder={t("Votre nom complet", "Your full name")} /></div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div><label className={label}>{t("Téléphone *", "Phone *")}</label><input className={input} placeholder="+237 6XX XXX XXX" /></div>
-              <div><label className={label}>{t("Email (optionnel)", "Email (optional)")}</label><input className={input} placeholder={t("votre@email.com", "your@email.com")} /></div>
+          {sent ? (
+            <div className="mt-5 rounded-lg border bg-card p-8 text-center">
+              <CheckCircle2 className="mx-auto size-10 text-brand" />
+              <p className="mt-4 font-semibold text-navy">{t("Votre message a bien été envoyé.", "Your message has been sent.")}</p>
+              <button type="button" onClick={() => { setSent(false); submission.reset(); }} className="mt-5 rounded-md border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy">{t("Envoyer un autre message", "Send another message")}</button>
             </div>
-            <div><label className={label}>{t("Service concerné *", "Related service *")}</label>
-              <select className={input}><option>{t("Sélectionnez un service", "Select a service")}</option><option>{t("Médecine générale", "General medicine")}</option><option>{t("Pédiatrie", "Paediatrics")}</option><option>{t("Gynécologie", "Gynaecology")}</option><option>{t("Dentisterie", "Dentistry")}</option></select></div>
-            <div><label className={label}>{t("Objet du message *", "Subject *")}</label><input className={input} placeholder={t("Ex : Demande de rendez-vous", "E.g. Appointment request")} /></div>
-            <div><label className={label}>{t("Message *", "Message *")}</label><textarea rows={5} className={input} placeholder={t("Votre message ici...", "Your message here...")} /></div>
-            <button className="flex w-full items-center justify-center gap-2 rounded-md bg-brand py-3 text-sm font-semibold text-brand-foreground hover:opacity-90"><Send className="h-4 w-4" />{t("Envoyer le message", "Send message")}</button>
+          ) : (
+          <form className="mt-5 space-y-4" onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitError(false);
+            submission.mutate({ data: new FormData(e.currentTarget) });
+          }}>
+            <div className="hidden" aria-hidden="true"><label>Site web<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
+            <div><label htmlFor="contact-fullName" className={label}>{t("Nom complet *", "Full name *")}</label><input id="contact-fullName" required name="fullName" autoComplete="name" className={input} placeholder={t("Votre nom complet", "Your full name")} /></div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div><label htmlFor="contact-phone" className={label}>{t("Téléphone *", "Phone *")}</label><input id="contact-phone" required name="phone" autoComplete="tel" type="tel" className={input} placeholder="+237 6XX XXX XXX" /></div>
+              <div><label htmlFor="contact-email" className={label}>{t("Email (optionnel)", "Email (optional)")}</label><input id="contact-email" name="email" type="email" autoComplete="email" className={input} placeholder={t("votre@email.com", "your@email.com")} /></div>
+            </div>
+            <div><label htmlFor="contact-service" className={label}>{t("Service concerné *", "Related service *")}</label>
+              <select id="contact-service" required name="service" className={input} defaultValue=""><option value="" disabled>{t("Sélectionnez un service", "Select a service")}</option><option>{t("Médecine générale", "General medicine")}</option><option>{t("Pédiatrie", "Paediatrics")}</option><option>{t("Gynécologie", "Gynaecology")}</option><option>{t("Dentisterie", "Dentistry")}</option></select></div>
+            <div><label htmlFor="contact-subject" className={label}>{t("Objet du message *", "Subject *")}</label><input id="contact-subject" required name="subject" className={input} placeholder={t("Ex : Demande de rendez-vous", "E.g. Appointment request")} /></div>
+            <div><label htmlFor="contact-message" className={label}>{t("Message *", "Message *")}</label><textarea id="contact-message" required name="message" rows={5} className={input} placeholder={t("Votre message ici...", "Your message here...")} /></div>
+            {submitError && <p role="alert" className="text-sm text-destructive">{t("Votre message n’a pas pu être enregistré. Réessayez ou contactez-nous par téléphone.", "Your message could not be saved. Please try again or contact us by phone.")}</p>}
+            <button type="submit" disabled={submission.isPending} className="flex w-full items-center justify-center gap-2 rounded-md bg-brand py-3 text-sm font-semibold text-brand-foreground hover:opacity-90 disabled:opacity-60"><Send className="h-4 w-4" />{submission.isPending ? t("Envoi en cours…", "Sending…") : t("Envoyer le message", "Send message")}</button>
           </form>
+          )}
           <div className="mt-6 rounded-lg bg-accent/50 p-6 text-center">
             <p className="text-sm font-semibold text-accent-foreground">{t("Ou contactez-nous directement sur WhatsApp", "Or contact us directly on WhatsApp")}</p>
             <a href="#" className="mx-auto mt-3 inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-brand-foreground"><MessageCircle className="h-4 w-4" />{t("Discuter sur WhatsApp", "Chat on WhatsApp")}</a>
@@ -66,8 +95,8 @@ export function ContactPage() {
             <h3 className="text-lg font-bold text-navy">{t("Nos coordonnées", "Our contact details")}</h3>
             <ul className="mt-5 space-y-5 text-sm">
               <Info icon={MapPin} title={t("Adresse", "Address")}>Carrefour TKC, Entrée Prodige, 100m du pouvoir, Biyem-Assi, Yaoundé</Info>
-              <Info icon={Phone} title={t("Téléphone", "Phone")}>+237 652 487 154<br />+237 686 204 678</Info>
-              <Info icon={MessageCircle} title="WhatsApp">+237 686 204 678</Info>
+              <Info icon={Phone} title={t("Téléphone", "Phone")}>+237 652 467 154<br />+237 686 720 678</Info>
+              <Info icon={MessageCircle} title="WhatsApp">+237 686 720 678</Info>
               <Info icon={Clock} title={t("Horaires", "Opening hours")}>{t("Urgences 24h/24", "Emergencies 24/7")}<br />{t("Consultations 7h–20h", "Consultations 7am–8pm")}</Info>
               <Info icon={Siren} title={t("Services urgents (24h/24)", "Emergency services (24/7)")}>
                 <ul className="mt-1 space-y-1">
@@ -148,7 +177,7 @@ export function ContactPage() {
               <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium text-navy">
                 <span><span className="mr-3 font-bold">{i + 1}</span>{t(fr, en)}</span><Plus className="h-4 w-4 transition group-open:rotate-45" />
               </summary>
-              <p className="mt-2 pl-6 text-sm text-muted-foreground">{t("Contactez notre accueil au +237 652 487 154 ou par WhatsApp pour plus d'informations.", "Contact our reception on +237 652 487 154 or via WhatsApp for more information.")}</p>
+              <p className="mt-2 pl-6 text-sm text-muted-foreground">{t("Contactez notre accueil au +237 652 467 154 ou par WhatsApp pour plus d'informations.", "Contact our reception on +237 652 467 154 or via WhatsApp for more information.")}</p>
             </details>
           ))}
         </div>

@@ -9,7 +9,7 @@ const cats = ["Tous", "Conseils santé", "Promotions", "Nouveautés", "Événeme
 const articles = [
   [a1, "Promotions", "Promotion dentisterie -20% : Profitez-en maintenant", "10 Octobre 2024"],
   [a2, "Nouveautés", "Nouveau service : La Radiologie Digitale est arrivée chez Solumed", "5 Octobre 2024"],
-  [a3, "Conseils santé", "Vaccinations gratuites : Le programme complet pour vos enfants", "28 Septembre 2024"],
+  [a3, "Conseils santé", "Vaccination : bien préparer votre visite et le carnet de votre enfant", "28 Septembre 2024"],
   [a4, "Conseils santé", "Arthrose : Quand consulter un rhumatologue ?", "20 Septembre 2024"],
   [a5, "Conseils santé", "Hypertension : Les signes à ne pas ignorer", "15 Septembre 2024"],
   [a6, "Événements", "Journée de santé communautaire à Biyem-Assi", "8 Septembre 2024"],

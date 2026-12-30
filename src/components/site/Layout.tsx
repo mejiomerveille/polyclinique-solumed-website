@@ -78,8 +78,8 @@ export function Footer() {
           <h4 className="mb-3 text-sm font-bold">Nos coordonnées</h4>
           <ul className="space-y-2 text-sm text-background/75">
             <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0" />Carrefour TKC, Biyem-Assi, Yaoundé</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" />+237 652 487 154</li>
-            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" />+237 686 204 678</li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" />+237 652 467 154</li>
+            <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" />+237 686 720 678</li>
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0" />contact@solumed.cm</li>
           </ul>
         </div>

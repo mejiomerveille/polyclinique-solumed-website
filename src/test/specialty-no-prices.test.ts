@@ -10,7 +10,7 @@ describe("Specialty pages carry no prices", () => {
       expect(readFileSync(f, "utf8")).not.toMatch(/FCFA/i);
     }
   });
-  it("lists exactly the 16 official specialties", () => {
-    expect(specialtyCatalog).toHaveLength(16);
+  it("lists exactly the 29 official care units", () => {
+    expect(specialtyCatalog).toHaveLength(29);
   });
 });

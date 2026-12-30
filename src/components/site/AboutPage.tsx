@@ -113,7 +113,7 @@ export function AboutPage() {
       <section className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
         <h2 className="font-display text-3xl text-navy md:text-4xl">{t("Nos chiffres clés", "Key figures")}</h2>
         <div className="mt-8 grid grid-cols-2 gap-y-8 border-y border-border py-8 md:grid-cols-4">
-          {[["14+", t("Spécialités", "Specialties")], [t("24h/24", "24/7"), t("Disponible", "Available")], ["100%", t("Vaccins gratuits", "Free vaccines")], ["2", t("Adresses", "Locations"), t("(Expansion à venir)", "(Expansion planned)")]].map(([n, l, s]) => (
+          {[["29", t("Unités de soins", "Care units")], ["6", t("Familles de soins", "Care families")], [t("24h/24", "24/7"), t("Accueil et garde", "Reception and on-call care")], [t("7j/7", "7 days a week"), t("À vos côtés", "By your side")]].map(([n, l, s]) => (
             <div key={l} className="px-4 md:border-r md:border-border md:last:border-0"><div className="font-display text-4xl text-navy md:text-5xl">{n}</div><div className="mt-1 text-sm font-semibold text-brand">{l}</div>{s && <div className="text-xs text-muted-foreground">{t(s)}</div>}</div>
           ))}
         </div>

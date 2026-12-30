@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { submitAppointmentRequest } from "@/lib/submissions.functions";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PromoTicker } from "@/components/site/PromoTicker";
 import { PromotionFlyers } from "@/components/site/PromotionFlyers";
@@ -40,7 +43,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Polyclinique Solumed — Yaoundé | Votre santé, notre priorité" },
-      { name: "description", content: "Polyclinique Solumed à Yaoundé : 16 spécialités, urgences 24h/24 et 7j/7, prise de rendez-vous en ligne." },
+      { name: "description", content: "Polyclinique Solumed à Yaoundé : 29 unités de soins réunies en six familles, accueil et garde 24h/24 et 7j/7, prise de rendez-vous en ligne." },
       { property: "og:title", content: "Polyclinique Solumed — Yaoundé" },
       { property: "og:description", content: "Des soins de qualité, une équipe engagée à vos côtés, chaque jour." },
       { property: "og:type", content: "website" },
@@ -60,6 +63,10 @@ const Logo = ({ light }: { light?: boolean }) => <BrandLogo light={!!light} link
 const specialties = specialtyCatalog.map((s) => ({
   icon: Stethoscope, t: s.name, d: s.intro, slug: s.slug, img: s.img,
 }));
+const featuredSpecialties = ["urgences", "pediatrie", "gynecologie", "cardiologie", "ophtalmologie", "imagerie-medicale"].flatMap((slug) => {
+  const specialty = specialties.find((item) => item.slug === slug);
+  return specialty ? [specialty] : [];
+});
 
 
 const reviews = [
@@ -81,7 +88,7 @@ function Index() {
         <div className="mx-auto flex min-h-[88vh] max-w-7xl flex-col justify-center px-6 py-24">
           <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold"><span className="h-px w-10 bg-gold" />{tr("Polyclinique Solumed · Yaoundé")}</p>
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[1.02] md:text-7xl">{tr("Votre santé,")}<br />{tr("notre")} <em className="text-brand-green">{tr("priorité.")}</em></h1>
-          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 16 spécialités, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
+          <p className="mt-6 max-w-xl text-lg text-navy-foreground/80">{tr("L'excellence médicale au cœur de Biyem-Assi : 29 unités de soins, un plateau technique moderne et une équipe engagée à vos côtés, jour et nuit.")}</p>
           <div className="mt-10 flex flex-wrap gap-4">
             <a href="#rdv" className="inline-flex items-center gap-3 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90"><CalendarDays className="h-4 w-4" />{tr("Prendre rendez-vous")}<ArrowRight className="site-arrow h-4 w-4" /></a>
             <Button asChild variant="outline" className="h-auto whitespace-normal rounded-full border-navy-foreground/30 bg-transparent px-7 py-4 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><a href="#specialites"><Stethoscope />{tr("Découvrir nos spécialités")}<ArrowRight className="site-arrow" /></a></Button>
@@ -90,22 +97,14 @@ function Index() {
         </div>
       </section>
 
-      {/* STATS — overlapping card */}
-      {/* <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
-        <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl bg-card shadow-luxe md:grid-cols-4 md:divide-x">
-          {[{ n: <CountUp value={specialtyCatalog.length} />, l: "Spécialités médicales" }, { n: "24h/24 - 7 J/7", l: "Urgences & garde" }, { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" }, { n: "0–5 ans", l: "Vaccins gratuits" }].map((x, k) => (
-            <div key={k} className="p-6 text-center md:p-8"><div className="font-display text-4xl text-navy md:text-5xl">{typeof x.n === "string" ? tr(x.n) : x.n}</div><div className="mt-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{tr(x.l)}</div></div>
-          ))}
-        </div>
-      </div> */}
-
+      {/* REPÈRES — chiffres confirmés par la direction */}
       <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-6">
   <div className="grid grid-cols-2 divide-border overflow-hidden rounded-3xl bg-card shadow-luxe md:grid-cols-4 md:divide-x">
     {[
-      { n: <CountUp value={specialtyCatalog.length} />, l: "Spécialités médicales" },
-      { n: "24h/24 - 7 J/7", l: "Urgences & garde" },
-      { n: <CountUp value={98} suffix="%" />, l: "Patients satisfaits" },
-      { n: "0–5 ans", l: "Vaccins gratuits" }
+      { n: <CountUp value={specialtyCatalog.length} />, l: "Unités de soins" },
+      { n: <CountUp value={6} />, l: "Familles de soins" },
+      { n: "24h/24", l: "Urgences & garde" },
+      { n: "7j/7", l: "Accueil et garde" }
     ].map((x, k) => (
       <div key={k} className="px-3 py-8 text-center md:px-5 md:py-10">
         <div className="whitespace-nowrap font-display text-3xl text-navy md:text-4xl lg:text-5xl">
@@ -131,7 +130,7 @@ function Index() {
           <p className="text-muted-foreground md:text-right">{tr("Des médecins expérimentés réunis sous un même toit, pour un parcours de soins fluide, de la consultation au suivi.")}</p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {specialties.slice(0, 6).map((s) => <SpecialtyCard key={s.slug} {...s} />)}
+          {featuredSpecialties.map((s) => <SpecialtyCard key={s.slug} {...s} />)}
         </div>
         <div className="mt-12 text-center">
           <Link to="/specialites" className="inline-flex items-center gap-2 rounded-full bg-navy px-8 py-4 text-sm font-semibold text-navy-foreground shadow-luxe transition hover:bg-navy/90">{tr("Voir tout")} <ArrowRight className="site-arrow h-4 w-4" /></Link>
@@ -169,29 +168,6 @@ function Index() {
         </div>
       </section>
 
-      {/* OFFERS */}
-      {/* <section className="mx-auto max-w-7xl px-6 py-24">
-        <Eyebrow>{tr("En ce moment")}</Eyebrow>
-        <h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Nos offres du moment")}</h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {[
-            { t: "Dentisterie", big: "-20%", s: "Sur tous les soins dentaires", img: dentist },
-            { t: "Radiologie", big: "-10%", s: "Sur tous les examens d'imagerie", img: radiology },
-            { t: "Vaccins enfants", big: "Gratuit", s: "Pour les enfants de 0 à 5 ans", img: vaccine },
-          ].map((o) => (
-            <a href="#rdv" key={tr(o.t)} className="group relative block h-80 overflow-hidden rounded-3xl text-navy-foreground">
-              <img src={o.img} alt={tr(o.t)} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-7">
-                <div className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{tr(o.t)}</div>
-                <div className="mt-2 font-display text-5xl">{tr(o.big)}</div>
-                <div className="mt-2 text-sm text-navy-foreground/80">{tr(o.s)}</div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section> */}
-
             {/* STEPS */}
       <section className="mx-auto max-w-7xl px-6 pt-20">
         <div className="text-center"><Eyebrow>{tr("Simple et rapide")}</Eyebrow><h2 className="mt-3 font-display text-4xl text-navy md:text-5xl">{tr("Votre parcours de soins")}</h2></div>
@@ -223,7 +199,7 @@ function Index() {
             </ul>
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
               <a href="tel:+237652467154" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm transition hover:shadow-luxe"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-navy-foreground"><Phone className="h-4 w-4" /></span><span className="min-w-0 text-xs"><b className="block text-navy">{tr("Par téléphone")}</b><span className="text-muted-foreground">+237 652 467 154</span></span></a>
-              <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm transition hover:shadow-luxe"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-green text-brand-foreground"><MessageCircle className="h-4 w-4" /></span><span className="min-w-0 text-xs"><b className="block text-navy">WhatsApp</b><span className="text-muted-foreground">+237 686 204 678</span></span></a>
+              <a href="https://wa.me/237686720678" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-sm transition hover:shadow-luxe"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-green text-brand-foreground"><MessageCircle className="h-4 w-4" /></span><span className="min-w-0 text-xs"><b className="block text-navy">WhatsApp</b><span className="text-muted-foreground">+237 686 720 678</span></span></a>
             </div>
           </div>
           <AppointmentForm />
@@ -254,7 +230,7 @@ function Index() {
         <div className="grid items-center gap-6 rounded-[2rem] bg-navy-deep p-10 text-navy-foreground md:grid-cols-[auto_1fr_auto] md:p-12">
           <div className="grid h-16 w-16 place-items-center rounded-2xl bg-destructive text-primary-foreground"><Zap className="h-7 w-7" /></div>
           <div><h2 className="font-display text-3xl md:text-4xl">{tr("Une urgence ? Nous sommes là 24h/24")}</h2><p className="mt-2 text-navy-foreground/75">{tr("Notre service d'urgence et de garde vous accueille jour et nuit, 7j/7.")}</p></div>
-          <a href="tel:+237686720678" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground"><Phone className="h-4 w-4" /> +237 686 720 678</a>
+          <a href="tel:+237652467154" className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-green px-7 py-4 text-sm font-semibold text-brand-foreground"><Phone className="h-4 w-4" /> +237 652 467 154</a>
         </div>
       </section>
 
@@ -265,7 +241,7 @@ function Index() {
           {[
             { q: "Quels sont vos horaires ?", a: "Les consultations ont lieu de 7h00 à 20h00. Les urgences sont ouvertes 24h/24 et 7j/7." },
             { q: "Comment prendre rendez-vous ?", a: "Remplissez le formulaire en ligne, appelez-nous ou écrivez-nous sur WhatsApp. Nous vous rappelons pour confirmer." },
-            { q: "Les vaccins sont-ils gratuits pour les enfants ?", a: "Oui, les vaccins sont gratuits pour les enfants de 0 à 5 ans." },
+            { q: "Comment préparer une visite pour la vaccination ?", a: "Apportez le carnet de vaccination et signalez toute fièvre, allergie, grossesse ou traitement. Notre accueil confirme les jours et les tarifs." },
             { q: "Où se trouve la polyclinique ?", a: "Au Carrefour TKC, Entrée Prodige, à 100 m du goudron, Biyem-Assi, Yaoundé." },
           ].map((f) => (
             <details key={f.q} className="group rounded-2xl border bg-card p-6 open:shadow-luxe">
@@ -288,7 +264,7 @@ function Index() {
             <a href="https://maps.app.goo.gl/uvtwHxjVvaJjNvnE6?g_st=aw" target="_blank" rel="noreferrer" aria-label={tr("Ouvrir la Polyclinique La Solumed dans Google Maps")} title={tr("Ouvrir dans Google Maps")} className="absolute cursor-pointer" style={{ left: "30.9%", top: "77.6%", width: "8.7%", height: "14.1%" }} />
           </div>
           <div className="space-y-3">
-            {[{ i: MapPin, t: "Adresse", a: "Carrefour TKC, Entrée Prodige", b: "100m du goudron, Biyem-Assi, Yaoundé" }, { i: Phone, t: "Téléphone", a: "+237 652 467 154 / +237 686 204 678", b: "Urgences 24h/24 — Consultations 7h00 - 20h00" }, { i: MessageCircle, t: "WhatsApp", a: "+237 686 204 678", b: "Réponse rapide garantie" }, { i: Mail, t: "Email", a: "contact@solumed.cm", b: "Nous vous répondons sous 24h" }].map(({ i: I, t, a, b }) => (
+            {[{ i: MapPin, t: "Adresse", a: "Carrefour TKC, Entrée Prodige", b: "100m du goudron, Biyem-Assi, Yaoundé" }, { i: Phone, t: "Téléphone", a: "+237 652 467 154 / +237 686 720 678", b: "Urgences 24h/24 — Consultations 7h00 - 20h00" }, { i: MessageCircle, t: "WhatsApp", a: "+237 686 720 678", b: "Réponse rapide garantie" }, { i: Mail, t: "Email", a: "contact@solumed.cm", b: "Nous vous répondons sous 24h" }].map(({ i: I, t, a, b }) => (
               <div key={t} className="flex items-start gap-3 rounded-xl border bg-card p-3"><div className="grid h-9 w-9 place-items-center rounded-lg bg-brand-green"><I className="h-4 w-4 text-navy-foreground" /></div><div className="text-xs"><div className="font-bold text-navy">{tr(t)}</div><div className="text-navy">{a}</div><div className="text-muted-foreground">{tr(b)}</div></div></div>
             ))}
           </div>
@@ -325,6 +301,16 @@ function AppointmentForm() {
   const t = useT();
   const [slot, setSlot] = useState("Matin");
   const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const submitAppointment = useServerFn(submitAppointmentRequest);
+  const submission = useMutation({
+    mutationFn: submitAppointment,
+    onSuccess: (result) => {
+      setSubmitError(!result.ok);
+      if (result.ok) setSent(true);
+    },
+    onError: () => setSubmitError(true),
+  });
   const inp = "w-full rounded-xl border border-input bg-background py-3 pl-11 pr-4 text-sm text-navy outline-hidden transition placeholder:text-muted-foreground focus:border-brand-green focus:ring-3 focus:ring-brand-green/20";
   const ico = "pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground";
   return (
@@ -341,15 +327,21 @@ function AppointmentForm() {
           <button type="button" onClick={() => setSent(false)} className="mt-6 rounded-full border border-navy/20 px-6 py-3 text-sm font-semibold text-navy">{tr("Nouvelle demande")}</button>
         </div>
       ) : (
-      <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-5 p-8 sm:grid-cols-2">
-        <Field label="Nom complet"><div className="relative"><User className={ico} /><input required placeholder={tr("Votre nom complet")} className={inp} /></div></Field>
-        <Field label="Numéro de téléphone"><div className="relative"><Phone className={ico} /><input required type="tel" placeholder={tr("+237 6XX XX XX XX")} className={inp} /></div></Field>
+      <form onSubmit={(e) => {
+          e.preventDefault();
+          setSubmitError(false);
+          submission.mutate({ data: new FormData(e.currentTarget) });
+        }} className="grid gap-5 p-8 sm:grid-cols-2">
+        <div className="hidden" aria-hidden="true"><label>Site web<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
+        <Field label="Nom complet"><div className="relative"><User className={ico} /><input required name="fullName" autoComplete="name" placeholder={tr("Votre nom complet")} className={inp} /></div></Field>
+        <Field label="Numéro de téléphone"><div className="relative"><Phone className={ico} /><input required name="phone" autoComplete="tel" type="tel" placeholder={tr("+237 6XX XX XX XX")} className={inp} /></div></Field>
         <Field label="Spécialité">
-          <div className="relative"><Stethoscope className={ico} /><select required className={inp + " appearance-none"} defaultValue=""><option value="" disabled>{tr("Choisissez une spécialité")}</option>{specialties.map((s) => <option key={s.slug} value={s.slug}>{t(s.t)}</option>)}</select></div>
+          <div className="relative"><Stethoscope className={ico} /><select required name="specialty" className={inp + " appearance-none"} defaultValue=""><option value="" disabled>{tr("Choisissez une spécialité")}</option>{specialties.map((s) => <option key={s.slug} value={s.slug}>{t(s.t)}</option>)}</select></div>
         </Field>
-        <Field label="Date souhaitée"><div className="relative"><CalendarDays className={ico} /><input required type="date" className={inp} /></div></Field>
+        <Field label="Date souhaitée"><div className="relative"><CalendarDays className={ico} /><input required name="preferredDate" type="date" className={inp} /></div></Field>
         <div className="sm:col-span-2">
           <div className="text-xs font-semibold text-navy">{tr("Moment préféré")}</div>
+          <input type="hidden" name="preferredSlot" value={slot} />
           <div className="mt-2 grid grid-cols-3 gap-2">
             {slots.map((x) => (
               <button type="button" key={x} onClick={() => setSlot(x)} aria-pressed={slot === x} className={`inline-flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-semibold transition ${slot === x ? "border-brand-green bg-brand-green/10 text-navy" : "border-input text-muted-foreground hover:border-navy/30"}`}><Clock className="h-4 w-4" />{tr(x)}</button>
@@ -357,9 +349,10 @@ function AppointmentForm() {
           </div>
         </div>
         <label className="block space-y-1 text-xs font-semibold text-navy sm:col-span-2">{tr("Message (facultatif)")}
-          <textarea rows={3} placeholder={tr("Décrivez brièvement le motif de votre visite")} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm font-normal text-navy outline-hidden transition placeholder:text-muted-foreground focus:border-brand-green focus:ring-3 focus:ring-brand-green/20" />
+          <textarea name="message" rows={3} placeholder={tr("Décrivez brièvement le motif de votre visite")} className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm font-normal text-navy outline-hidden transition placeholder:text-muted-foreground focus:border-brand-green focus:ring-3 focus:ring-brand-green/20" />
         </label>
-        <button className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-green py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90 sm:col-span-2"><CalendarDays className="h-4 w-4" /> {tr("Envoyer ma demande")}<ArrowRight className="site-arrow h-4 w-4" /></button>
+        {submitError && <p role="alert" className="text-sm text-destructive sm:col-span-2">{t("Votre demande n’a pas pu être enregistrée. Réessayez ou contactez-nous par téléphone.", "Your request could not be saved. Please try again or contact us by phone.")}</p>}
+        <button type="submit" disabled={submission.isPending} className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-green py-4 text-sm font-semibold text-brand-foreground shadow-luxe transition hover:bg-brand-green/90 disabled:opacity-60 sm:col-span-2"><CalendarDays className="h-4 w-4" /> {submission.isPending ? t("Envoi en cours…", "Sending…") : tr("Envoyer ma demande")}<ArrowRight className="site-arrow h-4 w-4" /></button>
         <p className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground sm:col-span-2"><Lock className="h-3 w-3" /> {tr("Vos informations sont sécurisées et confidentielles.")}</p>
       </form>
       )}

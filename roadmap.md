@@ -1,7 +1,7 @@
-- [x] Ajouter la page « Nos équipements », ses filtres et ses accès.
-- [x] Ajouter les animations globales et les effets adaptés aux pages existantes.
-- [x] Vérifier le parcours à 375, 768 et 1440 px.
-- [x] Compléter l’accueil sans remplacer les sections existantes : réassurance, accès aux spécialités, grille complète et services/prestations bilingues.
-- [x] Vérifier les ajouts sur téléphone et ordinateur, en français et en anglais.
-- [ ] Créer trois flyers provisoires CPN 1 / odontostomatologie / ophtalmologie et les ajouter au carrousel de l’accueil, en français et en anglais.
-- [ ] Ajouter les témoignages vidéo authentiques et les avis autorisés — en attente des fichiers et autorisations.
+# Contenu du PDG — 29 unités de soins
+
+- [x] Importer et vérifier le site GitHub, les formulaires et leurs notifications.
+- [ ] Structurer les 29 unités en six familles, avec les textes français et anglais des deux PDF.
+- [ ] Créer un annuaire élégant et une fiche complète pour chaque unité.
+- [ ] Synchroniser l’accueil, les choix de rendez-vous, les coordonnées et les mentions à confirmer.
+- [ ] Ajouter les tests du catalogue et vérifier les pages en français, en anglais et sur téléphone.

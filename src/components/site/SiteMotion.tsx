@@ -68,7 +68,7 @@ export function SiteControls() {
     <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 flex flex-col items-center gap-2 lg:bottom-6 lg:right-6">
       {showTop && <Button type="button" size="icon" variant="outline" className="site-pop size-10 rounded-full" aria-label={t("Retour en haut", "Back to top")} title={t("Retour en haut", "Back to top")} onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><ArrowUp /></Button>}
       <Button asChild size="icon" className="whatsapp-halo size-11 rounded-full bg-brand-green text-brand-foreground hover:bg-brand-green/90">
-        <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer" aria-label={t("Écrire à Solumed sur WhatsApp", "Message Solumed on WhatsApp")} title={t("WhatsApp", "WhatsApp")}><MessageCircle /></a>
+        <a href="https://wa.me/237686720678" target="_blank" rel="noreferrer" aria-label={t("Écrire à Solumed sur WhatsApp", "Message Solumed on WhatsApp")} title={t("WhatsApp", "WhatsApp")}><MessageCircle /></a>
       </Button>
     </div>
   </>;

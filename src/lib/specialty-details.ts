@@ -1,622 +1,715 @@
 import type { L } from "@/lib/i18n";
 
-/**
- * Fiches détaillées par spécialité (cahier des charges V2).
- * Chaque fiche : définition, quand consulter, apports, examens (« selon indication
- * médicale et disponibilité » conservé quand nécessaire), infos pratiques, FAQ.
- * Les tarifs ne sont pas inventés : mention « devis après évaluation » uniquement.
- */
-
 export type FaqEntry = { q: L; a: L };
+export type DetailGroup = { title: L; items: L[] };
 
 export type SpecialtyDetail = {
-  /** Définition simple de la spécialité. */
-  definition: L;
-  /** Situations qui justifient une consultation. */
+  audience?: L;
+  definition?: L;
   whenToConsult: L[];
-  /** Ce que la consultation apporte au patient. */
+  conditions: L[];
   benefits: L[];
-  /** Examens ou évaluations possibles (exemples courants, à confirmer par le service). */
   evaluations: L[];
-  /** Informations pratiques affichées sur la page (public, jours, précautions…). */
+  carePath?: L;
   practical: L[];
-  /** Urgence éventuelle à mettre en avant. */
   urgent?: L;
+  commitment?: L;
+  note?: L;
+  highlights: DetailGroup[];
   faq: FaqEntry[];
 };
 
-export const specialtyDetails: Record<string, SpecialtyDetail> = {
-  pediatrie: {
-    definition: l("La pédiatrie est la spécialité consacrée à la santé des nourrissons, des enfants et des adolescents. Elle accompagne leur croissance, leur développement et la prise en charge des maladies de l'enfance.",
-      "Paediatrics is the specialty dedicated to the health of infants, children and adolescents. It supports their growth, development and the treatment of childhood illnesses."),
-    whenToConsult: llist([
-      "fièvre, toux persistante, difficultés respiratoires",
-      "troubles digestifs, douleurs, éruption cutanée",
-      "perte d'appétit, fatigue inhabituelle ou changement de comportement",
-      "visites de suivi et conseils de prévention",
-    ], "fever, persistent cough, breathing difficulties", "digestive problems, pain, skin rash", "loss of appetite, unusual tiredness or behaviour change", "follow-up visits and preventive advice"),
-    benefits: llist([
-      "surveiller la croissance et le développement",
-      "repérer précocement des problèmes de santé",
-      "recevoir des conseils adaptés à l'âge de l'enfant",
-      "organiser un suivi lorsque cela est nécessaire",
-    ], "monitor growth and development", "detect health problems early", "get advice suited to your child's age", "arrange follow-up when needed"),
-    evaluations: llist([
-      "consultation pédiatrique",
-      "mesure du poids, de la taille et du périmètre crânien",
-      "évaluation du développement",
-      "examen clinique",
-      "orientation vers des analyses ou examens complémentaires selon les symptômes et l'avis du médecin",
-    ], "paediatric consultation", "measurement of weight, height and head circumference", "development assessment", "clinical examination", "referral for laboratory tests or further exams depending on symptoms and the doctor's advice"),
-    practical: llist([
-      "Public cible : nourrissons, enfants et adolescents",
-      "Service annoncé tous les jours, 7j/7",
-      "L'accueil général de la clinique est assuré 24h/24, 7j/7",
-    ], "For: infants, children and adolescents", "Service announced every day, 7 days a week", "The clinic's general reception is open 24/7, 7 days a week"),
-    faq: [
-      faq("À partir de quel âge mon enfant peut-il être suivi ?", "Dès la naissance : le suivi pédiatrique accompagne le nourrisson, l'enfant et l'adolescent.",
-        "From what age can my child be followed?", "From birth: paediatric follow-up supports infants, children and teenagers."),
-      faq("Les vaccins sont-ils gratuits ?", "Oui, les vaccins sont gratuits pour les enfants de 0 à 5 ans à La Solumed.",
-        "Are vaccines free?", "Yes, vaccines are free for children aged 0 to 5 at La Solumed."),
-      faq("Faut-il un rendez-vous pour une urgence pédiatrique ?", "Non : en cas d'urgence, présentez-vous directement à l'accueil, disponible 24h/24.",
-        "Do we need an appointment for a paediatric emergency?", "No: in an emergency, go straight to reception, open 24/7."),
-    ],
-  },
-
-  neonatologie: {
-    definition: l("La néonatologie prend en charge les nouveau-nés, en particulier les bébés prématurés, de faible poids ou nécessitant une surveillance médicale particulière après la naissance.",
-      "Neonatology cares for newborns, especially premature, low-weight or medically fragile babies after birth."),
-    whenToConsult: llist([
-      "naissance prématurée",
-      "difficulté à téter, jaunisse",
-      "fièvre ou température anormalement basse",
-      "respiration difficile, somnolence inhabituelle, faible prise de poids",
-      "tout signe inquiétant chez un nouveau-né",
-    ], "premature birth", "difficulty feeding, jaundice", "fever or abnormally low temperature", "breathing difficulty, unusual sleepiness, poor weight gain", "any worrying sign in a newborn"),
-    benefits: llist([
-      "évaluer l'adaptation du bébé à la vie extra-utérine",
-      "surveiller ses fonctions vitales, son alimentation, sa température et sa croissance",
-      "accompagner les parents dans les premiers soins",
-    ], "assess the baby's adaptation to life outside the womb", "monitor vital functions, feeding, temperature and growth", "support parents with first care"),
-    evaluations: llist([
-      "examen clinique du nouveau-né",
-      "surveillance du poids, de la température, de la respiration et de l'alimentation",
-      "suivi de la jaunisse",
-      "surveillance adaptée à l'état du bébé",
-      "les examens biologiques ou techniques sont décidés par l'équipe médicale",
-    ], "newborn clinical examination", "monitoring of weight, temperature, breathing and feeding", "jaundice follow-up", "monitoring tailored to the baby's condition", "laboratory or technical tests are decided by the medical team"),
-    practical: llist([
-      "Seuls les équipements et niveaux de soins réellement disponibles dans l'unité sont annoncés",
-      "Les situations nécessitant un plateau technique supérieur font l'objet d'une orientation adaptée",
-    ], "Only equipment and care levels actually available in the unit are announced", "Cases needing a higher level of care are referred appropriately"),
-    faq: [
-      faq("Mon bébé est prématuré : pouvez-vous le prendre en charge ?", "L'unité accueille les nouveau-nés nécessitant une surveillance ; les cas très complexes sont orientés selon l'état du bébé.",
-        "My baby is premature: can you care for him?", "The unit welcomes newborns needing monitoring; very complex cases are referred depending on the baby's condition."),
-      faq("Comment surveiller la jaunisse ?", "L'équipe contrôle la couleur de la peau et, si nécessaire, prescrit un dosage de la bilirubine.",
-        "How is jaundice monitored?", "The team checks skin colour and, if needed, orders a bilirubin test."),
-      faq("Les parents peuvent-ils rester avec le bébé ?", "Oui, l'équipe accompagne les parents dans les premiers soins et encourage le lien avec le bébé.",
-        "Can parents stay with the baby?", "Yes, the team supports parents with first care and encourages bonding."),
-    ],
-  },
-
-  gynecologie: {
-    definition: l("La gynécologie est dédiée à la santé de l'appareil reproducteur féminin et au suivi de la santé de la femme à différents âges de la vie.",
-      "Gynaecology is dedicated to female reproductive health and women's health at every stage of life."),
-    whenToConsult: llist([
-      "douleurs pelviennes, règles douloureuses ou irrégulières",
-      "saignements inhabituels, pertes vaginales anormales",
-      "démangeaisons, douleurs pendant les rapports",
-      "difficultés liées à la fertilité, contraception",
-      "suivi gynécologique ou symptômes liés à la ménopause",
-      "une grossesse relève également d'un suivi prénatal adapté",
-    ], "pelvic pain, painful or irregular periods", "unusual bleeding, abnormal discharge", "itching, pain during intercourse", "fertility difficulties, contraception", "gynaecological follow-up or menopause symptoms", "pregnancy also requires proper antenatal care"),
-    benefits: llist([
-      "faire le point sur les symptômes, l'histoire médicale et les besoins de la patiente",
-      "dépister certaines affections",
-      "proposer une prévention, un traitement ou un suivi personnalisé",
-    ], "review symptoms, medical history and needs", "screen certain conditions", "offer prevention, treatment or personalised follow-up"),
-    evaluations: llist([
-      "consultation gynécologique et examen clinique selon consentement et indication",
-      "frottis cervico-utérin si indiqué et disponible",
-      "prélèvements vaginaux ou cervicaux",
-      "bilan sanguin pouvant inclure groupe sanguin/Rhésus, hémoglobine/PCV et dépistages selon prescription",
-      "échographie pelvienne ou obstétricale selon indication et disponibilité",
-    ], "gynaecological consultation and clinical exam with consent and as indicated", "cervical smear if indicated and available", "vaginal or cervical samples", "blood tests possibly including blood group/Rh, haemoglobin/PCV and screenings as prescribed", "pelvic or obstetric ultrasound as indicated and available"),
-    practical: llist([
-      "Le parcours CPN est présenté séparément : première consultation avec le gynécologue, puis suivi régulier avec la sage-femme selon l'organisation de la clinique",
-      "L'intimité, le consentement et la confidentialité sont respectés à chaque étape",
-    ], "The antenatal pathway is presented separately: first consultation with the gynaecologist, then regular follow-up with the midwife per clinic organisation", "Intimacy, consent and confidentiality are respected at every step"),
-    faq: [
-      faq("À quoi sert le frottis ?", "Il permet de dépister précocement des anomalies du col de l'utérus ; il est réalisé si indiqué et disponible.",
-        "What is a smear test for?", "It screens for early cervical abnormalities; it is done if indicated and available."),
-      faq("Comment se déroule le suivi de grossesse ?", "Une première consultation avec le gynécologue, puis un suivi régulier avec la sage-femme (CPN).",
-        "How does pregnancy follow-up work?", "A first consultation with the gynaecologist, then regular follow-up with the midwife (ANC)."),
-      faq("Puis-je demander une médecin femme ?", "Vous pouvez exprimer cette préférence à l'accueil ; nous nous efforçons de la respecter selon l'organisation du service.",
-        "Can I ask for a female doctor?", "You can share this preference with reception; we do our best to accommodate it depending on the service."),
-    ],
-  },
-
-  "medecine-generale": {
-    definition: l("La médecine générale est souvent le premier point de contact avec un professionnel de santé. Elle prend en charge les problèmes courants, la prévention, les bilans de santé et l'orientation vers un spécialiste si nécessaire.",
-      "General medicine is usually the first point of contact with a health professional. It handles common problems, prevention, check-ups and referral to a specialist when needed."),
-    whenToConsult: llist([
-      "fièvre, douleurs, fatigue persistante",
-      "toux, troubles digestifs, maux de tête",
-      "malaise, symptômes inhabituels",
-      "besoin d'un bilan de santé ou d'un avis médical",
-    ], "fever, pain, persistent tiredness", "cough, digestive problems, headaches", "feeling unwell, unusual symptoms", "need for a health check or medical advice"),
-    benefits: llist([
-      "première évaluation globale",
-      "recherche des causes possibles des symptômes",
-      "prise en charge des problèmes courants",
-      "prévention et coordination du parcours de soins",
-    ], "a first overall assessment", "looking for possible causes of symptoms", "treatment of common problems", "prevention and care coordination"),
-    evaluations: llist([
-      "interrogatoire et examen clinique",
-      "mesure de la tension artérielle, du poids et de la température",
-      "prescription éventuelle d'analyses sanguines et urinaires",
-      "orientation vers radiologie, imagerie ou spécialiste selon les besoins",
-    ], "interview and clinical examination", "blood pressure, weight and temperature measurement", "possible prescription of blood and urine tests", "referral to radiology, imaging or a specialist as needed"),
-    practical: llist([
-      "L'accueil général de la clinique est assuré 24h/24, 7j/7",
-      "Consultations de 7h00 à 20h00",
-    ], "The clinic's general reception is open 24/7", "Consultations from 7:00 am to 8:00 pm"),
-    faq: [
-      faq("Le médecin généraliste peut-il m'orienter vers un spécialiste ?", "Oui : après l'examen, il vous oriente vers la spécialité adaptée à votre situation.",
-        "Can the GP refer me to a specialist?", "Yes: after the examination, they refer you to the right specialty."),
-      faq("Proposez-vous des bilans de santé ?", "Oui, des bilans de santé et visites pré-emploi sont réalisés sur rendez-vous.",
-        "Do you offer health checks?", "Yes, health checks and pre-employment visits are done by appointment."),
-      faq("Que faire en cas de fièvre élevée la nuit ?", "Présentez-vous à l'accueil des urgences, ouvert 24h/24, 7j/7.",
-        "What if I have a high fever at night?", "Go to the emergency reception, open 24/7."),
-    ],
-  },
-
-  "chirurgie-generale": {
-    definition: l("La chirurgie générale évalue et traite certaines affections pouvant nécessiter une intervention chirurgicale, ainsi que le suivi avant et après une intervention.",
-      "General surgery assesses and treats conditions that may require surgery, plus care before and after an operation."),
-    whenToConsult: llist([
-      "hernie ou masse abdominale",
-      "douleurs abdominales nécessitant une évaluation",
-      "plaie, abcès, problème de cicatrisation",
-      "lorsqu'un médecin recommande un avis chirurgical",
-    ], "hernia or abdominal mass", "abdominal pain needing assessment", "wound, abscess, healing problem", "when a doctor recommends a surgical opinion"),
-    urgent: l("En cas de douleur intense, hémorragie ou détresse, se rendre directement aux urgences.",
-      "In case of intense pain, bleeding or distress, go straight to the emergency department."),
-    benefits: llist([
-      "évaluer la situation",
-      "déterminer si une intervention est nécessaire",
-      "expliquer les options, les risques et les étapes de la prise en charge",
-      "organiser le suivi",
-    ], "assess the situation", "determine whether surgery is needed", "explain options, risks and care steps", "arrange follow-up"),
-    evaluations: llist([
-      "consultation et examen clinique",
-      "évaluation préopératoire",
-      "prescription éventuelle d'analyses biologiques et d'imagerie",
-      "suivi postopératoire",
-      "les interventions réellement réalisées sur place sont décrites après validation du chirurgien",
-    ], "consultation and clinical examination", "pre-operative assessment", "possible blood tests and imaging", "post-operative follow-up", "procedures actually performed on site are described after the surgeon's validation"),
-    practical: llist([
-      "Toutes les interventions chirurgicales ne sont pas pratiquées sur place : les actes, conditions d'hospitalisation et éventuelles orientations sont décrits clairement en consultation",
-    ], "Not all procedures are performed on site: procedures, hospitalisation conditions and possible referrals are clearly described at consultation"),
-    faq: [
-      faq("Toutes les opérations sont-elles réalisées à la clinique ?", "Non : le chirurgien vous indique ce qui est réalisé sur place et ce qui nécessite une orientation.",
-        "Are all operations done at the clinic?", "No: the surgeon tells you what is done on site and what requires a referral."),
-      faq("Comment se préparer à une opération ?", "Une évaluation préopératoire (analyses, imagerie selon le cas) est organisée avant l'intervention.",
-        "How do I prepare for surgery?", "A pre-operative assessment (blood tests, imaging as needed) is arranged before the procedure."),
-      faq("Le suivi après l'opération est-il assuré ?", "Oui, un suivi postopératoire est organisé jusqu'à la cicatrisation complète.",
-        "Is follow-up after surgery provided?", "Yes, post-operative follow-up is arranged until full healing."),
-    ],
-  },
-
-  urologie: {
-    definition: l("L'urologie prend en charge les voies urinaires chez la femme et l'homme, ainsi que l'appareil génital masculin.",
-      "Urology cares for the urinary tract in women and men, and the male genital system."),
-    whenToConsult: llist([
-      "brûlures urinaires, envies fréquentes d'uriner, difficultés à uriner",
-      "sang dans les urines",
-      "douleurs lombaires ou pelviennes, calculs urinaires",
-      "troubles de la prostate, troubles génitaux masculins",
-      "suivi urologique",
-    ], "burning urination, frequent urges, difficulty urinating", "blood in the urine", "lower back or pelvic pain, urinary stones", "prostate problems, male genital disorders", "urology follow-up"),
-    benefits: llist([
-      "rechercher l'origine des symptômes",
-      "évaluer le fonctionnement de l'appareil urinaire",
-      "proposer un traitement ou un suivi adapté",
-    ], "find the cause of symptoms", "assess how the urinary system works", "offer suitable treatment or follow-up"),
-    evaluations: llist([
-      "consultation et examen clinique",
-      "analyse d'urines/ECBU selon indication",
-      "bilan sanguin",
-      "échographie réno-vésicale ou prostatique selon prescription et disponibilité",
-      "autres explorations spécialisées sur indication",
-    ], "consultation and clinical examination", "urine test/urine culture as indicated", "blood tests", "kidney-bladder or prostate ultrasound as prescribed and available", "other specialised explorations as indicated"),
-    practical: llist([
-      "Jours de consultation : mercredi et vendredi",
-      "Les urgences ne doivent pas attendre le jour de consultation spécialisé : présentez-vous à l'accueil de garde",
-    ], "Consultation days: Wednesday and Friday", "Emergencies should not wait for the specialty day: go to the on-call reception"),
-    faq: [
-      faq("Quels sont les jours de consultation ?", "La consultation d'urologie a lieu le mercredi et le vendredi.",
-        "Which days are consultations?", "Urology consultations take place on Wednesday and Friday."),
-      faq("J'ai une douleur intense ce soir : que faire ?", "Ne pas attendre le jour de consultation : présentez-vous aux urgences, ouvertes 24h/24.",
-        "I have severe pain tonight: what should I do?", "Don't wait for consultation day: go to the emergency department, open 24/7."),
-      faq("Le dépistage de la prostate est-il proposé ?", "Oui, un bilan prostatique (examen, PSA, échographie selon indication) est proposé.",
-        "Is prostate screening offered?", "Yes, a prostate assessment (exam, PSA, ultrasound as indicated) is offered."),
-    ],
-  },
-
-  "traumatologie-orthopedie": {
-    definition: l("La traumatologie et l'orthopédie concernent les os, les articulations, les muscles, les tendons et les ligaments. Elles évaluent les blessures et les troubles de l'appareil locomoteur.",
-      "Traumatology and orthopaedics cover bones, joints, muscles, tendons and ligaments. They assess injuries and locomotor disorders."),
-    whenToConsult: llist([
-      "après une chute, un choc, une entorse, une suspicion de fracture",
-      "douleur articulaire persistante",
-      "difficulté à marcher, limitation des mouvements",
-      "douleur du dos ou des membres",
-    ], "after a fall, a shock, a sprain, a suspected fracture", "persistent joint pain", "difficulty walking, limited movement", "back or limb pain"),
-    urgent: l("En cas de traumatisme grave, déformation, plaie profonde ou perte de sensibilité, rendez-vous immédiatement aux urgences.",
-      "In case of severe trauma, deformity, deep wound or loss of sensation, go to the emergency department immediately."),
-    benefits: llist([
-      "évaluer la blessure ou la douleur",
-      "rechercher une lésion",
-      "proposer un traitement, une immobilisation ou une rééducation adaptée",
-      "orienter vers une prise en charge spécialisée si nécessaire",
-    ], "assess the injury or pain", "look for a lesion", "offer treatment, immobilisation or suitable rehabilitation", "refer to specialised care if needed"),
-    evaluations: llist([
-      "examen clinique ostéo-articulaire",
-      "évaluation de la mobilité et de la douleur",
-      "radiographie conventionnelle selon indication",
-      "autres examens d'imagerie sur prescription et disponibilité",
-    ], "bone and joint clinical examination", "assessment of mobility and pain", "standard X-ray as indicated", "other imaging tests as prescribed and available"),
-    practical: llist([
-      "Jours annoncés : lundi, jeudi et samedi",
-      "En cas de traumatisme grave, orientation immédiate vers les urgences",
-    ], "Announced days: Monday, Thursday and Saturday", "In severe trauma, immediate referral to the emergency department"),
-    faq: [
-      faq("Quels sont les jours de consultation ?", "La consultation a lieu le lundi, le jeudi et le samedi.",
-        "Which days are consultations?", "Consultations take place on Monday, Thursday and Saturday."),
-      faq("Peut-on faire un plâtre à la clinique ?", "Oui, la prise en charge des fractures (plâtre, attelle, chirurgie selon le cas) est assurée.",
-        "Can I get a cast at the clinic?", "Yes, fracture care (cast, splint, surgery as needed) is provided."),
-      faq("J'ai une entorse : faut-il une radiographie ?", "Le médecin évalue la blessure et prescrit une radiographie selon l'indication.",
-        "I have a sprain: do I need an X-ray?", "The doctor assesses the injury and orders an X-ray as indicated."),
-    ],
-  },
-
-  "medecine-interne": {
-    definition: l("La médecine interne est consacrée à l'évaluation globale de la santé de l'adulte, notamment lorsque plusieurs symptômes, organes ou maladies chroniques sont concernés.",
-      "Internal medicine focuses on the overall health of adults, especially when several symptoms, organs or chronic diseases are involved."),
-    whenToConsult: llist([
-      "fatigue persistante inexpliquée",
-      "fièvre prolongée, perte de poids involontaire",
-      "symptômes touchant plusieurs organes",
-      "maladies chroniques complexes ou besoin d'un avis médical global",
-    ], "unexplained persistent tiredness", "prolonged fever, involuntary weight loss", "symptoms affecting several organs", "complex chronic diseases or need for an overall medical opinion"),
-    benefits: llist([
-      "mettre en relation différents symptômes",
-      "organiser les investigations nécessaires",
-      "coordonner les soins et assurer le suivi de certaines maladies de l'adulte",
-    ], "connect different symptoms", "organise the necessary investigations", "coordinate care and follow certain adult diseases"),
-    evaluations: llist([
-      "consultation approfondie",
-      "examen clinique général",
-      "revue des antécédents et traitements",
-      "prescription d'analyses biologiques ou d'imagerie selon les signes",
-      "coordination avec les autres spécialités",
-    ], "in-depth consultation", "general clinical examination", "review of history and treatments", "blood tests or imaging as indicated by signs", "coordination with other specialties"),
-    practical: llist([
-      "L'accueil général de la clinique est assuré 24h/24, 7j/7",
-    ], "The clinic's general reception is open 24/7"),
-    faq: [
-      faq("Quelle est la différence avec la médecine générale ?", "La médecine interne prend en charge des situations plus complexes, souvent chroniques et touchant plusieurs organes.",
-        "How is it different from general medicine?", "Internal medicine handles more complex cases, often chronic and affecting several organs."),
-      faq("Je suis diabétique et hypertendu : ce service est-il pour moi ?", "Oui : le suivi des maladies chroniques multiples est au cœur de cette spécialité.",
-        "I'm diabetic and hypertensive: is this for me?", "Yes: follow-up of multiple chronic diseases is at the heart of this specialty."),
-      faq("Les analyses sont-elles faites sur place ?", "Le laboratoire de la clinique réalise la plupart des bilans ; les prélèvements sont organisés selon prescription.",
-        "Are tests done on site?", "The clinic's laboratory performs most panels; samples are organised as prescribed."),
-    ],
-  },
-
-  cardiologie: {
-    definition: l("La cardiologie est consacrée au cœur et aux vaisseaux sanguins. Elle évalue les symptômes cardiovasculaires et les facteurs de risque comme l'hypertension ou le diabète.",
-      "Cardiology is dedicated to the heart and blood vessels. It assesses cardiovascular symptoms and risk factors like hypertension or diabetes."),
-    whenToConsult: llist([
-      "palpitations, essoufflement inhabituel",
-      "douleurs thoraciques, malaises",
-      "gonflement des jambes",
-      "hypertension connue ou besoin de suivi cardiovasculaire",
-    ], "palpitations, unusual shortness of breath", "chest pain, fainting episodes", "swollen legs", "known hypertension or need for cardiovascular follow-up"),
-    urgent: l("Une douleur thoracique intense, un essoufflement sévère ou une perte de connaissance nécessitent une prise en charge urgente.",
-      "Intense chest pain, severe shortness of breath or loss of consciousness require urgent care."),
-    benefits: llist([
-      "évaluer les symptômes",
-      "dépister ou suivre certains problèmes cardiovasculaires",
-      "contrôler les facteurs de risque",
-      "définir une stratégie de prise en charge",
-    ], "assess symptoms", "screen or follow certain cardiovascular problems", "control risk factors", "define a care strategy"),
-    evaluations: llist([
-      "consultation et examen clinique",
-      "mesure de la tension artérielle",
-      "électrocardiogramme (ECG) si disponible",
-      "échocardiographie ou autres examens uniquement si proposés et indiqués",
-      "bilans sanguins selon prescription",
-    ], "consultation and clinical examination", "blood pressure measurement", "electrocardiogram (ECG) if available", "echocardiography or other tests only if offered and indicated", "blood tests as prescribed"),
-    practical: llist([
-      "Jours annoncés : vendredi et autres jours sur rendez-vous",
-      "Les examens effectivement disponibles sont clairement mentionnés en consultation",
-    ], "Announced days: Friday and other days by appointment", "Tests actually available are clearly stated at consultation"),
-    faq: [
-      faq("Quels sont les jours de consultation ?", "Le vendredi, et les autres jours sur rendez-vous.",
-        "Which days are consultations?", "Friday, and other days by appointment."),
-      faq("L'ECG est-il réalisé sur place ?", "L'ECG est réalisé si disponible ; le cardiologue confirme les examens possibles lors de la consultation.",
-        "Is an ECG done on site?", "The ECG is done if available; the cardiologist confirms possible tests at consultation."),
-      faq("J'ai une douleur dans la poitrine maintenant : que faire ?", "Ne prenez pas rendez-vous : rendez-vous immédiatement aux urgences ou appelez le +237 652 467 154.",
-        "I have chest pain now: what should I do?", "Don't book an appointment: go to the emergency department now or call +237 652 467 154."),
-    ],
-  },
-
-  neurologie: {
-    definition: l("La neurologie s'intéresse au cerveau, à la moelle épinière, aux nerfs et aux muscles, ainsi qu'aux troubles qui affectent les mouvements, la sensibilité, l'équilibre ou certaines fonctions.",
-      "Neurology covers the brain, spinal cord, nerves and muscles, and disorders affecting movement, sensation, balance or certain functions."),
-    whenToConsult: llist([
-      "maux de tête récurrents ou inhabituels, vertiges",
-      "tremblements, engourdissements, fourmillements",
-      "faiblesse musculaire, troubles de l'équilibre",
-      "crises convulsives ou troubles de la mémoire",
-    ], "recurrent or unusual headaches, dizziness", "tremors, numbness, tingling", "muscle weakness, balance disorders", "seizures or memory problems"),
-    urgent: l("Une faiblesse brutale d'un côté du corps, un trouble soudain de la parole ou une perte de connaissance constituent une urgence.",
-      "Sudden weakness on one side of the body, sudden speech trouble or loss of consciousness is an emergency."),
-    benefits: llist([
-      "évaluer le fonctionnement du système nerveux",
-      "rechercher l'origine des symptômes",
-      "organiser les examens ou le suivi adaptés",
-    ], "assess how the nervous system works", "find the cause of symptoms", "arrange suitable tests or follow-up"),
-    evaluations: llist([
-      "examen neurologique",
-      "évaluation de la force, des réflexes, de la sensibilité, de la coordination et de l'équilibre",
-      "prescription éventuelle d'imagerie cérébrale, EEG ou analyses selon indication et disponibilité",
-    ], "neurological examination", "assessment of strength, reflexes, sensation, coordination and balance", "possible prescription of brain imaging, EEG or blood tests as indicated and available"),
-    practical: llist([
-      "L'EEG, le scanner et l'IRM ne sont pas annoncés comme réalisés sur place sans confirmation",
-      "Les examens prescrits sont organisés selon disponibilité",
-    ], "EEG, CT scan and MRI are not announced as done on site without confirmation", "Prescribed tests are organised subject to availability"),
-    faq: [
-      faq("L'IRM est-elle réalisée à la clinique ?", "L'IRM n'est pas annoncée comme disponible sur place : le neurologue vous oriente selon l'indication.",
-        "Is an MRI done at the clinic?", "MRI is not announced as available on site: the neurologist refers you as indicated."),
-      faq("Mon enfant fait des crises : qui consulter ?", "Pour un enfant, le suivi relève d'abord de la pédiatrie ; le neurologue intervient selon le cas.",
-        "My child has seizures: who should we see?", "For a child, paediatrics comes first; the neurologist steps in as needed."),
-      faq("Les migraines justifient-elles une consultation ?", "Oui, les maux de tête récurrents font partie des motifs fréquents de consultation.",
-        "Do migraines justify a consultation?", "Yes, recurrent headaches are a common reason for consultation."),
-    ],
-  },
-
-  rhumatologie: {
-    definition: l("La rhumatologie prend en charge les maladies et douleurs des articulations, des os, des muscles, des tendons et des tissus qui les entourent.",
-      "Rheumatology treats diseases and pain of joints, bones, muscles, tendons and surrounding tissues."),
-    whenToConsult: llist([
-      "douleurs articulaires persistantes, raideur matinale",
-      "gonflement d'une articulation",
-      "douleurs du dos, douleurs musculaires",
-      "limitation des mouvements ou suspicion de maladie inflammatoire",
-    ], "persistent joint pain, morning stiffness", "swelling of a joint", "back pain, muscle pain", "limited movement or suspected inflammatory disease"),
-    benefits: llist([
-      "identifier les causes des douleurs",
-      "évaluer l'inflammation ou les limitations fonctionnelles",
-      "proposer un traitement ainsi qu'un suivi adapté",
-    ], "identify the causes of pain", "assess inflammation or functional limitations", "offer treatment and suitable follow-up"),
-    evaluations: llist([
-      "consultation et examen ostéo-articulaire",
-      "évaluation de la mobilité",
-      "prescription éventuelle de bilans inflammatoires ou immunologiques et d'imagerie selon indication",
-    ], "consultation and bone-joint examination", "mobility assessment", "possible inflammatory or immunological panels and imaging as indicated"),
-    practical: llist([
-      "L'accueil général de la clinique est assuré 24h/24, 7j/7",
-    ], "The clinic's general reception is open 24/7"),
-    faq: [
-      faq("Quelle est la différence avec l'orthopédie ?", "La rhumatologie traite les maladies des articulations (arthrose, polyarthrite, goutte) sans chirurgie ; l'orthopédie prend en charge les blessures et la chirurgie.",
-        "How is it different from orthopaedics?", "Rheumatology treats joint diseases (osteoarthritis, polyarthritis, gout) without surgery; orthopaedics handles injuries and surgery."),
-      faq("La goutte se soigne-t-elle ?", "Oui, un traitement et un régime adaptés permettent de contrôler les crises.",
-        "Is gout treatable?", "Yes, treatment and a suitable diet help control flare-ups."),
-      faq("Faut-il une prise de sang avant la consultation ?", "Elle n'est pas obligatoire : le médecin prescrit les bilans nécessaires après l'examen.",
-        "Do I need a blood test before the consultation?", "It isn't required: the doctor orders the necessary panels after the examination."),
-    ],
-  },
-
-  ophtalmologie: {
-    definition: l("L'ophtalmologie est consacrée à la santé des yeux et de la vision. Elle permet d'évaluer la vue, de dépister certains troubles visuels et d'orienter la prise en charge des maladies oculaires.",
-      "Ophthalmology is dedicated to eye and vision health. It assesses eyesight, screens for vision disorders and guides the care of eye diseases."),
-    whenToConsult: llist([
-      "vision floue, baisse de vision, douleurs oculaires",
-      "rougeur, démangeaisons, larmoiement, gêne à la lumière",
-      "maux de tête associés à la vision",
-      "suivi de myopie, hypermétropie ou astigmatisme",
-    ], "blurred vision, vision loss, eye pain", "redness, itching, watery eyes, light sensitivity", "headaches related to vision", "follow-up of myopia, hyperopia or astigmatism"),
-    urgent: l("Une baisse brutale de vision, un voile noir, des éclairs lumineux ou une douleur importante nécessitent une consultation urgente.",
-      "Sudden vision loss, a black curtain, flashing lights or severe pain require urgent consultation."),
-    benefits: llist([
-      "vérifier l'acuité visuelle",
-      "rechercher un trouble de la réfraction",
-      "mesurer certains paramètres oculaires",
-      "dépister des affections telles que le glaucome ou la cataracte",
-    ], "check visual acuity", "look for a refraction disorder", "measure certain eye parameters", "screen for conditions such as glaucoma or cataract"),
-    evaluations: llist([
-      "réfractométrie",
-      "tonométrie (mesure de la pression intraoculaire)",
-      "examen du fond d'œil",
-      "gonioscopie",
-      "autres examens selon indication — chaque examen est confirmé avant publication selon disponibilité",
-    ], "refractometry", "tonometry (intraocular pressure measurement)", "fundus examination", "gonioscopy", "other tests as indicated — each test is confirmed before publication, subject to availability"),
-    practical: llist([
-      "Campagne en cours : consultation gratuite et -25 % sur les examens et soins, du 19 novembre 2026 au 19 février 2027",
-      "Les conditions exactes de l'offre sont précisées à l'accueil",
-    ], "Current campaign: free consultation and 25% off tests and care, from 19 November 2026 to 19 February 2027", "Exact offer conditions are given at reception"),
-    faq: [
-      faq("La consultation est-elle vraiment gratuite ?", "Oui, dans le cadre de la campagne du 19 novembre 2026 au 19 février 2027 ; les examens bénéficient de -25 %.",
-        "Is the consultation really free?", "Yes, as part of the campaign from 19 November 2026 to 19 February 2027; tests get 25% off."),
-      faq("À partir de quel âge peut-on consulter ?", "À tout âge : le suivi des yeux de l'enfant est assuré, comme celui des adultes.",
-        "From what age can I be seen?", "At any age: children's eye care is provided, as well as adults'."),
-      faq("Combien de temps dure l'examen de la vue ?", "Comptez environ 30 minutes ; certains examens avec collyre nécessitent un temps d'attente supplémentaire.",
-        "How long does an eye exam take?", "Allow about 30 minutes; some tests with eye drops need extra waiting time."),
-    ],
-  },
-
-  odontostomatologie: {
-    definition: l("L'odontostomatologie prend en charge la santé des dents, des gencives et de la bouche. Elle comprend la prévention, le diagnostic et les soins bucco-dentaires.",
-      "Odontostomatology cares for teeth, gums and mouth. It includes prevention, diagnosis and oral care."),
-    whenToConsult: llist([
-      "douleur dentaire, carie, saignement des gencives",
-      "mauvaise haleine persistante, tartre",
-      "dent cassée, sensibilité, gêne à la mastication",
-      "dent manquante ou souhait d'améliorer l'esthétique du sourire",
-    ], "toothache, cavity, bleeding gums", "persistent bad breath, tartar", "broken tooth, sensitivity, chewing discomfort", "missing tooth or wish to improve your smile"),
-    benefits: llist([
-      "évaluer l'état bucco-dentaire",
-      "prévenir les complications",
-      "proposer les soins adaptés",
-      "établir un plan de traitement et un devis",
-    ], "assess your oral health", "prevent complications", "offer suitable treatments", "draw up a treatment plan and a quote"),
-    evaluations: llist([
-      "consultation",
-      "hygiène et conseils bucco-dentaires",
-      "détartrage",
-      "soins conservateurs (plombage, dévitalisation)",
-      "extraction dentaire, blanchiment, alignement dentaire",
-      "prothèses dentaires",
-      "chaque acte est confirmé selon les modalités du service",
-    ], "consultation", "oral hygiene and advice", "scaling", "conservative care (fillings, root canals)", "extraction, whitening, alignment", "dentures and crowns", "each procedure is confirmed per service arrangements"),
-    practical: llist([
-      "Campagne affichée : consultation gratuite ; -25 % sur les soins dentaires ; -50 % sur le détartrage",
-      "Les dates de la campagne sont précisées à l'accueil",
-    ], "Displayed campaign: free consultation; 25% off dental care; 50% off scaling", "Campaign dates are given at reception"),
-    faq: [
-      faq("Le détartrage abîme-t-il les dents ?", "Non : réalisé par un professionnel, il élimine le tartre et protège les gencives.",
-        "Does scaling damage teeth?", "No: done by a professional, it removes tartar and protects gums."),
-      faq("Pourquoi un devis avant les soins ?", "Le devis vous permet de connaître le coût exact avant de commencer le traitement.",
-        "Why a quote before treatment?", "The quote lets you know the exact cost before starting treatment."),
-      faq("Les enfants peuvent-ils consulter ?", "Oui, les soins dentaires de l'enfant sont assurés, avec des conseils de prévention.",
-        "Can children be seen?", "Yes, children's dental care is provided, with prevention advice."),
-    ],
-  },
-
-  endocrinologie: {
-    definition: l("L'endocrinologie étudie les hormones et les glandes qui les produisent. La diabétologie est consacrée au dépistage, au traitement et au suivi du diabète.",
-      "Endocrinology studies hormones and the glands that produce them. Diabetology focuses on screening, treating and monitoring diabetes."),
-    whenToConsult: llist([
-      "soif excessive, urines fréquentes, fatigue persistante",
-      "variation inexpliquée du poids",
-      "glycémie élevée, antécédents familiaux de diabète",
-      "troubles de la thyroïde ou suivi d'un diabète déjà diagnostiqué",
-    ], "excessive thirst, frequent urination, persistent tiredness", "unexplained weight change", "high blood sugar, family history of diabetes", "thyroid disorders or follow-up of diagnosed diabetes"),
-    benefits: llist([
-      "dépister et surveiller le diabète",
-      "évaluer certains troubles hormonaux",
-      "prévenir les complications",
-      "accompagner le patient dans l'alimentation, le traitement et le suivi médical",
-    ], "screen and monitor diabetes", "assess certain hormonal disorders", "prevent complications", "support the patient with diet, treatment and medical follow-up"),
-    evaluations: llist([
-      "consultation ; mesure du poids et de la tension",
-      "glycémie ; HbA1c ; bilan lipidique",
-      "bilans hormonaux (par exemple thyroïde) selon prescription et disponibilité",
-      "évaluation des facteurs de risque et complications",
-      "les analyses sont effectuées au laboratoire de la clinique ou prescrites",
-    ], "consultation; weight and blood pressure measurement", "blood sugar; HbA1c; lipid panel", "hormonal panels (e.g. thyroid) as prescribed and available", "assessment of risk factors and complications", "tests are done at the clinic's laboratory or prescribed"),
-    practical: llist([
-      "Planning : samedi et autres jours sur rendez-vous à partir de 15 h",
-      "Tous les examens biologiques ne sont pas présentés comme réalisés dans le cabinet : ils sont effectués au laboratoire de la clinique ou prescrits",
-    ], "Schedule: Saturday and other days by appointment from 3 pm", "Not all lab tests are presented as done in the office: they are performed at the clinic's laboratory or prescribed"),
-    faq: [
-      faq("Quels sont les jours de consultation ?", "Le samedi, et les autres jours sur rendez-vous à partir de 15 h.",
-        "Which days are consultations?", "Saturday, and other days by appointment from 3 pm."),
-      faq("Le diabète se soigne-t-il ?", "Oui : un traitement, une alimentation adaptée et un suivi régulier permettent de vivre normalement avec.",
-        "Is diabetes treatable?", "Yes: treatment, a suitable diet and regular follow-up allow living normally with it."),
-      faq("Où se fait la prise de sang ?", "Au laboratoire de la clinique, selon la prescription du médecin.",
-        "Where is the blood test done?", "At the clinic's laboratory, as prescribed by the doctor."),
-    ],
-  },
-
-  dermatologie: {
-    definition: l("La dermatologie diagnostique et prend en charge les maladies de la peau, des cheveux, des ongles et certaines affections des muqueuses.",
-      "Dermatology diagnoses and treats conditions of the skin, hair, nails and some mucosal conditions."),
-    whenToConsult: llist([
-      "boutons persistants, acné, démangeaisons",
-      "eczéma, plaques, taches cutanées",
-      "chute de cheveux, anomalies des ongles",
-      "infections de la peau, grains de beauté qui changent d'aspect",
-      "plaies qui ne guérissent pas",
-    ], "persistent pimples, acne, itching", "eczema, plaques, skin spots", "hair loss, nail abnormalities", "skin infections, moles that change appearance", "wounds that won't heal"),
-    benefits: llist([
-      "examiner la peau",
-      "identifier les causes possibles des lésions",
-      "proposer un traitement, des conseils de prévention et un suivi",
-    ], "examine the skin", "identify possible causes of lesions", "offer treatment, prevention advice and follow-up"),
-    evaluations: llist([
-      "examen dermatologique",
-      "observation des lésions",
-      "dermoscopie ou prélèvements cutanés uniquement si disponibles et indiqués",
-      "examens biologiques ou orientation vers un autre service selon le cas",
-    ], "dermatological examination", "lesion observation", "dermoscopy or skin samples only if available and indicated", "blood tests or referral to another service as needed"),
-    practical: llist([
-      "Le laser, la biopsie, la cryothérapie et autres actes techniques ne sont pas annoncés comme disponibles sans validation expresse",
-    ], "Laser, biopsy, cryotherapy and other technical procedures are not announced as available without express validation"),
-    faq: [
-      faq("L'acné de l'adulte se traite-t-elle ?", "Oui, un traitement adapté permet d'améliorer la peau et de prévenir les marques.",
-        "Is adult acne treatable?", "Yes, suitable treatment improves the skin and prevents marks."),
-      faq("Mon grain de beauté a changé : que faire ?", "Consultez rapidement : un examen dermatologique permet de vérifier s'il présente un risque.",
-        "My mole has changed: what should I do?", "See us soon: a dermatological exam checks whether it carries any risk."),
-      faq("Faites-vous du laser à la clinique ?", "Le laser n'est pas annoncé comme disponible sans validation expresse du service.",
-        "Do you do laser at the clinic?", "Laser is not announced as available without the service's express validation."),
-    ],
-  },
-
-  orl: {
-    definition: l("L'oto-rhino-laryngologie (ORL) prend en charge les oreilles, le nez, les sinus, la gorge, le larynx et certaines fonctions comme l'audition, la respiration nasale, la voix et la déglutition.",
-      "ENT (otorhinolaryngology) cares for the ears, nose, sinuses, throat, larynx and functions such as hearing, nasal breathing, voice and swallowing."),
-    whenToConsult: llist([
-      "douleur d'oreille, baisse d'audition, bourdonnements",
-      "vertiges, nez bouché persistant, sinusites répétées",
-      "saignements de nez, maux de gorge récurrents",
-      "enrouement prolongé, ronflements ou difficultés à avaler",
-    ], "ear pain, hearing loss, ringing", "dizziness, persistent blocked nose, repeated sinusitis", "nosebleeds, recurring sore throat", "prolonged hoarseness, snoring or swallowing difficulty"),
-    benefits: llist([
-      "examiner les oreilles, le nez et la gorge",
-      "rechercher l'origine des symptômes",
-      "proposer un traitement ou une orientation spécialisée",
-    ], "examine the ears, nose and throat", "find the cause of symptoms", "offer treatment or specialised referral"),
-    evaluations: llist([
-      "examen ORL clinique",
-      "otoscopie",
-      "examen des fosses nasales et de la gorge",
-      "tests auditifs ou endoscopie ORL uniquement si disponibles et indiqués",
-      "examens complémentaires selon le médecin",
-    ], "clinical ENT examination", "otoscopy", "examination of the nasal cavities and throat", "hearing tests or ENT endoscopy only if available and indicated", "further tests as decided by the doctor"),
-    practical: llist([
-      "L'audiométrie, la fibroscopie et la chirurgie ORL ne sont pas annoncées comme disponibles sur place sans confirmation des équipements et compétences",
-    ], "Audiometry, fibroscopy and ENT surgery are not announced as available on site without confirmation of equipment and skills"),
-    faq: [
-      faq("Nettoyez-vous les oreilles ?", "Oui, le retrait des bouchons de cérumen est réalisé en consultation.",
-        "Do you clean ears?", "Yes, earwax removal is done at consultation."),
-      faq("L'audiométrie est-elle disponible ?", "Elle n'est pas annoncée comme disponible sans confirmation : le médecin vous oriente selon l'indication.",
-        "Is audiometry available?", "It is not announced as available without confirmation: the doctor refers you as indicated."),
-      faq("Mes sinusites reviennent souvent : qui consulter ?", "L'ORL est la spécialité adaptée pour rechercher la cause et proposer un traitement de fond.",
-        "My sinusitis keeps coming back: who should I see?", "ENT is the right specialty to find the cause and offer long-term treatment."),
-    ],
-  },
+type Copy = {
+  audience?: string;
+  definition?: string;
+  when?: string[];
+  conditions?: string[];
+  why?: string[];
+  evaluations?: string[];
+  care?: string;
+  practical?: string[];
+  urgent?: string;
+  commitment?: string;
+  note?: string;
+  highlights?: { title: string; items: string[] }[];
+  faq?: { q: string; a: string }[];
 };
 
-// Petit constructeur local pour garder les fiches lisibles.
-function l(fr: string, en: string): L {
-  return { fr, en };
+const l = (fr: string, en: string): L => ({ fr, en });
+const list = (fr: string[] | undefined, en: string[] | undefined): L[] =>
+  (fr ?? []).map((text, index) => l(text, en?.[index] ?? text));
+const optional = (fr: string | undefined, en: string | undefined) =>
+  fr && en ? { value: l(fr, en) } : {};
+
+function unit(fr: Copy, en: Copy): SpecialtyDetail {
+  return {
+    ...(optional(fr.audience, en.audience).value ? { audience: optional(fr.audience, en.audience).value } : {}),
+    ...(optional(fr.definition, en.definition).value ? { definition: optional(fr.definition, en.definition).value } : {}),
+    whenToConsult: list(fr.when, en.when),
+    conditions: list(fr.conditions, en.conditions),
+    benefits: list(fr.why, en.why),
+    evaluations: list(fr.evaluations, en.evaluations),
+    ...(optional(fr.care, en.care).value ? { carePath: optional(fr.care, en.care).value } : {}),
+    practical: list(fr.practical, en.practical),
+    ...(optional(fr.urgent, en.urgent).value ? { urgent: optional(fr.urgent, en.urgent).value } : {}),
+    ...(optional(fr.commitment, en.commitment).value ? { commitment: optional(fr.commitment, en.commitment).value } : {}),
+    ...(optional(fr.note, en.note).value ? { note: optional(fr.note, en.note).value } : {}),
+    highlights: (fr.highlights ?? []).map((group, index) => ({
+      title: l(group.title, en.highlights?.[index]?.title ?? group.title),
+      items: list(group.items, en.highlights?.[index]?.items),
+    })),
+    faq: (fr.faq ?? []).map((entry, index) => ({
+      q: l(entry.q, en.faq?.[index]?.q ?? entry.q),
+      a: l(entry.a, en.faq?.[index]?.a ?? entry.a),
+    })),
+  };
 }
 
-function faq(qFr: string, aFr: string, qEn: string, aEn: string): FaqEntry {
-  return { q: { fr: qFr, en: qEn }, a: { fr: aFr, en: aEn } };
-}
+/** Contenu bilingue des 29 fiches, repris des documents remis par la direction. */
+export const specialtyDetails: Record<string, SpecialtyDetail> = {
+  urgences: unit({
+    audience: "Toute personne, de tout âge, dont l’état demande des soins sans attendre.",
+    definition: "Le service des urgences accueille, évalue et stabilise les patients, 24 h/24 et 7 j/7, puis les oriente vers le service adapté.",
+    when: ["Grande difficulté à respirer, douleur dans la poitrine, perte de connaissance, convulsions, saignement important, accident ou brûlure grave, intoxication, faiblesse soudaine d’un côté, forte fièvre avec somnolence."],
+    commitment: "Une prise en charge immédiate.",
+    highlights: [{ title: "Nos points forts", items: ["Surveillance continue des fonctions vitales", "Oxygénothérapie pour les patients en détresse respiratoire"] }],
+    care: "Évaluation dès l’arrivée selon la gravité, premiers soins et stabilisation, surveillance, puis hospitalisation, bloc opératoire ou orientation selon le cas.",
+    practical: ["Contact : +237 652 467 154", "Horaires : 24 h/24, 7 j/7"],
+  }, {
+    audience: "Anyone, of any age, whose condition needs care without waiting.",
+    definition: "The emergency unit receives, assesses and stabilises patients 24/7, then directs them to the right service.",
+    when: ["Severe difficulty breathing, chest pain, loss of consciousness, convulsions, heavy bleeding, serious accident or burn, poisoning, sudden weakness on one side, high fever with drowsiness."],
+    commitment: "Immediate management.",
+    highlights: [{ title: "Key strengths", items: ["Continuous monitoring of vital signs", "Oxygen therapy for patients with breathing distress"] }],
+    care: "Assessment on arrival according to severity, first aid and stabilisation, monitoring, then admission, operating theatre or referral as appropriate.",
+    practical: ["Contact: +237 652 467 154", "Hours: 24/7"],
+  }),
 
-/**
- * Construit une liste de chaînes traduisibles : les textes sont passés par paires
- * alternées (fr1, en1, fr2, en2…), éventuellement précédées d'un tableau de textes fr.
- */
-function llist(arr: string[] | string, ...rest: string[]): L[] {
-  const all: string[] = Array.isArray(arr) ? [...arr, ...rest] : [arr, ...rest];
-  const out: L[] = [];
-  for (let i = 0; i + 1 < all.length; i += 2) out.push({ fr: all[i] as string, en: all[i + 1] as string });
-  return out;
-}
+  "bloc-operatoire": unit({
+    audience: "Patients nécessitant une intervention programmée ou urgente.",
+    definition: "Notre bloc opératoire, bien équipé, est ouvert et fonctionnel 24 h/24 et 7 j/7.",
+    highlights: [{ title: "Notre équipe", items: ["Des chirurgiens et des anesthésistes disponibles sans délai."] }],
+    care: "Évaluation chirurgicale et préanesthésique, information et consentement, intervention, surveillance au réveil, suivi.",
+    practical: ["Horaires : 24 h/24, 7 j/7", "Tarifs : devis après évaluation"],
+  }, {
+    audience: "Patients needing planned or emergency surgery.",
+    definition: "Our well-equipped operating theatre is open and functional 24 hours a day, 7 days a week.",
+    highlights: [{ title: "Our team", items: ["Surgeons and anaesthesiologists readily available."] }],
+    care: "Surgical and pre-anaesthetic assessment, information and consent, operation, recovery monitoring, follow-up.",
+    practical: ["Hours: 24/7", "Fees: estimate after assessment"],
+  }),
+
+  "anesthesie-reanimation": unit({
+    audience: "Patients devant être opérés, femmes en travail, et personnes en état grave, de tous âges.",
+    definition: "L’anesthésie supprime la douleur et assure votre sécurité pendant une intervention. La réanimation soutient les fonctions vitales menacées.",
+    when: ["Avant toute intervention programmée (consultation préanesthésique). Signalez vos maladies, allergies, médicaments et anciennes anesthésies."],
+    urgent: "Perte de connaissance, grande difficulté à respirer, état de choc, hémorragie, accident grave, convulsions qui durent. Venez immédiatement.",
+    conditions: ["Anesthésie pour chirurgie et césarienne, douleur après l’opération, détresse respiratoire, état de choc, coma, infections graves."],
+    why: ["Pour évaluer les risques avant l’opération et choisir l’anesthésie la plus sûre pour vous."],
+    evaluations: ["Examen préanesthésique, tension, pouls, saturation en oxygène, ECG et analyses selon indication."],
+    care: "Évaluation, information et consentement, surveillance pendant et après l’intervention ; orientation vers un plateau technique supérieur si nécessaire.",
+    practical: ["Horaires : urgences 24 h/24 ; consultation préanesthésique sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Faut-il être à jeun ?", a: "Oui pour une opération programmée. L’équipe vous précise à partir de quelle heure ne plus manger ni boire." }],
+  }, {
+    audience: "Patients needing surgery, women in labour and critically ill people of all ages.",
+    definition: "Anaesthesia removes pain and keeps you safe during surgery. Intensive care (resuscitation) supports threatened vital functions.",
+    when: ["Before any planned operation (pre-anaesthetic consultation). Mention your illnesses, allergies, medicines and previous anaesthetics."],
+    urgent: "Loss of consciousness, severe breathing difficulty, shock, haemorrhage, serious accident, prolonged convulsions. Come immediately.",
+    conditions: ["Anaesthesia for surgery and caesarean section, pain after surgery, respiratory distress, shock, coma, severe infections."],
+    why: ["To assess risks before surgery and choose the safest anaesthetic for you."],
+    evaluations: ["Pre-anaesthetic examination, blood pressure, pulse, oxygen saturation, ECG and laboratory tests as indicated."],
+    care: "Assessment, information and consent, monitoring during and after surgery; referral to a higher level of care if needed.",
+    practical: ["Hours: emergencies 24/7; pre-anaesthetic consultation by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Must I fast?", a: "Yes, for a planned operation. The team will tell you when to stop eating and drinking." }],
+  }),
+
+  gynecologie: unit({
+    audience: "Adolescentes, femmes en âge de procréer, femmes enceintes et femmes ménopausées.",
+    definition: "La gynécologie s’occupe de l’appareil reproducteur féminin et de la santé de la femme tout au long de la vie.",
+    when: ["Règles douloureuses ou irrégulières, pertes anormales, démangeaisons, douleurs pendant les rapports, désir de grossesse sans succès, contraception, ménopause."],
+    urgent: "Saignement pendant la grossesse, saignement abondant, douleur pelvienne intense, fièvre avec douleurs du bas-ventre.",
+    commitment: "Réaction immédiate à toute urgence gynécologique.",
+    conditions: ["Infections génitales, troubles des règles, fibromes, kystes ovariens, infertilité, troubles de la ménopause, dépistage du col de l’utérus."],
+    why: ["Pour faire le point, dépister tôt, prévenir et bénéficier d’un traitement et d’un suivi personnalisés."],
+    evaluations: ["Consultation et examen clinique avec votre consentement, frottis cervico-utérin, prélèvements, groupe sanguin/Rhésus, hémoglobine, dépistages, échographie pelvienne ou obstétricale."],
+    highlights: [{ title: "Grossesse : le parcours CPN", items: ["Première consultation prénatale avec le gynécologue, puis suivi régulier avec la sage-femme. Idéalement, venez avant 12 semaines."] }],
+    care: "Entretien confidentiel, examen si nécessaire, explications, traitement et suivi.",
+    practical: ["Horaires : tous les jours", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Puis-je consulter pendant mes règles ?", a: "Oui en cas de saignement anormal. Pour un frottis, il vaut mieux attendre la fin des règles." }],
+  }, {
+    audience: "Adolescent girls, women of childbearing age, pregnant women and women at menopause.",
+    definition: "Gynaecology looks after the female reproductive system and women's health throughout life.",
+    when: ["Painful or irregular periods, abnormal discharge, itching, pain during sex, difficulty conceiving, contraception, menopause."],
+    urgent: "Bleeding during pregnancy, heavy bleeding, severe pelvic pain, fever with lower abdominal pain.",
+    commitment: "Immediate reaction to every gynaecological emergency.",
+    conditions: ["Genital infections, menstrual disorders, fibroids, ovarian cysts, infertility, menopausal problems, cervical screening."],
+    why: ["To take stock, detect early, prevent and receive personalised treatment and follow-up."],
+    evaluations: ["Consultation and examination with your consent, Pap smear, swabs, blood group/Rhesus, haemoglobin, screening tests, pelvic or obstetric ultrasound."],
+    highlights: [{ title: "Pregnancy: antenatal care", items: ["First antenatal visit with the gynaecologist, then regular follow-up with the midwife. Ideally, come before 12 weeks."] }],
+    care: "Confidential discussion, examination if needed, explanations, treatment and follow-up.",
+    practical: ["Hours: every day", "Fees: estimate after assessment"],
+    faq: [{ q: "Can I come during my period?", a: "Yes if the bleeding is abnormal. For a Pap smear, it is better to wait until your period ends." }],
+  }),
+
+  "consultation-prenatale": unit({
+    audience: "Femmes enceintes et couples qui préparent une grossesse.",
+    when: ["Dès que vous pensez être enceinte, idéalement avant 12 semaines. Au moins huit contacts sont recommandés pendant la grossesse."],
+    urgent: "Saignement, violents maux de tête, vue trouble, convulsions, fièvre, forte douleur au ventre, perte d’eau, bébé qui bouge moins. Venez immédiatement.",
+    highlights: [{ title: "Ce que nous proposons", items: ["Première consultation avec le gynécologue, puis suivi régulier avec la sage-femme", "Surveillance de la tension, du poids et de la croissance du bébé", "Groupe sanguin, hémoglobine, analyses d’urines, dépistage du VIH, de la syphilis et de l’hépatite B", "Échographie obstétricale", "Prévention : vaccin antitétanique, prévention du paludisme, fer et acide folique", "Préparation à l’accouchement, conseils d’allaitement et de planification familiale"] }],
+  }, {
+    audience: "Pregnant women, and couples planning a pregnancy.",
+    when: ["As soon as you think you are pregnant, ideally before 12 weeks. At least eight contacts are recommended during pregnancy."],
+    urgent: "Bleeding, severe headache, blurred vision, convulsions, fever, severe abdominal pain, leaking fluid, baby moving less. Come at once.",
+    highlights: [{ title: "What we offer", items: ["First visit with the gynaecologist, then regular follow-up with the midwife", "Blood pressure, weight and baby growth monitoring", "Blood group, haemoglobin, urine tests and screening for HIV, syphilis and hepatitis B", "Obstetric ultrasound", "Preventive care: tetanus vaccination, malaria prevention, iron and folic acid", "Birth preparation, breastfeeding and family planning advice"] }],
+  }),
+
+  neonatologie: unit({
+    audience: "Les nouveau-nés, de la naissance à 28 jours de vie, surtout prématurés, de faible poids ou nécessitant une surveillance.",
+    definition: "La néonatologie prend soin du bébé de la naissance à son 28e jour de vie.",
+    when: ["Naissance prématurée, faible prise de poids, jaunisse, difficulté à téter."],
+    urgent: "Respiration difficile, fièvre ou corps anormalement froid, refus de téter, somnolence inhabituelle, convulsions, jaunisse le premier jour.",
+    commitment: "Prise en charge immédiate de toute urgence néonatale.",
+    highlights: [{ title: "Nos équipements", items: ["Couveuses fonctionnelles disponibles 24 h/24 et 7 j/7", "Appareil de photothérapie pour la jaunisse du nouveau-né"] }],
+    conditions: ["Prématurité, faible poids de naissance, jaunisse, infections néonatales, difficultés d’alimentation ou d’adaptation à la naissance."],
+    why: ["Pour surveiller les fonctions vitales, l’alimentation et la croissance, et accompagner les parents dans les premiers soins."],
+    evaluations: ["Examen du nouveau-né, suivi du poids, de la température, de la respiration, de l’alimentation et de la jaunisse. Examens biologiques selon décision médicale."],
+    care: "Évaluation, surveillance adaptée, conseils d’allaitement, et orientation vers un plateau technique supérieur si l’état du bébé l’exige.",
+    practical: ["Horaires : tous les jours, 7 j/7", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Comment garder mon bébé au chaud ?", a: "Le contact peau contre peau et l’allaitement précoce aident beaucoup ; l’équipe vous guide." }],
+  }, {
+    audience: "Newborns from birth to 28 days of life, especially those who are premature, of low birth weight or needing close monitoring.",
+    definition: "Neonatology cares for babies from birth to the 28th day of life.",
+    when: ["Premature birth, poor weight gain, jaundice, difficulty feeding."],
+    urgent: "Difficulty breathing, fever or unusually cold body, refusal to feed, unusual sleepiness, convulsions, jaundice on the first day.",
+    commitment: "Immediate management of every newborn emergency.",
+    highlights: [{ title: "Our equipment", items: ["Functional incubators available 24/7", "A phototherapy machine for neonatal jaundice"] }],
+    conditions: ["Prematurity, low birth weight, jaundice, newborn infections, difficulty feeding or adapting at birth."],
+    why: ["To monitor vital functions, feeding and growth, and support parents with early care."],
+    evaluations: ["Newborn examination; monitoring of weight, temperature, breathing, feeding and jaundice. Laboratory tests as decided by the doctor."],
+    care: "Assessment, suitable monitoring, breastfeeding advice, and referral to a higher level of care if the baby needs it.",
+    practical: ["Hours: every day, 7/7", "Fees: estimate after assessment"],
+    faq: [{ q: "How do I keep my baby warm?", a: "Skin-to-skin contact and early breastfeeding help greatly; our team will guide you." }],
+  }),
+
+  pediatrie: unit({
+    audience: "Nourrissons, enfants et adolescents, et leurs parents.",
+    definition: "La pédiatrie veille sur la santé, la croissance et le développement de l’enfant, et soigne les maladies de son âge.",
+    when: ["Fièvre, toux persistante, troubles digestifs, douleurs, éruption, perte d’appétit, fatigue ou changement de comportement. Venez aussi pour les visites de suivi."],
+    urgent: "Difficulté à respirer, convulsions, enfant très somnolent, incapacité à boire, déshydratation, ou fièvre chez un bébé de moins de 3 mois.",
+    commitment: "Réaction immédiate à toute urgence pédiatrique.",
+    conditions: ["Paludisme, infections respiratoires, diarrhées, infections de la peau et des oreilles, anémie, malnutrition, asthme."],
+    why: ["Pour repérer tôt un problème, suivre la courbe de croissance et recevoir des conseils adaptés à l’âge de votre enfant."],
+    evaluations: ["Poids, taille, périmètre crânien, évaluation du développement, examen clinique, analyses ou examens complémentaires selon les symptômes."],
+    care: "Écoute des parents, examen de l’enfant, explication du traitement, rendez-vous de contrôle.",
+    practical: ["Horaires : tous les jours, 7 j/7", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Mon enfant va bien, faut-il consulter ?", a: "Oui, le suivi régulier permet de vérifier sa croissance et ses vaccins." }],
+  }, {
+    audience: "Infants, children, adolescents and their parents.",
+    definition: "Paediatrics looks after a child's health, growth and development, and treats childhood illnesses.",
+    when: ["Fever, persistent cough, digestive problems, pain, rash, loss of appetite, tiredness or a change in behaviour. Come for routine check-ups too."],
+    urgent: "Difficulty breathing, convulsions, unusual sleepiness, unable to drink, dehydration, or fever in a baby under 3 months.",
+    commitment: "Immediate reaction to every paediatric emergency.",
+    conditions: ["Malaria, respiratory infections, diarrhoea, skin and ear infections, anaemia, malnutrition, asthma."],
+    why: ["To spot problems early, follow the growth curve and get advice suited to your child's age."],
+    evaluations: ["Weight, height, head circumference, developmental assessment, clinical examination, further tests according to symptoms."],
+    care: "We listen to parents, examine the child, explain the treatment and arrange a review.",
+    practical: ["Hours: every day, 7/7", "Fees: estimate after assessment"],
+    faq: [{ q: "My child is well, should we still come?", a: "Yes, regular follow-up checks growth and vaccinations." }],
+  }),
+
+  "chirurgie-pediatrique": unit({
+    audience: "Nouveau-nés, enfants et adolescents, et leurs parents.",
+    definition: "La chirurgie pédiatrique évalue et traite les affections de l’enfant qui peuvent nécessiter une opération.",
+    when: ["Grosseur à l’aine ou au nombril, testicule absent de la bourse, malformation visible, masse, abcès, difficulté à uriner."],
+    urgent: "Ventre gonflé avec vomissements verts, hernie dure et douloureuse, douleur brutale d’un testicule, objet avalé, nouveau-né qui n’émet pas de selles.",
+    commitment: "Réaction immédiate à toute urgence de chirurgie pédiatrique.",
+    conditions: ["Hernies, hydrocèle, testicule non descendu, appendicite, malformations congénitales, plaies et abcès."],
+    why: ["Certaines affections se corrigent mieux à un âge précis. Un avis précoce évite des complications."],
+    evaluations: ["Examen clinique, échographie, radiographie, bilan préopératoire."],
+    care: "Consultation, explications aux parents, consentement, intervention sur place ou orientation, suivi.",
+    practical: ["Horaires : sur rendez-vous ; urgences à l’accueil de garde", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Une hernie de l’enfant disparaît-elle seule ?", a: "À l’aine, non : elle doit être vue. Au nombril, elle se ferme souvent avec l’âge." }],
+  }, {
+    audience: "Newborns, children, adolescents and their parents.",
+    definition: "Paediatric surgery assesses and treats childhood conditions that may need an operation.",
+    when: ["Swelling in the groin or navel, testicle missing from the scrotum, visible malformation, lump, abscess, difficulty urinating."],
+    urgent: "Swollen belly with green vomiting, hard painful hernia, sudden testicular pain, swallowed object, newborn not passing stool.",
+    commitment: "Immediate reaction to every paediatric surgical emergency.",
+    conditions: ["Hernias, hydrocele, undescended testicle, appendicitis, congenital malformations, wounds and abscesses."],
+    why: ["Some conditions are best corrected at a particular age. Early advice prevents complications."],
+    evaluations: ["Clinical examination, ultrasound, X-ray, pre-operative assessment."],
+    care: "Consultation, explanation to parents, consent, surgery on site or referral, follow-up.",
+    practical: ["Hours: by appointment; emergencies at on-call reception", "Fees: estimate after assessment"],
+    faq: [{ q: "Does a child's hernia go away by itself?", a: "In the groin, no: it must be seen. At the navel, it often closes with age." }],
+  }),
+
+  "medecine-generale": unit({
+    audience: "Adultes, adolescents et familles, pour un problème courant ou un bilan.",
+    definition: "La médecine générale traite les problèmes courants, fait la prévention et vous oriente vers le bon spécialiste.",
+    when: ["Fièvre, douleurs, fatigue, toux, troubles digestifs, maux de tête, malaise, ou pour un bilan de santé."],
+    urgent: "Douleur dans la poitrine, gêne respiratoire, perte de connaissance, confusion, saignement important.",
+    commitment: "Réaction immédiate à toute urgence de médecine générale.",
+    conditions: ["Paludisme, fièvre typhoïde, infections respiratoires et urinaires, gastrites, hypertension, diabète (dépistage et suivi), anémie."],
+    why: ["Pour trouver la cause de vos symptômes, être traité tôt et avoir un parcours de soins coordonné."],
+    evaluations: ["Entretien et examen clinique, tension, poids, température, analyses de sang et d’urines, imagerie ou avis spécialisé si nécessaire."],
+    care: "Accueil, consultation, examens utiles, traitement et contrôle.",
+    practical: ["Horaires : sur rendez-vous ; accueil et garde 24 h/24", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Faut-il un rendez-vous ?", a: "Il réduit l’attente, mais vous pouvez aussi vous présenter à l’accueil." }],
+  }, {
+    audience: "Adults, adolescents and families, for a common problem or a check-up.",
+    definition: "General medicine treats common problems, provides prevention and refers you to the right specialist.",
+    when: ["Fever, pain, tiredness, cough, digestive problems, headache, feeling unwell, or for a health check."],
+    urgent: "Chest pain, difficulty breathing, loss of consciousness, confusion, heavy bleeding.",
+    commitment: "Immediate reaction to every general medical emergency.",
+    conditions: ["Malaria, typhoid fever, respiratory and urinary infections, gastritis, hypertension, diabetes (screening and follow-up), anaemia."],
+    why: ["To find the cause of your symptoms, be treated early and have coordinated care."],
+    evaluations: ["History and examination, blood pressure, weight, temperature, blood and urine tests, imaging or specialist opinion if needed."],
+    care: "Reception, consultation, useful tests, treatment and review.",
+    practical: ["Hours: by appointment; reception and on-call care 24/7", "Fees: estimate after assessment"],
+    faq: [{ q: "Do I need an appointment?", a: "It reduces waiting, but you may also walk in." }],
+  }),
+
+  "medecine-interne": unit({
+    audience: "Adultes ayant des maladies chroniques, plusieurs symptômes ou un diagnostic difficile.",
+    definition: "La médecine interne évalue l’adulte dans son ensemble et coordonne les soins entre plusieurs organes.",
+    when: ["Fatigue inexpliquée, fièvre prolongée, amaigrissement involontaire, symptômes touchant plusieurs organes, maladies chroniques complexes."],
+    urgent: "Confusion, gêne respiratoire, forte fièvre avec grande faiblesse, douleur intense.",
+    conditions: ["Hypertension, diabète, maladies infectieuses prolongées dont tuberculose et VIH, maladies du foie et des reins, anémies, maladies auto-immunes."],
+    why: ["Pour relier les symptômes entre eux, organiser les examens et suivre vos maladies dans la durée."],
+    evaluations: ["Consultation approfondie, revue des antécédents et traitements, analyses biologiques, imagerie, coordination entre spécialistes."],
+    care: "Bilan complet, plan de soins, suivi programmé.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Dois-je apporter mes anciens résultats ?", a: "Oui, ils évitent des répétitions et éclairent le diagnostic." }],
+  }, {
+    audience: "Adults with chronic illnesses, several symptoms or a difficult diagnosis.",
+    definition: "Internal medicine assesses the adult as a whole and coordinates care across several organs.",
+    when: ["Unexplained tiredness, prolonged fever, unintended weight loss, symptoms in several organs, complex chronic illness."],
+    urgent: "Confusion, difficulty breathing, high fever with great weakness, severe pain.",
+    conditions: ["Hypertension, diabetes, prolonged infections including tuberculosis and HIV, liver and kidney disease, anaemia, autoimmune diseases."],
+    why: ["To connect your symptoms, organise tests and follow your conditions over time."],
+    evaluations: ["In-depth consultation, review of history and treatment, laboratory tests, imaging, coordination between specialists."],
+    care: "Full assessment, care plan, scheduled follow-up.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Should I bring old results?", a: "Yes, they avoid repeat tests and help diagnosis." }],
+  }),
+
+  cardiologie: unit({
+    audience: "Adultes hypertendus ou diabétiques, personnes à risque ou ayant des symptômes cardiaques.",
+    definition: "La cardiologie s’occupe du cœur, des vaisseaux et de leurs facteurs de risque.",
+    when: ["Palpitations, essoufflement inhabituel, gonflement des jambes, malaises, hypertension, suivi cardiaque."],
+    urgent: "Douleur thoracique intense, essoufflement sévère, perte de connaissance.",
+    conditions: ["Hypertension, insuffisance cardiaque, troubles du rythme, maladies des artères du cœur, maladies des valves."],
+    why: ["L’hypertension est souvent silencieuse. La contrôler réduit le risque d’attaque cérébrale et de maladie du cœur et des reins."],
+    evaluations: ["Examen clinique, tension artérielle, ECG, échocardiographie selon disponibilité, bilans sanguins."],
+    care: "Évaluation du risque, traitement, conseils de vie, contrôles réguliers.",
+    practical: ["Horaires : vendredi, et autres jours sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Puis-je arrêter mon traitement si ma tension est normale ?", a: "Non, pas sans avis médical : elle est normale grâce au traitement." }],
+  }, {
+    audience: "Adults with hypertension or diabetes, people at risk or with heart symptoms.",
+    definition: "Cardiology deals with the heart, blood vessels and their risk factors.",
+    when: ["Palpitations, unusual breathlessness, leg swelling, fainting spells, hypertension, heart follow-up."],
+    urgent: "Severe chest pain, severe breathlessness, loss of consciousness.",
+    conditions: ["Hypertension, heart failure, rhythm disorders, coronary artery disease, valve disease."],
+    why: ["High blood pressure is often silent. Controlling it lowers the risk of stroke, heart and kidney disease."],
+    evaluations: ["Examination, blood pressure, ECG, echocardiography subject to availability, blood tests."],
+    care: "Risk assessment, treatment, lifestyle advice, regular reviews.",
+    practical: ["Hours: Friday, and other days by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Can I stop treatment if my pressure is normal?", a: "No, not without medical advice: it is normal because of the treatment." }],
+  }),
+
+  pneumologie: unit({
+    audience: "Enfants et adultes ayant des troubles respiratoires, fumeurs, personnes exposées aux fumées et poussières.",
+    definition: "La pneumologie traite les maladies des poumons et des voies respiratoires.",
+    when: ["Toux de plus de deux semaines, sifflements, essoufflement, douleur en respirant, sueurs nocturnes, amaigrissement."],
+    urgent: "Forte difficulté à respirer, lèvres bleutées, crachats de sang abondants, douleur brutale dans la poitrine.",
+    conditions: ["Asthme, pneumonies, tuberculose, bronchopneumopathie chronique, allergies respiratoires."],
+    why: ["Une toux qui dure peut être une tuberculose : elle se guérit avec un traitement complet et protège vos proches."],
+    evaluations: ["Auscultation, mesure de l’oxygène, radiographie du thorax, analyse des crachats, spirométrie selon disponibilité."],
+    care: "Évaluation, traitement, apprentissage de l’inhalateur, suivi.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "L’inhalateur rend-il dépendant ?", a: "Non. Bien utilisé, c’est un traitement efficace de l’asthme." }],
+  }, {
+    audience: "Children and adults with breathing problems, smokers, people exposed to smoke and dust.",
+    definition: "Pulmonology treats diseases of the lungs and airways.",
+    when: ["Cough for more than two weeks, wheezing, breathlessness, pain on breathing, night sweats, weight loss."],
+    urgent: "Severe difficulty breathing, bluish lips, coughing up much blood, sudden chest pain.",
+    conditions: ["Asthma, pneumonia, tuberculosis, chronic obstructive lung disease, respiratory allergies."],
+    why: ["A lasting cough may be tuberculosis: it is curable with full treatment, which also protects your family."],
+    evaluations: ["Listening to the chest, oxygen measurement, chest X-ray, sputum test, spirometry subject to availability."],
+    care: "Assessment, treatment, inhaler training, follow-up.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Will an inhaler make me dependent?", a: "No. Used correctly, it is an effective asthma treatment." }],
+  }),
+
+  endocrinologie: unit({
+    audience: "Personnes diabétiques ou à risque, femmes enceintes concernées, patients avec troubles de la thyroïde ou hormonaux.",
+    definition: "L’endocrinologie traite les glandes et les hormones ; la diabétologie, le diabète.",
+    when: ["Soif excessive, urines fréquentes, fatigue, variation de poids, glycémie élevée, antécédents familiaux, goître."],
+    urgent: "Diabétique confus ou très somnolent, sueurs et tremblements qui ne passent pas, vomissements avec glycémie élevée, plaie du pied infectée ou noircie.",
+    conditions: ["Diabète de type 1 et 2, diabète de grossesse, maladies de la thyroïde, obésité, autres troubles hormonaux."],
+    why: ["Pour prévenir les complications des yeux, des reins, des nerfs, du cœur et des pieds."],
+    evaluations: ["Poids, tension, glycémie, HbA1c, bilan lipidique, bilans hormonaux, évaluation des complications. Selon le cas, au laboratoire ou sur prescription."],
+    care: "Bilan, traitement, éducation alimentaire, surveillance régulière.",
+    practical: ["Horaires : samedi, et autres jours sur rendez-vous à partir de 15 h", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Sans symptômes, faut-il contrôler sa glycémie ?", a: "Oui, surtout après 40 ans, en cas de surpoids ou d’antécédents familiaux." }],
+  }, {
+    audience: "People with or at risk of diabetes, affected pregnant women, patients with thyroid or hormone problems.",
+    definition: "Endocrinology treats glands and hormones; diabetology treats diabetes.",
+    when: ["Excessive thirst, frequent urination, tiredness, weight change, high blood sugar, family history, goître."],
+    urgent: "A diabetic who is confused or very drowsy, persistent sweating and trembling, vomiting with high sugar, an infected or blackened foot wound.",
+    conditions: ["Type 1 and type 2 diabetes, diabetes in pregnancy, thyroid disease, obesity, other hormone disorders."],
+    why: ["To prevent complications of the eyes, kidneys, nerves, heart and feet."],
+    evaluations: ["Weight, blood pressure, blood glucose, HbA1c, lipid profile, hormone tests, assessment of complications. In the laboratory or on prescription as appropriate."],
+    care: "Assessment, treatment, dietary education, regular monitoring.",
+    practical: ["Hours: Saturday, and other days by appointment from 3 p.m.", "Fees: estimate after assessment"],
+    faq: [{ q: "Should I check my sugar without symptoms?", a: "Yes, especially after 40, if overweight or with a family history." }],
+  }),
+
+  rhumatologie: unit({
+    audience: "Adultes et personnes âgées, et toute personne ayant des douleurs articulaires persistantes.",
+    definition: "La rhumatologie prend en charge les maladies des articulations, des os, des muscles et des tissus voisins.",
+    when: ["Douleurs persistantes, raideur du matin, gonflement, mal de dos, douleurs musculaires, mouvements limités."],
+    urgent: "Articulation rouge, chaude et gonflée avec fièvre ; mal de dos avec faiblesse des jambes ou perte du contrôle des urines.",
+    conditions: ["Arthrose, goutte, polyarthrite, lombalgies et sciatiques, ostéoporose, tendinites."],
+    why: ["Pour identifier la cause, freiner l’inflammation et préserver votre autonomie."],
+    evaluations: ["Examen des articulations, évaluation de la mobilité, bilans inflammatoires ou immunologiques, imagerie."],
+    care: "Diagnostic, traitement, conseils d’activité et suivi.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Les anti-douleurs en automédication suffisent-ils ?", a: "Non. Pris longtemps sans avis, certains abîment l’estomac ou les reins." }],
+  }, {
+    audience: "Adults, older people and anyone with persistent joint pain.",
+    definition: "Rheumatology manages diseases of joints, bones, muscles and surrounding tissues.",
+    when: ["Persistent pain, morning stiffness, swelling, back pain, muscle pain, limited movement."],
+    urgent: "A red, hot, swollen joint with fever; back pain with leg weakness or loss of bladder control.",
+    conditions: ["Osteoarthritis, gout, rheumatoid arthritis, low back pain and sciatica, osteoporosis, tendinitis."],
+    why: ["To identify the cause, curb inflammation and preserve your independence."],
+    evaluations: ["Joint examination, mobility assessment, inflammatory or immune tests, imaging."],
+    care: "Diagnosis, treatment, activity advice and follow-up.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Are self-bought painkillers enough?", a: "No. Taken for long without advice, some damage the stomach or kidneys." }],
+  }),
+
+  neurologie: unit({
+    audience: "Enfants et adultes ayant des symptômes neurologiques.",
+    definition: "La neurologie traite les maladies du cerveau, de la moelle épinière, des nerfs et des muscles.",
+    when: ["Maux de tête répétés ou inhabituels, vertiges, tremblements, engourdissements, faiblesse, troubles de l’équilibre ou de la mémoire."],
+    urgent: "Visage qui se déforme, faiblesse d’un côté, trouble soudain de la parole, convulsions, perte de connaissance, mal de tête brutal et violent. Chaque minute compte.",
+    conditions: ["Migraines, épilepsie, suites d’accident vasculaire cérébral, neuropathies, maladie de Parkinson, troubles de la mémoire."],
+    why: ["Pour trouver la cause et préserver vos capacités. L’épilepsie est une maladie qui se soigne ; elle n’est pas contagieuse."],
+    evaluations: ["Examen neurologique (force, réflexes, sensibilité, coordination, équilibre) ; imagerie cérébrale, EEG ou analyses sur prescription."],
+    care: "Examen, explications, examens complémentaires si besoin, traitement et suivi.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Que faire pendant une crise convulsive ?", a: "Protéger la tête, tourner la personne sur le côté, ne rien mettre dans la bouche, et chercher de l’aide." }],
+  }, {
+    audience: "Children and adults with neurological symptoms.",
+    definition: "Neurology treats diseases of the brain, spinal cord, nerves and muscles.",
+    when: ["Repeated or unusual headaches, dizziness, tremors, numbness, weakness, balance or memory problems."],
+    urgent: "Drooping face, weakness on one side, sudden speech difficulty, convulsions, loss of consciousness, sudden violent headache. Every minute counts.",
+    conditions: ["Migraine, epilepsy, after-effects of stroke, neuropathy, Parkinson's disease, memory disorders."],
+    why: ["To find the cause and preserve your abilities. Epilepsy is treatable and is not contagious."],
+    evaluations: ["Neurological examination (strength, reflexes, sensation, coordination, balance); brain imaging, EEG or laboratory tests on prescription."],
+    care: "Examination, explanation, further tests if needed, treatment and follow-up.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "What should I do during a convulsion?", a: "Protect the head, turn the person on their side, put nothing in the mouth and get help." }],
+  }),
+
+  psychiatrie: unit({
+    audience: "Adolescents, adultes et personnes âgées, ainsi que leurs proches.",
+    definition: "La psychiatrie prend en charge les troubles de l’humeur, de l’anxiété, du comportement, du sommeil et les addictions.",
+    when: ["Tristesse ou inquiétude qui durent, troubles du sommeil, isolement, changement de comportement, consommation d’alcool ou de drogues difficile à contrôler."],
+    urgent: "Idées de mort ou de suicide, agitation avec danger, confusion, voix ou croyances qui mettent en danger. Ne laissez pas la personne seule ; venez à l’accueil de garde.",
+    conditions: ["Dépression, troubles anxieux, troubles bipolaires, psychoses, addictions, troubles du sommeil."],
+    why: ["Ces troubles se soignent. En parler tôt aide à retrouver un équilibre. Ce n’est ni une faiblesse ni une honte."],
+    evaluations: ["Entretien clinique, évaluation de l’humeur et du risque, examen physique, analyses pour écarter une cause médicale."],
+    care: "Écoute confidentielle, plan de soins, traitement ou soutien psychologique, suivi, association des proches avec votre accord.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Devrai-je prendre des médicaments à vie ?", a: "Pas forcément. Le traitement dépend du trouble et se réévalue avec le médecin." }],
+  }, {
+    audience: "Adolescents, adults, older people and their relatives.",
+    definition: "Psychiatry manages disorders of mood, anxiety, behaviour, sleep, and addictions.",
+    when: ["Lasting sadness or worry, sleep problems, withdrawal, change in behaviour, alcohol or drug use that is hard to control."],
+    urgent: "Thoughts of death or suicide, dangerous agitation, confusion, voices or beliefs that put someone in danger. Do not leave the person alone; come to on-call reception.",
+    conditions: ["Depression, anxiety disorders, bipolar disorder, psychoses, addictions, sleep disorders."],
+    why: ["These conditions can be treated. Speaking early helps restore balance. It is neither weakness nor shame."],
+    evaluations: ["Clinical interview, assessment of mood and risk, physical examination, tests to rule out a medical cause."],
+    care: "Confidential listening, care plan, treatment or psychological support, follow-up, involvement of relatives with your consent.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Will I need medicines for life?", a: "Not necessarily. Treatment depends on the condition and is reviewed with your doctor." }],
+  }),
+
+  "nutrition-dietetique": unit({
+    audience: "Enfants, femmes enceintes et allaitantes, adultes et personnes âgées, malades chroniques.",
+    definition: "Le nutritionniste évalue l’alimentation et propose des conseils adaptés à la santé et aux habitudes de chacun.",
+    when: ["Prise ou perte de poids, diabète, hypertension, cholestérol, grossesse, enfant qui ne grandit pas bien."],
+    urgent: "Enfant très amaigri, avec des œdèmes, très faible ou incapable de manger.",
+    conditions: ["Malnutrition, surpoids et obésité, carences et anémie, alimentation du diabétique, de l’hypertendu et du malade rénal."],
+    why: ["Pour des conseils réalistes, avec les aliments locaux, sans régime dangereux."],
+    evaluations: ["Poids, taille, indice de masse corporelle, tour de taille, périmètre brachial chez l’enfant, enquête alimentaire, analyses sur prescription."],
+    care: "Bilan, objectifs réalistes, plan alimentaire personnalisé, suivi.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Faut-il abandonner nos plats traditionnels ?", a: "Non. On ajuste les quantités, la préparation et la fréquence." }],
+  }, {
+    audience: "Children, pregnant and breastfeeding women, adults, older people and people with chronic illness.",
+    definition: "The nutritionist assesses eating habits and gives advice suited to each person's health and way of life.",
+    when: ["Weight gain or loss, diabetes, hypertension, cholesterol, pregnancy, a child who is not growing well."],
+    urgent: "A child who is severely thin, has swelling (oedema), is very weak or unable to eat.",
+    conditions: ["Malnutrition, overweight and obesity, deficiencies and anaemia, diets for diabetes, hypertension and kidney disease."],
+    why: ["For realistic advice using local foods, without dangerous diets."],
+    evaluations: ["Weight, height, body mass index, waist measurement, mid-upper arm circumference in children, dietary history, tests on prescription."],
+    care: "Assessment, realistic goals, personalised eating plan, follow-up.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Must we give up traditional dishes?", a: "No. We adjust portions, preparation and frequency." }],
+  }),
+
+  dermatologie: unit({
+    audience: "Nourrissons, adolescents et adultes.",
+    definition: "La dermatologie traite les maladies de la peau, des cheveux, des ongles et de certaines muqueuses.",
+    when: ["Acné, démangeaisons, eczéma, plaques, taches, chute de cheveux, ongles abîmés, grain de beauté qui change, plaie qui ne guérit pas."],
+    urgent: "Éruption étendue avec fièvre, peau qui se décolle ou cloques, gonflement du visage avec gêne respiratoire.",
+    conditions: ["Acné, eczéma, mycoses, gale, infections bactériennes, psoriasis, troubles de la pigmentation."],
+    why: ["Pour un diagnostic juste. Certaines crèmes éclaircissantes ou corticoïdes sans avis abîment durablement la peau."],
+    evaluations: ["Examen de la peau, dermoscopie ou prélèvements si disponibles, analyses ou orientation."],
+    care: "Examen, traitement, conseils de prévention et suivi.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Faut-il venir sans maquillage ni crème ?", a: "Oui, de préférence, pour bien voir la peau." }],
+  }, {
+    audience: "Infants, adolescents and adults.",
+    definition: "Dermatology treats diseases of the skin, hair, nails and some mucous membranes.",
+    when: ["Acne, itching, eczema, patches, spots, hair loss, damaged nails, a changing mole, a wound that will not heal."],
+    urgent: "Widespread rash with fever, peeling or blistering skin, facial swelling with difficulty breathing.",
+    conditions: ["Acne, eczema, fungal infections, scabies, bacterial infections, psoriasis, pigment disorders."],
+    why: ["For an accurate diagnosis. Some lightening or steroid creams used without advice cause lasting skin damage."],
+    evaluations: ["Skin examination, dermoscopy or samples if available, laboratory tests or referral."],
+    care: "Examination, treatment, prevention advice and follow-up.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Should I come without make-up or cream?", a: "Preferably yes, so the skin can be seen clearly." }],
+  }),
+
+  "chirurgie-generale": unit({
+    audience: "Adultes et enfants ayant un problème pouvant nécessiter un geste chirurgical.",
+    definition: "La chirurgie générale évalue et traite certaines affections par intervention, avec un suivi avant et après.",
+    when: ["Hernie, masse, douleurs abdominales, plaie, abcès, problème de cicatrisation, avis conseillé par un médecin."],
+    urgent: "Douleur abdominale intense, hernie devenue dure et douloureuse, hémorragie, ventre ballonné avec vomissements.",
+    commitment: "Réaction immédiate à toute urgence de chirurgie générale.",
+    conditions: ["Hernies, appendicite, abcès, plaies, masses superficielles."],
+    why: ["Pour savoir si une opération est nécessaire et comprendre les options, les bénéfices et les risques."],
+    evaluations: ["Examen clinique, bilan préopératoire, analyses, imagerie, suivi postopératoire."],
+    care: "Consultation, explications et consentement, intervention sur place ou orientation selon le cas, puis suivi.",
+    practical: ["Horaires : sur rendez-vous ; urgences à l’accueil de garde", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Toutes les opérations se font-elles ici ?", a: "Non. Le chirurgien vous indique ce qui est réalisable sur place." }],
+  }, {
+    audience: "Adults and children with a problem that may need surgery.",
+    definition: "General surgery assesses and treats certain conditions by operation, with care before and after.",
+    when: ["Hernia, lump, abdominal pain, wound, abscess, poor healing, or a doctor's recommendation."],
+    urgent: "Severe abdominal pain, a hernia that becomes hard and painful, haemorrhage, swollen abdomen with vomiting.",
+    commitment: "Immediate reaction to every general surgical emergency.",
+    conditions: ["Hernias, appendicitis, abscesses, wounds, superficial lumps."],
+    why: ["To know whether surgery is needed and understand the options, benefits and risks."],
+    evaluations: ["Clinical examination, pre-operative assessment, laboratory tests, imaging, post-operative follow-up."],
+    care: "Consultation, explanation and consent, surgery on site or referral as appropriate, then follow-up.",
+    practical: ["Hours: by appointment; emergencies at on-call reception", "Fees: estimate after assessment"],
+    faq: [{ q: "Are all operations done here?", a: "No. The surgeon will tell you what can be done on site." }],
+  }),
+
+  "traumatologie-orthopedie": unit({
+    audience: "Enfants, sportifs, travailleurs, accidentés et personnes âgées.",
+    definition: "Cette spécialité traite les blessures et maladies des os, articulations, muscles, tendons et ligaments.",
+    when: ["Chute, choc, entorse, douleur articulaire persistante, difficulté à marcher, mouvements limités, douleurs du dos ou des membres."],
+    urgent: "Déformation, os visible, plaie profonde, perte de sensibilité, impossibilité de bouger ou de s’appuyer, accident grave.",
+    conditions: ["Fractures, entorses, luxations, lésions des tendons, arthrose, douleurs du dos."],
+    why: ["Une lésion bien traitée tôt limite le risque de douleurs et de mauvaise consolidation."],
+    evaluations: ["Examen ostéo-articulaire, évaluation de la mobilité et de la douleur, radiographie, autre imagerie sur prescription."],
+    care: "Évaluation, immobilisation ou traitement, rééducation conseillée, orientation si nécessaire.",
+    practical: ["Horaires : lundi, jeudi et samedi", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Puis-je masser une cheville blessée ?", a: "Évitez le massage avant l’examen ; il peut aggraver une lésion." }],
+  }, {
+    audience: "Children, athletes, workers, accident victims and older people.",
+    definition: "Orthopaedic surgery treats injuries and diseases of bones, joints, muscles, tendons and ligaments.",
+    when: ["Fall, blow, sprain, lasting joint pain, difficulty walking, limited movement, back or limb pain."],
+    urgent: "Deformity, visible bone, deep wound, loss of sensation, inability to move or bear weight, serious accident.",
+    conditions: ["Fractures, sprains, dislocations, tendon injuries, osteoarthritis, back pain."],
+    why: ["Early, proper treatment of an injury lowers the risk of pain and poor healing."],
+    evaluations: ["Bone and joint examination, assessment of movement and pain, X-ray, other imaging on prescription."],
+    care: "Assessment, immobilisation or treatment, rehabilitation advice, referral if needed.",
+    practical: ["Hours: Monday, Thursday and Saturday", "Fees: estimate after assessment"],
+    faq: [{ q: "Can I massage an injured ankle?", a: "Avoid massage before examination; it can worsen an injury." }],
+  }),
+
+  neurochirurgie: unit({
+    audience: "Enfants et adultes ayant une atteinte du cerveau, de la moelle, de la colonne ou des nerfs.",
+    definition: "La neurochirurgie évalue et traite les affections du système nerveux qui peuvent nécessiter une opération.",
+    when: ["Mal de dos ou de cou irradiant dans un membre, faiblesse ou engourdissement, tête qui grossit anormalement chez le nourrisson, avis conseillé par un médecin."],
+    urgent: "Choc à la tête avec perte de connaissance, vomissements ou somnolence ; blessure du dos ou du cou ; paralysie soudaine ; perte du contrôle des urines. Ne déplacez pas sans précaution une personne blessée au cou ou au dos.",
+    commitment: "Réaction immédiate à toute urgence neurochirurgicale.",
+    conditions: ["Traumatismes du crâne et de la colonne, hernie discale, hydrocéphalie, malformations de la colonne, tumeurs du système nerveux."],
+    why: ["Une prise en charge précoce limite le risque de séquelles."],
+    evaluations: ["Examen neurologique, radiographie ; scanner ou IRM sur prescription."],
+    care: "Évaluation, explications et consentement, traitement, intervention sur place ou orientation selon le cas, suivi.",
+    practical: ["Horaires : sur rendez-vous ; urgences 24 h/24", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Tout mal de dos se termine-t-il par une opération ?", a: "Non. La plupart s’améliorent sans chirurgie." }],
+  }, {
+    audience: "Children and adults with a problem of the brain, spinal cord, spine or nerves.",
+    definition: "Neurosurgery assesses and treats conditions of the nervous system that may need an operation.",
+    when: ["Back or neck pain spreading into a limb, weakness or numbness, an abnormally enlarging head in an infant, or a doctor's recommendation."],
+    urgent: "Head injury with loss of consciousness, vomiting or drowsiness; back or neck injury; sudden paralysis; loss of bladder control. Do not move a person with a neck or back injury carelessly.",
+    commitment: "Immediate reaction to every neurosurgical emergency.",
+    conditions: ["Head and spine injuries, slipped disc, hydrocephalus, spinal malformations, tumours of the nervous system."],
+    why: ["Early care lowers the risk of lasting disability."],
+    evaluations: ["Neurological examination, X-ray; CT or MRI on prescription."],
+    care: "Assessment, explanation and consent, treatment, surgery on site or referral as appropriate, follow-up.",
+    practical: ["Hours: by appointment; emergencies 24/7", "Fees: estimate after assessment"],
+    faq: [{ q: "Does all back pain end in surgery?", a: "No. Most improves without an operation." }],
+  }),
+
+  urologie: unit({
+    audience: "Femmes et hommes ayant des troubles urinaires ; hommes pour la prostate et l’appareil génital.",
+    definition: "L’urologie soigne les voies urinaires et l’appareil génital masculin.",
+    when: ["Brûlures, envies fréquentes, difficulté à uriner, douleurs lombaires ou pelviennes, troubles de la prostate ou génitaux."],
+    urgent: "Impossibilité d’uriner, douleur brutale d’un testicule, fièvre avec douleur au flanc, sang abondant dans les urines.",
+    conditions: ["Infections urinaires, calculs, hypertrophie de la prostate, dépistage des maladies de la prostate, troubles génitaux masculins."],
+    why: ["Pour trouver l’origine des symptômes et protéger vos reins. Du sang dans les urines doit toujours être exploré."],
+    evaluations: ["Examen clinique, analyse d’urines/ECBU, bilan sanguin, échographie réno-vésicale ou prostatique, autres explorations sur indication."],
+    care: "Consultation discrète, examens, traitement et suivi.",
+    practical: ["Horaires : mercredi et vendredi", "Tarifs : devis après évaluation"],
+    faq: [{ q: "À partir de quel âge surveiller la prostate ?", a: "Parlez-en à partir de 50 ans, ou 45 ans si un proche a été atteint d’un cancer de la prostate." }],
+  }, {
+    audience: "Women and men with urinary problems; men for the prostate and genital system.",
+    definition: "Urology treats the urinary tract and the male genital system.",
+    when: ["Burning, frequent urination, difficulty urinating, flank or pelvic pain, prostate or genital problems."],
+    urgent: "Unable to pass urine, sudden testicular pain, fever with flank pain, heavy blood in urine.",
+    conditions: ["Urinary infections, stones, enlarged prostate, screening for prostate disease, male genital disorders."],
+    why: ["To find the source of symptoms and protect your kidneys. Blood in the urine must always be investigated."],
+    evaluations: ["Examination, urinalysis/urine culture, blood tests, kidney-bladder or prostate ultrasound, other investigations if indicated."],
+    care: "Discreet consultation, tests, treatment and follow-up.",
+    practical: ["Hours: Wednesday and Friday", "Fees: estimate after assessment"],
+    faq: [{ q: "At what age should I think about my prostate?", a: "Discuss it from 50, or 45 if a relative has had prostate cancer." }],
+  }),
+
+  ophtalmologie: unit({
+    audience: "Enfants, écoliers, adultes travaillant sur écran, diabétiques, hypertendus et personnes âgées.",
+    definition: "L’ophtalmologie prend soin des yeux et de la vision.",
+    when: ["Vision floue, rougeur, démangeaisons, larmoiement, gêne à la lumière, maux de tête à la lecture, suivi des lunettes."],
+    urgent: "Baisse brutale de la vue, voile noir, éclairs lumineux, douleur forte, blessure de l’œil. Produit chimique : rincez tout de suite à l’eau propre, puis venez.",
+    conditions: ["Myopie, hypermétropie, astigmatisme, presbytie, conjonctivites, cataracte, glaucome, atteintes liées au diabète."],
+    why: ["Le glaucome peut détruire la vue sans douleur. Le dépister tôt permet de la préserver."],
+    evaluations: ["Acuité visuelle, réfractométrie, tonométrie, fond d’œil, gonioscopie, autres examens selon indication."],
+    care: "Mesure de la vue, examen, correction ou traitement, suivi.",
+    practical: ["Horaires : sur rendez-vous", "Offre : consultation gratuite et -25 % sur les examens et soins, du 19 novembre 2026 au 19 février 2027"],
+    faq: [{ q: "Mon enfant s’approche du tableau, est-ce grave ?", a: "C’est un signe à vérifier : des lunettes peuvent suffire." }],
+  }, {
+    audience: "Children, pupils, screen workers, people with diabetes or hypertension, and older people.",
+    definition: "Ophthalmology looks after the eyes and vision.",
+    when: ["Blurred vision, redness, itching, watering, light sensitivity, headaches when reading, spectacle follow-up."],
+    urgent: "Sudden loss of vision, a dark curtain, flashes of light, severe pain, eye injury. Chemical splash: rinse at once with clean water, then come.",
+    conditions: ["Short sight, long sight, astigmatism, presbyopia, conjunctivitis, cataract, glaucoma, diabetic eye disease."],
+    why: ["Glaucoma can destroy sight without pain. Early detection helps preserve it."],
+    evaluations: ["Visual acuity, refraction, tonometry, fundus examination, gonioscopy, others if indicated."],
+    care: "Vision measurement, examination, correction or treatment, follow-up.",
+    practical: ["Hours: by appointment", "Offer: free consultation and 25% off examinations and care, 19 November 2026 to 19 February 2027"],
+    faq: [{ q: "My child moves close to the board, is it serious?", a: "It should be checked: spectacles may be enough." }],
+  }),
+
+  orl: unit({
+    audience: "Enfants et adultes.",
+    definition: "L’ORL prend en charge les oreilles, le nez, les sinus, la gorge et le larynx.",
+    when: ["Mal d’oreille, baisse d’audition, bourdonnements, vertiges, nez bouché, sinusites, maux de gorge répétés, voix enrouée plus de trois semaines, ronflements, gêne à avaler."],
+    urgent: "Difficulté à respirer, saignement de nez qui ne s’arrête pas, corps étranger (surtout une pile), surdité brutale.",
+    conditions: ["Otites, angines, sinusites, rhinites allergiques, bouchons de cérumen, troubles de la voix et de l’audition."],
+    why: ["Une audition ou une otite négligée peut gêner le langage et la scolarité de l’enfant."],
+    evaluations: ["Examen clinique, otoscopie, examen du nez et de la gorge ; tests auditifs ou endoscopie si disponibles."],
+    care: "Examen, traitement, orientation spécialisée si nécessaire.",
+    practical: ["Horaires : sur rendez-vous", "Tarifs : devis après évaluation"],
+    faq: [{ q: "Peut-on nettoyer l’oreille au coton-tige ?", a: "Non dans le conduit : on pousse le cérumen et on risque de blesser." }],
+  }, {
+    audience: "Children and adults.",
+    definition: "ENT care covers the ears, nose, sinuses, throat and voice box.",
+    when: ["Earache, hearing loss, ringing, dizziness, blocked nose, sinusitis, repeated sore throat, hoarseness over three weeks, snoring, difficulty swallowing."],
+    urgent: "Difficulty breathing, nosebleed that will not stop, foreign body (especially a battery), sudden deafness.",
+    conditions: ["Ear infections, tonsillitis, sinusitis, allergic rhinitis, ear wax, voice and hearing disorders."],
+    why: ["Neglected hearing problems or ear infections can affect a child's speech and schooling."],
+    evaluations: ["Clinical examination, otoscopy, nose and throat examination; hearing tests or endoscopy if available."],
+    care: "Examination, treatment, specialist referral if needed.",
+    practical: ["Hours: by appointment", "Fees: estimate after assessment"],
+    faq: [{ q: "Can I clean my ear with a cotton bud?", a: "Not inside the canal: it pushes wax in and may cause injury." }],
+  }),
+
+  odontostomatologie: unit({
+    audience: "Toute la famille, dès les premières dents.",
+    definition: "Elle soigne les dents, les gencives et la bouche, de la prévention aux prothèses.",
+    when: ["Douleur, carie, gencives qui saignent, mauvaise haleine, tartre, dent cassée ou manquante, sensibilité."],
+    urgent: "Visage ou gencive gonflés avec fièvre, difficulté à avaler ou à ouvrir la bouche, saignement qui ne s’arrête pas, dent expulsée par un choc.",
+    conditions: ["Caries, gingivites et parodontites, abcès, traumatismes dentaires, dents manquantes ou mal alignées."],
+    why: ["Une carie traitée tôt évite souvent la dévitalisation ou l’extraction."],
+    evaluations: ["Consultation, conseils d’hygiène, détartrage, plombage, dévitalisation, extraction, blanchiment, alignement, prothèses."],
+    care: "Examen, plan de traitement et devis, soins, contrôle.",
+    practical: ["Horaires : sur rendez-vous", "Offre : consultation gratuite, -25 % sur les soins dentaires et -50 % sur le détartrage (dates à confirmer)"],
+    faq: [{ q: "À quelle fréquence consulter ?", a: "En général une à deux fois par an, même sans douleur." }],
+  }, {
+    audience: "The whole family, from the first teeth.",
+    definition: "Care of teeth, gums and mouth, from prevention to dentures.",
+    when: ["Pain, decay, bleeding gums, bad breath, tartar, broken or missing tooth, sensitivity."],
+    urgent: "Swollen face or gum with fever, difficulty swallowing or opening the mouth, bleeding that does not stop, tooth knocked out.",
+    conditions: ["Tooth decay, gum disease, abscesses, dental injuries, missing or crooked teeth."],
+    why: ["Treating decay early often avoids root canal treatment or extraction."],
+    evaluations: ["Consultation, hygiene advice, scaling, fillings, root canal treatment, extraction, whitening, alignment, dentures."],
+    care: "Examination, treatment plan and estimate, treatment, review.",
+    practical: ["Hours: by appointment", "Offer: free consultation, 25% off dental care and 50% off scaling (dates to be confirmed)"],
+    faq: [{ q: "How often should I come?", a: "Generally once or twice a year, even without pain." }],
+  }),
+
+  "imagerie-medicale": unit({
+    audience: "Patients de tous âges, sur prescription médicale.",
+    highlights: [
+      { title: "Disponible maintenant", items: ["Radiographie numérique : thorax, os et articulations", "Échographie : grossesse, abdomen, pelvis et autres"] },
+      { title: "Bientôt disponible", items: ["Scanner", "Panoramique dentaire", "Mammographie"] },
+    ],
+    note: "Apportez votre ordonnance et vos anciens clichés. La préparation est expliquée à la prise de rendez-vous. Signalez toute grossesse possible avant une radiographie.",
+    practical: ["Horaires : tous les jours, 7 j/7"],
+  }, {
+    audience: "Patients of all ages, on medical prescription.",
+    highlights: [
+      { title: "Available now", items: ["Digital X-ray: chest, bones and joints", "Ultrasound: pregnancy, abdomen, pelvis and more"] },
+      { title: "Coming soon", items: ["CT scan", "Dental panoramic X-ray", "Mammography"] },
+    ],
+    note: "Bring your prescription and previous images. Preparation is explained when you book. Tell us about any possible pregnancy before an X-ray.",
+    practical: ["Hours: every day, 7/7"],
+  }),
+
+  "laboratoire-analyses": unit({
+    audience: "Patients de tous âges, pour le diagnostic, le dépistage et le suivi.",
+    highlights: [{ title: "Nos domaines", items: ["Hématologie", "Biochimie", "Sérologie et immunologie", "Parasitologie, dont le test du paludisme", "Bactériologie", "Analyses d’urines et de selles"] }],
+    note: "Demandez s’il faut être à jeun et quand retirer vos résultats. Faites-les toujours interpréter par un médecin.",
+  }, {
+    audience: "Patients of all ages, for diagnosis, screening and follow-up.",
+    highlights: [{ title: "Our fields", items: ["Haematology", "Biochemistry", "Serology and immunology", "Parasitology, including malaria testing", "Bacteriology", "Urine and stool analysis"] }],
+    note: "Ask whether you need to fast and when to collect your results. Always have them interpreted by a doctor.",
+  }),
+
+  vaccination: unit({
+    audience: "Nourrissons, enfants, adolescentes, femmes enceintes, adultes à risque et voyageurs.",
+    definition: "Le vaccin prépare le corps à se défendre contre une maladie avant de la rencontrer.",
+    when: ["Dès la naissance, à chaque date inscrite au carnet, pendant la grossesse, ou pour rattraper un retard."],
+    conditions: ["Tuberculose, poliomyélite, diphtérie, tétanos, coqueluche, hépatite B, infections à Haemophilus et à pneumocoque, diarrhée à rotavirus, rougeole, rubéole, fièvre jaune, paludisme, infections à papillomavirus (HPV). Selon l’âge et la disponibilité."],
+    note: "Apportez le carnet ; signalez fièvre, allergie, grossesse ou traitement. Une petite fièvre ou une douleur au point d’injection est fréquente.",
+    urgent: "Gêne à respirer, gonflement du visage, convulsions ou malaise après un vaccin.",
+    practical: ["Horaires et tarifs : jours et conditions de gratuité à confirmer"],
+  }, {
+    audience: "Infants, children, adolescent girls, pregnant women, adults at risk and travellers.",
+    definition: "A vaccine prepares the body to defend itself against a disease before meeting it.",
+    when: ["From birth, on each date in the vaccination card, during pregnancy, or to catch up."],
+    conditions: ["Tuberculosis, polio, diphtheria, tetanus, whooping cough, hepatitis B, Haemophilus and pneumococcal infections, rotavirus diarrhoea, measles, rubella, yellow fever, malaria, human papillomavirus (HPV). According to age and availability."],
+    note: "Bring the card; mention fever, allergy, pregnancy or treatment. Mild fever or pain at the injection site is common.",
+    urgent: "Difficulty breathing, facial swelling, convulsions or collapse after a vaccine.",
+    practical: ["Hours and fees: days and conditions for free vaccines to be confirmed"],
+  }),
+
+  pharmacie: unit({
+    audience: "Patients et familles.",
+    highlights: [{ title: "Ce que nous proposons", items: ["Délivrance des médicaments prescrits", "Explications claires sur la dose et la durée", "Conseils sur les effets indésirables et la conservation"] }],
+    note: "La disponibilité varie selon les produits. Évitez l’automédication.",
+  }, {
+    audience: "Patients and families.",
+    highlights: [{ title: "What we offer", items: ["Dispensing of prescribed medicines", "Clear explanations on dose and duration", "Advice on side effects and safe storage"] }],
+    note: "Availability varies by product. Avoid self-medication.",
+  }),
+};

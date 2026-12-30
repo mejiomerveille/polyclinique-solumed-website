@@ -89,7 +89,7 @@ function EquipmentPage() {
         <div><h2 className="text-2xl font-extrabold">{t("Prendre rendez-vous", "Book an appointment")}</h2><p className="mt-3 flex items-start gap-2 text-sm"><MapPin className="size-4 shrink-0" />{t("Carrefour TKC, Entrée Prodige (100m du goudron), Biyem-Assi, Yaoundé.", "Carrefour TKC, Entrée Prodige (100m du goudron), Biyem-Assi, Yaoundé.")}</p></div>
         <div className="flex flex-wrap gap-3">
           <Button asChild className="bg-background text-navy hover:bg-blue-soft"><Link to="/" hash="rdv"><CalendarDays /> {t("Prendre RDV", "Book an appointment")}</Link></Button>
-          <Button asChild variant="outline" className="border-navy-foreground/50 bg-transparent text-navy-foreground hover:bg-background hover:text-navy"><a href="https://wa.me/237686204678" target="_blank" rel="noreferrer"><MessageCircle /> {t("WhatsApp : +237 686 204 678", "WhatsApp : +237 686 204 678")}</a></Button>
+          <Button asChild variant="outline" className="border-navy-foreground/50 bg-transparent text-navy-foreground hover:bg-background hover:text-navy"><a href="https://wa.me/237686720678" target="_blank" rel="noreferrer"><MessageCircle /> {t("WhatsApp : +237 686 720 678", "WhatsApp : +237 686 720 678")}</a></Button>
         </div>
       </div>
     </section>

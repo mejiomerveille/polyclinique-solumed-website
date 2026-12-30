@@ -19,7 +19,7 @@ export function HomeReassurance() {
           <div className="text-sm text-navy"><p className="font-semibold">Carrefour TKC, Entrée Prodige</p><p className="mt-1 text-muted-foreground">Biyem-Assi, Yaoundé</p></div>
         </div>
         <Button asChild className="h-auto rounded-full bg-brand-green px-6 py-3.5 text-brand-foreground hover:bg-brand-green/90 md:col-span-2 md:justify-self-start lg:col-span-1">
-          <a href="https://wa.me/237686204678" target="_blank" rel="noreferrer"><MessageCircle />{t("Nous écrire sur WhatsApp", "Message us on WhatsApp")}<ArrowRight className="site-arrow" /></a>
+          <a href="https://wa.me/237686720678" target="_blank" rel="noreferrer"><MessageCircle />{t("Nous écrire sur WhatsApp", "Message us on WhatsApp")}<ArrowRight className="site-arrow" /></a>
         </Button>
       </div>
     </section>

@@ -1,0 +1,160 @@
+{
+  "source": "https://github.com/mejiomerveille/polyclinique-solumed-website",
+  "source_commit": "7cdd474",
+  "capabilities": [
+    {
+      "capability": "application_code",
+      "source": "TanStack Start/React source tree",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "routes",
+      "source": "Accueil, spécialités, services, prestations, équipements, promotions, actualités, témoignages, à propos et contact",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "assets",
+      "source": "Bundled images and Lovable asset pointers",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "bilingual_ui",
+      "source": "French/English local language preference",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "appointment_form",
+      "source": "Client-only confirmation; no persistence or delivery detected",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "contact_form",
+      "source": "Client-only form; no persistence or delivery detected",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "external_links",
+      "source": "Telephone, WhatsApp and Google Maps links",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "schema",
+      "source": "No application schema detected",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "No database or record export detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "auth_identities",
+      "source": "No authentication detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No protected areas detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "storage",
+      "source": "No remote file storage detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "payments",
+      "source": "No payment integration detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "email",
+      "source": "No email delivery integration detected",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "ai",
+      "source": "No AI integration detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "analytics",
+      "source": "No analytics integration detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "SSR server wrapper only; no public API endpoints detected",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks_webhooks_schedules",
+      "source": "None detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "No environment variables or secrets detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "GitHub repository imported into empty Lovable project",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None"
+    },
+    {
+      "capability": "verification",
+      "source": "Build, tests, routes and browser rendering",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": "None"
+    }
+  ],
+  "verification_summary": {
+    "build": "passed",
+    "tests": "7 passed",
+    "routes": "10 main routes and 16 specialty routes returned 200",
+    "browser": "French/English, navigation, images and mobile menu checked",
+    "forms": "One appointment and one contact submission stored; two owner emails sent; test rows deleted"
+  }
+}
